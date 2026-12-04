@@ -172,7 +172,7 @@
 
 | 論点 | 裁定 |
 |---|---|
-| Claude Code の CLI 自身が送る付帯の通信（テレメトリ、エラーの報告、自動更新の確認など） | 止める。CLI の本来の通信（Claude との対話）は残す。このエディタから起動する CLI にだけ、環境変数 `CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC=1` を渡す（`mydist` の既定に書く）。普段のターミナルの `claude` には効かせない。CLI の自動更新が止まるので、CLI の版は台帳の Claude Code 拡張の更新で上がる |
+| Claude Code の CLI 自身が送る付帯の通信（テレメトリ、エラーの報告、自動更新の確認など） | 止める。CLI の本来の通信（Claude との対話）は残す。このエディタから起動する CLI にだけ、環境変数 `CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC=1` を渡す（`mydist` の既定に書く）。普段のターミナルの `claude` には効かせない。CLI の自動更新が止まるので、CLI の版は台帳の Claude Code 拡張の更新で上がる。**2026-12-04 に手段を改めた**（包括の変数は Remote Control も止めるため、個別の変数に分ける。下の「裁定（2026-12-04、…Remote Control…）」） |
 | Claude の宛先を観測して許可の一覧を確定させる監査（パネルから1文を送る手の操作が要る） | 自作のビルドができてから行う。Phase 2 の終わりの動作の確認（手の項目でパネルから送信する）と同じ回に行う。CLI の宛先に名前を付けるための DNS の記録（管理者の権限）を有効にするかは、そのときに諮る。それまで許可の一覧の Claude の行は裁定から書いた仮のもの |
 
 ## 記録（2026-11-13、.env の拡張を決めた。裁定の当てはめ）
@@ -774,3 +774,14 @@
 | Sukuna の置き場所 | **設計どおり `%LOCALAPPDATA%\Programs\Sukuna`**（ユーザーの答え「設計どおりの場所へ（推奨）」）。課が `configure.ps1` で `local.json` を作り、`switch.ps1` で r7 を展開する。`E:\application\sukuna` は使わなくなり、ユーザーが消す。別案（`E:\application\sukuna` を `installRoot` にする）は採らない |
 | 移行が済むまでの間 | Shuko を使い続ける（Shuko の Claude Code 拡張は動く）。リーダーの判断 |
 | 新しい場所での版の名前（ラベル） | `1.146.0-1`（設計どおり。docs/install.md の2、docs/02 の6節、`rename-plan.md` の6節）。上の「裁定（2026-11-18、改名の進め方）」の「版のラベルは `1.146.0-p5-c-all-r7`」はビルドのラベルのことで、計画の文の後半「新しい場所での版の名前は `1.146.0-1`」が写しで欠けていた。2026-11-24 に蒙恬が指摘し、リーダーが原文で確かめた。新しく諮る論点ではない |
+
+## 裁定（2026-12-04、Sukuna の Claude で Remote Control が使えない件）
+
+ユーザーの知らせ「Sukuna で Claude を起動すると /remote-control は効いているのに、スマートフォンの Claude アプリから操作できない」への問いと答え。根拠: `tasks/2026-12-04-remote-control/brief.md`
+
+課から確かめた事実（リーダー。2026-12-04）: Sukuna の Claude Code のログ（`%APPDATA%\Sukuna\logs\20261124T235044\window*\exthost\Anthropic.claude-code\Claude VSCode.log`）に、起動のたびに `Failed to fetch Grove notice config: essential-traffic-only`、`[bridge:repl] Skipping: bridge not enabled`、`Remote Control auto-enable failed: Error: Remote Control initialization failed` が出ている（2026-11-24・11-26・12-01）。ユーザー設定に `claudeCode.environmentVariables` は無く、mydist の既定（`CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC=1`）が効いている。Phase 1 のスモーク（`records/phase1/smoke-built-1.146.0-p1-a1-r3.md`）でも同じ推定をしていたが、利用者の機能を止めるとは見ていなかった。公式の資料での裏づけは、まだ取れていない（課の作業で取る）。
+
+| 論点 | 裁定 |
+|---|---|
+| 直し方 | **変数を細かく分ける**（ユーザーの答え「変数を細かく分ける（推奨）」）。mydist の既定から包括の `CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC` を外し、テレメトリ・エラーの報告・自動更新の確認などを個別の変数で止める。Remote Control が動く組み合わせを課が確かめ、スモークと通信の監査で検証する。別案（変数を外すだけ、今のままにする）は採らない |
+| 2026-11-13 の裁定（CLI の付帯の通信を止める）との関係 | 改める。「付帯の通信を止める」の方針は保ち、手段を包括の変数から個別の変数に変える。Remote Control（ユーザーが使う機能）のための通信は付帯の通信に含めない。`CLAUDE_CODE_DISABLE_OFFICIAL_MARKETPLACE_AUTOINSTALL=1` は残す |
