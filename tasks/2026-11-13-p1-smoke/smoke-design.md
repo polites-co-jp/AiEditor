@@ -37,7 +37,7 @@
 | base: ターミナル | `terminal/*` | base.terminal |
 | base: 全文検索と置換、差分、git、問題パネル、タスク | `search/search.test.ts`、`task/*`（git、差分は別の領域に分散） | base.search、base.ripgrep、base.diff、base.git、base.problems、base.task |
 | base: Markdown・画像・PDF のプレビュー、タイムライン・ローカル履歴、スニペット、整形 | なし（本家の試験に該当が薄い） | base.markdown-preview、base.image-preview、base.pdf-preview、base.timeline-localhistory、base.localhistory、base.snippet、base.format |
-| claude-code: 動作中の拡張、`.lock` | なし（台帳の拡張なので本家の試験の外） | claude.running、claude.exthost-log、claude.lock |
+| claude-code: 動作中の拡張、`.lock` | なし（台帳の拡張なので本家の試験の外） | claude.running、claude.exthost-log、claude.lock、claude.bridge |
 | languages: TS、Python、HTML/CSS/JSON、CSV、.env、sh、PowerShell | `languages/languages.test.ts`（CSS だけ） | lang.* |
 | absence: 単位の `checks` | なし | Phase 2 で `tests/removals/` に作る（本台本の `commands.json` を使える） |
 
@@ -153,6 +153,7 @@ node tests/smoke-run.mjs --prime --baseline C:/b/smoke/baseline-official-1.146.0
 | claude.running | `anthropic.claude-code` の `isActive` が、台本が `activate()` せずに自然に true になる |
 | claude.exthost-log | `exthost.log` に `_doActivateExtension Anthropic.claude-code` が出る（動作中の拡張の画面と同じ事実の、ログ側の証拠） |
 | claude.lock | 起動の前後で `~/.claude/ide/` に増えた `.lock` のうち、起動した木の PID か開いたフォルダに当たるものがある（`authToken` は読んでも記録しない） |
+| claude.bridge | Claude Code のログ（`Claude VSCode.log`）に `essential-traffic-only` が出ていない（付帯の通信の包括の変数が効いていない）。出ていれば FAIL、claude.exe が起動していない回は INFO。`bridge not enabled`・`auto-enable failed` は回数の記録だけ（未ログインでも出る）。実装は `tests/smoke/lib/claude-bridge.mjs` |
 
 `.lock` の後始末: 自分のものと決めたものだけを消す。普段使いの Claude Code の `.lock`（PID も開いたフォルダも違う）は「他人のもの」として残し、`claude.lock-foreign` に記録する。消さずに残したいときは `--keep-locks`。
 

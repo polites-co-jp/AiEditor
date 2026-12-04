@@ -3,7 +3,7 @@
 - タグ: product（企画・開発）
 - 担当: meng-tian（蒙恬）
 - 依頼日: 2026-12-04
-- 状態: 依頼中
+- 状態: 完了（2026-12-04）
 
 ## 目的
 
@@ -31,11 +31,12 @@
 
 ## 結果
 
-（完了後にリーダーが記入する）
+ビルド1回で ok（45分05秒。install・package が r7 の約2〜4倍遅かったが、取得0件・再試行0件で、機械の混み具合と見る）。zip `tmp\dist.146.0-p5-c-all-r8.zip`、SHA-256 `984d931cd03327d082caf1f11688a4816718842078a65bbee95ac37b47a8d2ac`、版の commit `8fd71c85`（枝 `builds/1.146.0-p5-c-all-r8`）。r7 との違いは mydist の package.json・README の2ファイルで、zip の mydist に `claudeCode.environmentVariables` は無い。`bridge-check.md` の注記（指摘5）も足した。関門は条件付きの合格（`records/take-in/1.146.0-p5-c-all-r8/gate-p5-c-all-r8.md`）。
 
 ## 未解決
 
-（完了後に記入する）
+- `extensions-src/notion-sync/README.md` の23行目に、mydist の既定の古い説明が残る（r8 の zip にも入っている。関門の D1）。次の版で蒙恬が直す。
+- 使い捨ての `scripts/trial-r8-verify.mjs`・`trial-asar-diff.mjs` はコミットしない。
 
 ## 次の担当
 

@@ -1,0 +1,2 @@
+smoke.test.mjs                     tests   82  pass   82  fail   0  skip   0
+TOTAL                              tests   82  pass   82  fail   0  skip   0

@@ -98,3 +98,10 @@ test('bridge: 未ログインでも essential-traffic-only が出ていれば fa
   assert.equal(checkClaudeBridge(`${launched}Not logged in\nessential-traffic-only\n`).status, 'fail');
 });
 
+test('bridge: 起動の印（Launching Claude on channel）が無くても、essential-traffic-only があれば fail', () => {
+  const r = checkClaudeBridge('Failed to fetch Grove notice config: essential-traffic-only\n');
+  assert.equal(r.status, 'fail');
+  assert.equal(r.launched, false);
+  assert.equal(r.essentialTrafficOnly, 1);
+});
+

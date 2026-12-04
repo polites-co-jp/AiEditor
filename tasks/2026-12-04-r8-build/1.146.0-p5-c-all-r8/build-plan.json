@@ -1,0 +1,185 @@
+{
+  "label": "1.146.0-p5-c-all-r8",
+  "upstream": {
+    "tag": "1.146.0",
+    "commit": "69047191fc427f2f92828279aae1d90d8eeda7ab"
+  },
+  "units": [],
+  "patches": [],
+  "lockfileDiff": "tasks/2026-12-04-r8-build/1.146.0-p5-c-all-r8/lockfile.diff",
+  "toolchain": null,
+  "durations": {},
+  "zip": null,
+  "extensionsLockSha256": "27ad0e1b8ee24a93a2f7edce87c360f29da1e7429c0b3b27374cb81f33a6db70",
+  "result": "dry-run",
+  "stoppedAt": null,
+  "dryRun": true,
+  "startedAt": "2026-12-04T09:56:13.368Z",
+  "finishedAt": "2026-12-04T09:56:13.376Z",
+  "paths": {
+    "buildRoot": "E:\\develop\\self\\Team\\projects\\ai-editor\\tmp\\b",
+    "worktree": "E:\\develop\\self\\Team\\projects\\ai-editor\\tmp\\b\\wt\\r8\\w",
+    "packageDir": "E:\\develop\\self\\Team\\projects\\ai-editor\\tmp\\b\\wt\\r8\\VSCode-win32-x64",
+    "checks": "E:\\develop\\self\\Team\\projects\\ai-editor\\tasks\\2026-12-04-r8-build\\1.146.0-p5-c-all-r8\\checks.json",
+    "keep": "E:\\develop\\self\\Team\\projects\\ai-editor\\builtin\\keep.json",
+    "removals": "E:\\develop\\self\\Team\\projects\\ai-editor\\removals",
+    "dist": "E:\\develop\\self\\Team\\projects\\ai-editor\\tmp\\b\\dist",
+    "logs": "E:\\develop\\self\\Team\\projects\\ai-editor\\tmp\\b\\logs\\1.146.0-p5-c-all-r8"
+  },
+  "config": {
+    "path": "C:\\Users\\kou_z\\AppData\\Local\\Sukuna\\local.json",
+    "exists": true,
+    "buildRootFrom": "local.json"
+  },
+  "stepsSelected": [
+    "prepare",
+    "apply",
+    "install",
+    "lockfile",
+    "typecheck",
+    "package",
+    "postprocess",
+    "zip"
+  ],
+  "envRemovedForChildren": [
+    "VSCODE_CODE_CACHE_PATH",
+    "VSCODE_CRASH_REPORTER_PROCESS_TYPE",
+    "VSCODE_ESM_ENTRYPOINT",
+    "VSCODE_HANDLES_UNCAUGHT_ERRORS",
+    "VSCODE_IPC_HOOK",
+    "VSCODE_L10N_BUNDLE_LOCATION",
+    "VSCODE_NLS_CONFIG",
+    "VSCODE_PID",
+    "VSCODE_PROCESS_TITLE"
+  ],
+  "envRedirectedForChildren": {
+    "all": {
+      "TEMP": "E:\\develop\\self\\Team\\projects\\ai-editor\\tmp\\b\\tmp",
+      "TMP": "E:\\develop\\self\\Team\\projects\\ai-editor\\tmp\\b\\tmp",
+      "pnpm_config_store_dir": "E:\\develop\\self\\Team\\projects\\ai-editor\\tmp\\b\\cache\\pnpm-store",
+      "pnpm_config_cache_dir": "E:\\develop\\self\\Team\\projects\\ai-editor\\tmp\\b\\cache\\pnpm-cache",
+      "npm_config_cache": "E:\\develop\\self\\Team\\projects\\ai-editor\\tmp\\b\\cache\\npm-cache"
+    },
+    "toolchain": {
+      "TEMP": "E:\\develop\\self\\Team\\projects\\ai-editor\\tmp\\b\\tmp",
+      "TMP": "E:\\develop\\self\\Team\\projects\\ai-editor\\tmp\\b\\tmp",
+      "pnpm_config_store_dir": "E:\\develop\\self\\Team\\projects\\ai-editor\\tmp\\b\\cache\\pnpm-store",
+      "pnpm_config_cache_dir": "E:\\develop\\self\\Team\\projects\\ai-editor\\tmp\\b\\cache\\pnpm-cache",
+      "npm_config_cache": "E:\\develop\\self\\Team\\projects\\ai-editor\\tmp\\b\\cache\\npm-cache",
+      "LOCALAPPDATA": "E:\\develop\\self\\Team\\projects\\ai-editor\\tmp\\b\\cache\\localappdata"
+    },
+    "toolchainSteps": [
+      "install",
+      "typecheck",
+      "package"
+    ],
+    "layout": {
+      "root": "E:\\develop\\self\\Team\\projects\\ai-editor\\tmp\\b",
+      "temp": "E:\\develop\\self\\Team\\projects\\ai-editor\\tmp\\b\\tmp",
+      "localAppData": "E:\\develop\\self\\Team\\projects\\ai-editor\\tmp\\b\\cache\\localappdata",
+      "pnpmStore": "E:\\develop\\self\\Team\\projects\\ai-editor\\tmp\\b\\cache\\pnpm-store",
+      "pnpmCache": "E:\\develop\\self\\Team\\projects\\ai-editor\\tmp\\b\\cache\\pnpm-cache",
+      "npmCache": "E:\\develop\\self\\Team\\projects\\ai-editor\\tmp\\b\\cache\\npm-cache",
+      "electronCache": "E:\\develop\\self\\Team\\projects\\ai-editor\\tmp\\b\\cache\\localappdata\\electron\\Cache",
+      "nodeGypCache": "E:\\develop\\self\\Team\\projects\\ai-editor\\tmp\\b\\cache\\localappdata\\node-gyp\\Cache"
+    }
+  },
+  "sourceVersion": {
+    "name": "BUILD_SOURCEVERSION",
+    "value": null,
+    "source": "worktree HEAD",
+    "worktree": "E:\\develop\\self\\Team\\projects\\ai-editor\\tmp\\b\\wt\\r8\\w",
+    "readAt": "dry-run",
+    "steps": [
+      "typecheck",
+      "package"
+    ],
+    "error": "作業ツリーが無い: E:\\develop\\self\\Team\\projects\\ai-editor\\tmp\\b\\wt\\r8\\w"
+  },
+  "branch": null,
+  "steps": [],
+  "warnings": [],
+  "plan": {
+    "prepare": {
+      "command": "C:\\Program Files\\nodejs\\node.exe E:\\develop\\self\\Team\\projects\\ai-editor\\scripts\\prepare.mjs --tag 1.146.0 --build-root E:\\develop\\self\\Team\\projects\\ai-editor\\tmp\\b --worktree E:\\develop\\self\\Team\\projects\\ai-editor\\tmp\\b\\wt\\r8\\w --out E:\\develop\\self\\Team\\projects\\ai-editor\\tmp\\b\\wt\\r8\\w.prepare.json",
+      "cwd": "E:\\develop\\self\\Team\\projects\\ai-editor"
+    },
+    "apply": {
+      "command": "C:\\Program Files\\nodejs\\node.exe E:\\develop\\self\\Team\\projects\\ai-editor\\scripts\\apply.mjs E:\\develop\\self\\Team\\projects\\ai-editor\\tmp\\b\\wt\\r8\\w --label 1.146.0-p5-c-all-r8 --checks-out E:\\develop\\self\\Team\\projects\\ai-editor\\tasks\\2026-12-04-r8-build\\1.146.0-p5-c-all-r8\\checks.json --removals E:\\develop\\self\\Team\\projects\\ai-editor\\removals --keep E:\\develop\\self\\Team\\projects\\ai-editor\\builtin\\keep.json --build-root E:\\develop\\self\\Team\\projects\\ai-editor\\tmp\\b --config C:\\Users\\kou_z\\AppData\\Local\\Sukuna\\local.json",
+      "cwd": "E:\\develop\\self\\Team\\projects\\ai-editor"
+    },
+    "install": {
+      "command": "pnpm install --no-frozen-lockfile",
+      "cwd": "E:\\develop\\self\\Team\\projects\\ai-editor\\tmp\\b\\wt\\r8\\w"
+    },
+    "lockfile": {
+      "command": "C:\\Program Files\\nodejs\\node.exe E:\\develop\\self\\Team\\projects\\ai-editor\\scripts\\apply.mjs E:\\develop\\self\\Team\\projects\\ai-editor\\tmp\\b\\wt\\r8\\w --label 1.146.0-p5-c-all-r8 --lockfile-check --checks-out E:\\develop\\self\\Team\\projects\\ai-editor\\tasks\\2026-12-04-r8-build\\1.146.0-p5-c-all-r8\\checks.json --diff-out E:\\develop\\self\\Team\\projects\\ai-editor\\tasks\\2026-12-04-r8-build\\1.146.0-p5-c-all-r8\\lockfile.diff --removals E:\\develop\\self\\Team\\projects\\ai-editor\\removals --build-root E:\\develop\\self\\Team\\projects\\ai-editor\\tmp\\b --config C:\\Users\\kou_z\\AppData\\Local\\Sukuna\\local.json",
+      "cwd": "E:\\develop\\self\\Team\\projects\\ai-editor"
+    },
+    "typecheck": {
+      "command": "pnpm run typecheck-client",
+      "cwd": "E:\\develop\\self\\Team\\projects\\ai-editor\\tmp\\b\\wt\\r8\\w",
+      "env": {
+        "BUILD_SOURCEVERSION": "<作業ツリーの HEAD（実行の時に読む）>"
+      }
+    },
+    "package": {
+      "command": "pnpm run gulp vscode-win32-x64-min",
+      "cwd": "E:\\develop\\self\\Team\\projects\\ai-editor\\tmp\\b\\wt\\r8\\w",
+      "env": {
+        "BUILD_SOURCEVERSION": "<作業ツリーの HEAD（実行の時に読む）>"
+      },
+      "pathPrepended": "C:\\Program Files (x86)\\Windows Kits\\10\\bin\\10.0.26100.0\\x64"
+    },
+    "branch": {
+      "name": "builds/1.146.0-p5-c-all-r8",
+      "command": "git -C E:\\develop\\self\\Team\\projects\\ai-editor\\tmp\\b\\wt\\r8\\w branch --force --no-track builds/1.146.0-p5-c-all-r8 <作業ツリーの HEAD（実行の時に読む）>"
+    },
+    "postprocess": {
+      "packageDir": "E:\\develop\\self\\Team\\projects\\ai-editor\\tmp\\b\\wt\\r8\\VSCode-win32-x64",
+      "keep": "E:\\develop\\self\\Team\\projects\\ai-editor\\builtin\\keep.json",
+      "removals": "E:\\develop\\self\\Team\\projects\\ai-editor\\removals"
+    },
+    "zip": {
+      "tar": "C:\\WINDOWS\\System32\\tar.exe",
+      "zip": "E:\\develop\\self\\Team\\projects\\ai-editor\\tmp\\b\\dist\\1.146.0-p5-c-all-r8.zip"
+    }
+  },
+  "checksBeforeRun": {
+    "signtool": {
+      "found": true,
+      "path": "C:\\Program Files (x86)\\Windows Kits\\10\\bin\\10.0.26100.0\\x64\\signtool.exe",
+      "source": "WindowsKits"
+    },
+    "applyMjs": true,
+    "keepJson": true,
+    "worktree": false,
+    "packageDir": false,
+    "tarExe": true,
+    "zipExists": false,
+    "unitsEnabled": [
+      "A-1-copilot-extension",
+      "A-2-accounts-extensions",
+      "A-3-debug-extensions",
+      "A-4-notebook-extensions",
+      "A-5-remote-extensions",
+      "A-6-themes",
+      "A-7-unused-extensions",
+      "B-1-telemetry",
+      "B-2-onboarding-experiments-surveys",
+      "B-3-issue-share",
+      "B-4-outline-view",
+      "B-5-theme-switching",
+      "B-6-online-feeds",
+      "B-7-terminal-suggest",
+      "C-1-ai",
+      "C-2-debug",
+      "C-3-remote",
+      "C-4-notebook",
+      "C-5-extension-gallery",
+      "C-6-settings-sync",
+      "C-7-breadcrumbs-outline"
+    ],
+    "unitsTotal": 21
+  }
+}

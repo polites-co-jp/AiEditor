@@ -1,0 +1,804 @@
+{
+  "zip": "tmp/b/dist/1.146.0-p5-c-all-r8.zip",
+  "prevZip": "tmp/b/dist/1.146.0-p5-c-all-r7.zip",
+  "sha256": "984d931cd03327d082caf1f11688a4816718842078a65bbee95ac37b47a8d2ac",
+  "bytes": 220109003,
+  "entryCount": 2139,
+  "tops": [
+    "Sukuna-win32-x64-1.146.0-p5-c-all-r8"
+  ],
+  "files": {
+    "Sukuna.exe": true,
+    "bin/sukuna.cmd": true,
+    "bin/sukuna": true,
+    "resources/app/product.json": true
+  },
+  "exeAtTop": [
+    "Sukuna.exe"
+  ],
+  "binEntries": [
+    "bin/sukuna",
+    "bin/sukuna.cmd"
+  ],
+  "cmdHead": [
+    "@echo off",
+    "setlocal",
+    "set VSCODE_DEV=",
+    "set ELECTRON_RUN_AS_NODE=1",
+    "\"%~dp0..\\Sukuna.exe\" \"%~dp0..\\resources\\app\\out\\cli.js\" %*",
+    "IF %ERRORLEVEL% NEQ 0 EXIT /b %ERRORLEVEL%",
+    "endlocal",
+    ""
+  ],
+  "builtin": {
+    "mydist": {
+      "present": true,
+      "id": "sukuna.mydist",
+      "version": "0.0.1",
+      "displayName": "Sukuna の既定",
+      "fileCount": 3,
+      "files": [
+        "package.json",
+        "README.md",
+        "ThirdPartyNotices.txt"
+      ]
+    },
+    "notion-sync": {
+      "present": true,
+      "id": "sukuna.notion-sync",
+      "version": "0.0.1",
+      "displayName": "Sukuna Notion 同期",
+      "fileCount": 5,
+      "files": [
+        "package.json",
+        "README.md",
+        "ThirdPartyNotices.txt",
+        "dist/extension.js",
+        "dist/i18n/sukuna.notion-sync.ja.i18n.json"
+      ]
+    },
+    "language-pack-ja": {
+      "present": true,
+      "id": "sukuna.language-pack-ja",
+      "version": "1.146.0",
+      "displayName": "Sukuna 日本語パック",
+      "fileCount": 98,
+      "files": [
+        "package.json",
+        "README.md",
+        "ThirdPartyNotices.txt",
+        "dist/translations/main.i18n.json",
+        "dist/translations/extensions/ms-vscode.js-debug.i18n.json",
+        "dist/translations/extensions/vscode.bat.i18n.json",
+        "dist/translations/extensions/vscode.builtin-notebook-renderers.i18n.json",
+        "dist/translations/extensions/vscode.clojure.i18n.json",
+        "dist/translations/extensions/vscode.coffeescript.i18n.json",
+        "dist/translations/extensions/vscode.configuration-editing.i18n.json",
+        "dist/translations/extensions/vscode.cpp.i18n.json",
+        "dist/translations/extensions/vscode.csharp.i18n.json",
+        "dist/translations/extensions/vscode.css-language-features.i18n.json",
+        "dist/translations/extensions/vscode.css.i18n.json",
+        "dist/translations/extensions/vscode.dart.i18n.json",
+        "dist/translations/extensions/vscode.debug-auto-launch.i18n.json",
+        "dist/translations/extensions/vscode.debug-server-ready.i18n.json",
+        "dist/translations/extensions/vscode.diff.i18n.json",
+        "dist/translations/extensions/vscode.docker.i18n.json",
+        "dist/translations/extensions/vscode.dotenv.i18n.json",
+        "dist/translations/extensions/vscode.emmet.i18n.json",
+        "dist/translations/extensions/vscode.extension-editing.i18n.json",
+        "dist/translations/extensions/vscode.fsharp.i18n.json",
+        "dist/translations/extensions/vscode.git-base.i18n.json",
+        "dist/translations/extensions/vscode.git.i18n.json",
+        "dist/translations/extensions/vscode.github-authentication.i18n.json",
+        "dist/translations/extensions/vscode.github.i18n.json",
+        "dist/translations/extensions/vscode.go.i18n.json",
+        "dist/translations/extensions/vscode.groovy.i18n.json",
+        "dist/translations/extensions/vscode.grunt.i18n.json",
+        "dist/translations/extensions/vscode.gulp.i18n.json",
+        "dist/translations/extensions/vscode.handlebars.i18n.json",
+        "dist/translations/extensions/vscode.hlsl.i18n.json",
+        "dist/translations/extensions/vscode.html-language-features.i18n.json",
+        "dist/translations/extensions/vscode.html.i18n.json",
+        "dist/translations/extensions/vscode.ini.i18n.json",
+        "dist/translations/extensions/vscode.ipynb.i18n.json",
+        "dist/translations/extensions/vscode.jake.i18n.json",
+        "dist/translations/extensions/vscode.java.i18n.json",
+        "dist/translations/extensions/vscode.javascript.i18n.json",
+        "dist/translations/extensions/vscode.json-language-features.i18n.json",
+        "dist/translations/extensions/vscode.json.i18n.json",
+        "dist/translations/extensions/vscode.julia.i18n.json",
+        "dist/translations/extensions/vscode.latex.i18n.json",
+        "dist/translations/extensions/vscode.less.i18n.json",
+        "dist/translations/extensions/vscode.log.i18n.json",
+        "dist/translations/extensions/vscode.lua.i18n.json",
+        "dist/translations/extensions/vscode.make.i18n.json",
+        "dist/translations/extensions/vscode.markdown-language-features.i18n.json",
+        "dist/translations/extensions/vscode.markdown-math.i18n.json",
+        "dist/translations/extensions/vscode.markdown.i18n.json",
+        "dist/translations/extensions/vscode.media-preview.i18n.json",
+        "dist/translations/extensions/vscode.merge-conflict.i18n.json",
+        "dist/translations/extensions/vscode.mermaid-chat-features.i18n.json",
+        "dist/translations/extensions/vscode.mermaid-markdown-features.i18n.json",
+        "dist/translations/extensions/vscode.microsoft-authentication.i18n.json",
+        "dist/translations/extensions/vscode.npm.i18n.json",
+        "dist/translations/extensions/vscode.objective-c.i18n.json",
+        "dist/translations/extensions/vscode.perl.i18n.json",
+        "dist/translations/extensions/vscode.php-language-features.i18n.json",
+        "dist/translations/extensions/vscode.php.i18n.json",
+        "dist/translations/extensions/vscode.powershell.i18n.json",
+        "dist/translations/extensions/vscode.prompt.i18n.json",
+        "dist/translations/extensions/vscode.pug.i18n.json",
+        "dist/translations/extensions/vscode.python.i18n.json",
+        "dist/translations/extensions/vscode.r.i18n.json",
+        "dist/translations/extensions/vscode.razor.i18n.json",
+        "dist/translations/extensions/vscode.references-view.i18n.json",
+        "dist/translations/extensions/vscode.restructuredtext.i18n.json",
+        "dist/translations/extensions/vscode.ruby.i18n.json",
+        "dist/translations/extensions/vscode.rust.i18n.json",
+        "dist/translations/extensions/vscode.scss.i18n.json",
+        "dist/translations/extensions/vscode.search-result.i18n.json",
+        "dist/translations/extensions/vscode.shaderlab.i18n.json",
+        "dist/translations/extensions/vscode.shellscript.i18n.json",
+        "dist/translations/extensions/vscode.simple-browser.i18n.json",
+        "dist/translations/extensions/vscode.sql.i18n.json",
+        "dist/translations/extensions/vscode.swift.i18n.json",
+        "dist/translations/extensions/vscode.terminal-suggest.i18n.json",
+        "dist/translations/extensions/vscode.theme-2026.i18n.json",
+        "dist/translations/extensions/vscode.theme-abyss.i18n.json",
+        "dist/translations/extensions/vscode.theme-defaults.i18n.json",
+        "dist/translations/extensions/vscode.theme-kimbie-dark.i18n.json",
+        "dist/translations/extensions/vscode.theme-monokai-dimmed.i18n.json",
+        "dist/translations/extensions/vscode.theme-monokai.i18n.json",
+        "dist/translations/extensions/vscode.theme-quietlight.i18n.json",
+        "dist/translations/extensions/vscode.theme-red.i18n.json",
+        "dist/translations/extensions/vscode.theme-solarized-dark.i18n.json",
+        "dist/translations/extensions/vscode.theme-solarized-light.i18n.json",
+        "dist/translations/extensions/vscode.theme-tomorrow-night-blue.i18n.json",
+        "dist/translations/extensions/vscode.tunnel-forwarding.i18n.json",
+        "dist/translations/extensions/vscode.typescript-language-features.i18n.json",
+        "dist/translations/extensions/vscode.typescript.i18n.json",
+        "dist/translations/extensions/vscode.vb.i18n.json",
+        "dist/translations/extensions/vscode.vscode-modern-icons.i18n.json",
+        "dist/translations/extensions/vscode.vscode-theme-seti.i18n.json",
+        "dist/translations/extensions/vscode.xml.i18n.json",
+        "dist/translations/extensions/vscode.yaml.i18n.json"
+      ]
+    }
+  },
+  "builtinIds": [
+    "sukuna.notion-sync",
+    "sukuna.mydist",
+    "sukuna.language-pack-ja"
+  ],
+  "mydist": {
+    "hasEnvironmentVariablesKey": false,
+    "textHasEnvironmentVariables": false,
+    "textHasClaudeCode": false,
+    "configurationDefaultsKeys": [
+      "workbench.colorTheme",
+      "basedpyright.importStrategy",
+      "typescript.disableAutomaticTypeAcquisition",
+      "npm.fetchOnlinePackageInfo",
+      "json.schemaDownload.enable",
+      "workbench.settings.enableNaturalLanguageSearch"
+    ],
+    "equalsSource": false,
+    "keybindingsCount": 69,
+    "r7": {
+      "hasEnvironmentVariablesKey": true,
+      "environmentVariables": [
+        {
+          "name": "CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC",
+          "value": "1"
+        },
+        {
+          "name": "CLAUDE_CODE_DISABLE_OFFICIAL_MARKETPLACE_AUTOINSTALL",
+          "value": "1"
+        }
+      ],
+      "configurationDefaultsKeys": [
+        "workbench.colorTheme",
+        "basedpyright.importStrategy",
+        "typescript.disableAutomaticTypeAcquisition",
+        "npm.fetchOnlinePackageInfo",
+        "json.schemaDownload.enable",
+        "workbench.settings.enableNaturalLanguageSearch",
+        "claudeCode.environmentVariables"
+      ]
+    },
+    "diffFromR7": [
+      {
+        "key": "claudeCode.environmentVariables",
+        "r7": [
+          {
+            "name": "CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC",
+            "value": "1"
+          },
+          {
+            "name": "CLAUDE_CODE_DISABLE_OFFICIAL_MARKETPLACE_AUTOINSTALL",
+            "value": "1"
+          }
+        ],
+        "r8": "(なし)"
+      }
+    ],
+    "keysInSourceNotInZip": [
+      "chat.disableAIFeatures",
+      "breadcrumbs.enabled",
+      "workbench.startupEditor",
+      "terminal.integrated.suggest.enabled"
+    ],
+    "keysInZipNotInSource": [],
+    "valuesEqualSourceForKeptKeys": true,
+    "keybindingsEqualSource": true,
+    "readmeEqualsSource": true,
+    "keybindingsEqualR7": true,
+    "otherKeysEqualR7": true
+  },
+  "product": {
+    "commit": "8fd71c859bd6b4d9af9158c325b82e5314623b61",
+    "date": "2026-12-04T18:59:58+09:00",
+    "version": "1.146.0",
+    "nameShort": "Sukuna",
+    "applicationName": "sukuna",
+    "dataFolderName": ".sukuna",
+    "win32AppUserModelId": "Sukuna.Editor"
+  },
+  "productDiffFromR7": [
+    {
+      "key": "checksums",
+      "r7": "{\"vs/base/parts/sandbox/electron-browser/preload.js\":\"W2RqVq4hL/UcAWLoSuhDVSHGY4bk0cJNvH72gQtJyTE\",\"vs/workbench/workbench.desktop.main.js\":\"ZNgNCvenzDfN2SIGRUHQt4fBCMWF008r3qG7Umm8q3o\",\"vs/workbench/…",
+      "r8": "{\"vs/base/parts/sandbox/electron-browser/preload.js\":\"W2RqVq4hL/UcAWLoSuhDVSHGY4bk0cJNvH72gQtJyTE\",\"vs/workbench/workbench.desktop.main.js\":\"mwuLoPTY5MJxZaJEbWLvYjhFWFXwBhDkjJBKJCdPKAk\",\"vs/workbench/…"
+    },
+    {
+      "key": "commit",
+      "r7": "b76374c6fc633747549a7b1a44a1a5364c7fe8f2",
+      "r8": "8fd71c859bd6b4d9af9158c325b82e5314623b61"
+    },
+    {
+      "key": "date",
+      "r7": "2026-11-19T11:15:59+09:00",
+      "r8": "2026-12-04T18:59:58+09:00"
+    },
+    {
+      "key": "nlsMetadataHash",
+      "r7": "1cc8385d9af0bb269966367073811caef250bc63cd60e349bf588291a0241098",
+      "r8": "c8c1543b63591289cf58ecfadfeb781110139b3cc9df6c3888171404d73693d1"
+    }
+  ],
+  "contentScan": {
+    "scanned": 1730,
+    "hits": {
+      "shuko": [],
+      "nonessential": [
+        {
+          "name": "resources/app/extensions/mydist/README.md",
+          "count": 1
+        }
+      ],
+      "envVarsKey": [
+        {
+          "name": "resources/app/extensions/notion-sync/README.md",
+          "count": 1
+        },
+        {
+          "name": "resources/app/extensions/mydist/README.md",
+          "count": 1
+        }
+      ]
+    }
+  },
+  "vsR7NotExplainedByCommit": [
+    "resources/app/node_modules.asar",
+    "resources/app/product.json",
+    "resources/app/out/cli.js",
+    "resources/app/out/cli.js.map",
+    "resources/app/out/date",
+    "resources/app/out/mainImpl.js",
+    "resources/app/out/mainImpl.js.map",
+    "resources/app/out/vs/workbench/workbench.desktop.main.js",
+    "resources/app/out/vs/workbench/workbench.desktop.main.js.map",
+    "resources/app/out/vs/workbench/api/worker/extensionHostWorkerMain.js",
+    "resources/app/out/vs/workbench/api/worker/extensionHostWorkerMain.js.map",
+    "resources/app/out/vs/workbench/api/node/extensionHostProcess.js",
+    "resources/app/out/vs/workbench/api/node/extensionHostProcess.js.map",
+    "resources/app/out/vs/platform/terminal/node/ptyHostMain.js",
+    "resources/app/out/vs/platform/terminal/node/ptyHostMain.js.map",
+    "resources/app/out/vs/code/node/cliProcessMain.js",
+    "resources/app/out/vs/code/node/cliProcessMain.js.map",
+    "resources/app/out/vs/code/electron-utility/sharedProcess/sharedProcessMain.js",
+    "resources/app/out/vs/code/electron-utility/sharedProcess/sharedProcessMain.js.map",
+    "resources/app/node_modules.asar.unpacked/windows-foreground-love/build/Release/foreground_love.node",
+    "resources/app/node_modules.asar.unpacked/node-pty/build/Release/conpty.node",
+    "resources/app/node_modules.asar.unpacked/node-pty/build/Release/conpty_console_list.node",
+    "resources/app/node_modules.asar.unpacked/native-keymap/build/Release/keymapping.node",
+    "resources/app/node_modules.asar.unpacked/native-is-elevated/build/Release/iselevated.node",
+    "resources/app/node_modules.asar.unpacked/kerberos/build/Release/kerberos.node",
+    "resources/app/node_modules.asar.unpacked/@vscode/windows-registry/build/Release/winregistry.node",
+    "resources/app/node_modules.asar.unpacked/@vscode/windows-process-tree/build/Release/windows_process_tree.node",
+    "resources/app/node_modules.asar.unpacked/@vscode/windows-mutex/build/Release/CreateMutex.node",
+    "resources/app/node_modules.asar.unpacked/@vscode/windows-ca-certs/build/Release/crypt32.node",
+    "resources/app/node_modules.asar.unpacked/@vscode/sqlite3/build/Release/vscode-sqlite3.node",
+    "resources/app/node_modules.asar.unpacked/@vscode/spdlog/build/Release/spdlog.node",
+    "resources/app/node_modules.asar.unpacked/@vscode/policy-watcher/build/Release/vscode-policy-watcher.node",
+    "resources/app/node_modules.asar.unpacked/@vscode/native-watchdog/build/Release/watchdog.node",
+    "resources/app/node_modules.asar.unpacked/@vscode/deviceid/build/Release/windows.node",
+    "resources/app/node_modules.asar.unpacked/@parcel/watcher/build/Release/watcher.node",
+    "resources/app/extensions/mydist/package.json",
+    "resources/app/extensions/mydist/README.md"
+  ],
+  "vsR7NotExplainedByBuildValues": [
+    "resources/app/node_modules.asar",
+    "resources/app/node_modules.asar.unpacked/windows-foreground-love/build/Release/foreground_love.node",
+    "resources/app/node_modules.asar.unpacked/node-pty/build/Release/conpty.node",
+    "resources/app/node_modules.asar.unpacked/node-pty/build/Release/conpty_console_list.node",
+    "resources/app/node_modules.asar.unpacked/native-keymap/build/Release/keymapping.node",
+    "resources/app/node_modules.asar.unpacked/native-is-elevated/build/Release/iselevated.node",
+    "resources/app/node_modules.asar.unpacked/kerberos/build/Release/kerberos.node",
+    "resources/app/node_modules.asar.unpacked/@vscode/windows-registry/build/Release/winregistry.node",
+    "resources/app/node_modules.asar.unpacked/@vscode/windows-process-tree/build/Release/windows_process_tree.node",
+    "resources/app/node_modules.asar.unpacked/@vscode/windows-mutex/build/Release/CreateMutex.node",
+    "resources/app/node_modules.asar.unpacked/@vscode/windows-ca-certs/build/Release/crypt32.node",
+    "resources/app/node_modules.asar.unpacked/@vscode/sqlite3/build/Release/vscode-sqlite3.node",
+    "resources/app/node_modules.asar.unpacked/@vscode/spdlog/build/Release/spdlog.node",
+    "resources/app/node_modules.asar.unpacked/@vscode/policy-watcher/build/Release/vscode-policy-watcher.node",
+    "resources/app/node_modules.asar.unpacked/@vscode/native-watchdog/build/Release/watchdog.node",
+    "resources/app/node_modules.asar.unpacked/@vscode/deviceid/build/Release/windows.node",
+    "resources/app/node_modules.asar.unpacked/@parcel/watcher/build/Release/watcher.node",
+    "resources/app/extensions/mydist/package.json",
+    "resources/app/extensions/mydist/README.md"
+  ],
+  "swapPairs": 9,
+  "vsR7": {
+    "prevTop": "Sukuna-win32-x64-1.146.0-p5-c-all-r7",
+    "r7EntryCount": 2139,
+    "onlyR8": [],
+    "onlyR7": [],
+    "changedCount": 58,
+    "changed": [
+      {
+        "name": "resources/app/node_modules.asar",
+        "r7Bytes": 52643475,
+        "r8Bytes": 52643479,
+        "sameSize": false,
+        "equalAfterCommitSwap": false,
+        "equalAfterBuildValuesSwap": false
+      },
+      {
+        "name": "resources/app/product.json",
+        "r7Bytes": 2590,
+        "r8Bytes": 2590,
+        "sameSize": true,
+        "equalAfterCommitSwap": false,
+        "equalAfterBuildValuesSwap": true
+      },
+      {
+        "name": "resources/app/out/cli.js",
+        "r7Bytes": 220006,
+        "r8Bytes": 220006,
+        "sameSize": true,
+        "equalAfterCommitSwap": false,
+        "equalAfterBuildValuesSwap": true
+      },
+      {
+        "name": "resources/app/out/cli.js.map",
+        "r7Bytes": 1181857,
+        "r8Bytes": 1181857,
+        "sameSize": true,
+        "equalAfterCommitSwap": false,
+        "equalAfterBuildValuesSwap": true
+      },
+      {
+        "name": "resources/app/out/date",
+        "r7Bytes": 25,
+        "r8Bytes": 25,
+        "sameSize": true,
+        "equalAfterCommitSwap": false,
+        "equalAfterBuildValuesSwap": true
+      },
+      {
+        "name": "resources/app/out/mainImpl.js",
+        "r7Bytes": 1242759,
+        "r8Bytes": 1242759,
+        "sameSize": true,
+        "equalAfterCommitSwap": false,
+        "equalAfterBuildValuesSwap": true
+      },
+      {
+        "name": "resources/app/out/mainImpl.js.map",
+        "r7Bytes": 6108045,
+        "r8Bytes": 6108045,
+        "sameSize": true,
+        "equalAfterCommitSwap": false,
+        "equalAfterBuildValuesSwap": true
+      },
+      {
+        "name": "resources/app/out/vs/workbench/workbench.desktop.main.js",
+        "r7Bytes": 11748031,
+        "r8Bytes": 11748031,
+        "sameSize": true,
+        "equalAfterCommitSwap": false,
+        "equalAfterBuildValuesSwap": true
+      },
+      {
+        "name": "resources/app/out/vs/workbench/workbench.desktop.main.js.map",
+        "r7Bytes": 51990963,
+        "r8Bytes": 51990963,
+        "sameSize": true,
+        "equalAfterCommitSwap": false,
+        "equalAfterBuildValuesSwap": true
+      },
+      {
+        "name": "resources/app/out/vs/workbench/api/worker/extensionHostWorkerMain.js",
+        "r7Bytes": 1286659,
+        "r8Bytes": 1286659,
+        "sameSize": true,
+        "equalAfterCommitSwap": false,
+        "equalAfterBuildValuesSwap": true
+      },
+      {
+        "name": "resources/app/out/vs/workbench/api/worker/extensionHostWorkerMain.js.map",
+        "r7Bytes": 6948083,
+        "r8Bytes": 6948083,
+        "sameSize": true,
+        "equalAfterCommitSwap": false,
+        "equalAfterBuildValuesSwap": true
+      },
+      {
+        "name": "resources/app/out/vs/workbench/api/node/extensionHostProcess.js",
+        "r7Bytes": 1579682,
+        "r8Bytes": 1579682,
+        "sameSize": true,
+        "equalAfterCommitSwap": false,
+        "equalAfterBuildValuesSwap": true
+      },
+      {
+        "name": "resources/app/out/vs/workbench/api/node/extensionHostProcess.js.map",
+        "r7Bytes": 8355618,
+        "r8Bytes": 8355618,
+        "sameSize": true,
+        "equalAfterCommitSwap": false,
+        "equalAfterBuildValuesSwap": true
+      },
+      {
+        "name": "resources/app/out/vs/platform/terminal/node/ptyHostMain.js",
+        "r7Bytes": 349538,
+        "r8Bytes": 349538,
+        "sameSize": true,
+        "equalAfterCommitSwap": false,
+        "equalAfterBuildValuesSwap": true
+      },
+      {
+        "name": "resources/app/out/vs/platform/terminal/node/ptyHostMain.js.map",
+        "r7Bytes": 1893629,
+        "r8Bytes": 1893629,
+        "sameSize": true,
+        "equalAfterCommitSwap": false,
+        "equalAfterBuildValuesSwap": true
+      },
+      {
+        "name": "resources/app/out/vs/code/node/cliProcessMain.js",
+        "r7Bytes": 657324,
+        "r8Bytes": 657324,
+        "sameSize": true,
+        "equalAfterCommitSwap": false,
+        "equalAfterBuildValuesSwap": true
+      },
+      {
+        "name": "resources/app/out/vs/code/node/cliProcessMain.js.map",
+        "r7Bytes": 3349562,
+        "r8Bytes": 3349562,
+        "sameSize": true,
+        "equalAfterCommitSwap": false,
+        "equalAfterBuildValuesSwap": true
+      },
+      {
+        "name": "resources/app/out/vs/code/electron-utility/sharedProcess/sharedProcessMain.js",
+        "r7Bytes": 1250395,
+        "r8Bytes": 1250395,
+        "sameSize": true,
+        "equalAfterCommitSwap": false,
+        "equalAfterBuildValuesSwap": true
+      },
+      {
+        "name": "resources/app/out/vs/code/electron-utility/sharedProcess/sharedProcessMain.js.map",
+        "r7Bytes": 6098201,
+        "r8Bytes": 6098201,
+        "sameSize": true,
+        "equalAfterCommitSwap": false,
+        "equalAfterBuildValuesSwap": true
+      },
+      {
+        "name": "resources/app/node_modules.asar.unpacked/windows-foreground-love/build/Release/foreground_love.node",
+        "r7Bytes": 111616,
+        "r8Bytes": 111616,
+        "sameSize": true,
+        "equalAfterCommitSwap": false,
+        "equalAfterBuildValuesSwap": false
+      },
+      {
+        "name": "resources/app/node_modules.asar.unpacked/node-pty/lib/worker/conoutSocketWorker.js",
+        "r7Bytes": 990,
+        "r8Bytes": 990,
+        "sameSize": true,
+        "equalAfterCommitSwap": true
+      },
+      {
+        "name": "resources/app/node_modules.asar.unpacked/node-pty/lib/shared/conout.js",
+        "r7Bytes": 434,
+        "r8Bytes": 434,
+        "sameSize": true,
+        "equalAfterCommitSwap": true
+      },
+      {
+        "name": "resources/app/node_modules.asar.unpacked/node-pty/build/Release/conpty.node",
+        "r7Bytes": 299520,
+        "r8Bytes": 299520,
+        "sameSize": true,
+        "equalAfterCommitSwap": false,
+        "equalAfterBuildValuesSwap": false
+      },
+      {
+        "name": "resources/app/node_modules.asar.unpacked/node-pty/build/Release/conpty_console_list.node",
+        "r7Bytes": 137216,
+        "r8Bytes": 137216,
+        "sameSize": true,
+        "equalAfterCommitSwap": false,
+        "equalAfterBuildValuesSwap": false
+      },
+      {
+        "name": "resources/app/node_modules.asar.unpacked/native-keymap/build/Release/keymapping.node",
+        "r7Bytes": 169472,
+        "r8Bytes": 169472,
+        "sameSize": true,
+        "equalAfterCommitSwap": false,
+        "equalAfterBuildValuesSwap": false
+      },
+      {
+        "name": "resources/app/node_modules.asar.unpacked/native-is-elevated/build/Release/iselevated.node",
+        "r7Bytes": 111104,
+        "r8Bytes": 111104,
+        "sameSize": true,
+        "equalAfterCommitSwap": false,
+        "equalAfterBuildValuesSwap": false
+      },
+      {
+        "name": "resources/app/node_modules.asar.unpacked/kerberos/build/Release/kerberos.node",
+        "r7Bytes": 200192,
+        "r8Bytes": 200192,
+        "sameSize": true,
+        "equalAfterCommitSwap": false,
+        "equalAfterBuildValuesSwap": false
+      },
+      {
+        "name": "resources/app/node_modules.asar.unpacked/@vscode/windows-registry/build/Release/winregistry.node",
+        "r7Bytes": 120832,
+        "r8Bytes": 120832,
+        "sameSize": true,
+        "equalAfterCommitSwap": false,
+        "equalAfterBuildValuesSwap": false
+      },
+      {
+        "name": "resources/app/node_modules.asar.unpacked/@vscode/windows-process-tree/build/Release/windows_process_tree.node",
+        "r7Bytes": 155136,
+        "r8Bytes": 155136,
+        "sameSize": true,
+        "equalAfterCommitSwap": false,
+        "equalAfterBuildValuesSwap": false
+      },
+      {
+        "name": "resources/app/node_modules.asar.unpacked/@vscode/windows-mutex/build/Release/CreateMutex.node",
+        "r7Bytes": 146432,
+        "r8Bytes": 146432,
+        "sameSize": true,
+        "equalAfterCommitSwap": false,
+        "equalAfterBuildValuesSwap": false
+      },
+      {
+        "name": "resources/app/node_modules.asar.unpacked/@vscode/windows-ca-certs/build/Release/crypt32.node",
+        "r7Bytes": 145408,
+        "r8Bytes": 145408,
+        "sameSize": true,
+        "equalAfterCommitSwap": false,
+        "equalAfterBuildValuesSwap": false
+      },
+      {
+        "name": "resources/app/node_modules.asar.unpacked/@vscode/sqlite3/build/Release/vscode-sqlite3.node",
+        "r7Bytes": 1811456,
+        "r8Bytes": 1811456,
+        "sameSize": true,
+        "equalAfterCommitSwap": false,
+        "equalAfterBuildValuesSwap": false
+      },
+      {
+        "name": "resources/app/node_modules.asar.unpacked/@vscode/spdlog/build/Release/spdlog.node",
+        "r7Bytes": 571392,
+        "r8Bytes": 571392,
+        "sameSize": true,
+        "equalAfterCommitSwap": false,
+        "equalAfterBuildValuesSwap": false
+      },
+      {
+        "name": "resources/app/node_modules.asar.unpacked/@vscode/policy-watcher/build/Release/vscode-policy-watcher.node",
+        "r7Bytes": 189440,
+        "r8Bytes": 189440,
+        "sameSize": true,
+        "equalAfterCommitSwap": false,
+        "equalAfterBuildValuesSwap": false
+      },
+      {
+        "name": "resources/app/node_modules.asar.unpacked/@vscode/native-watchdog/build/Release/watchdog.node",
+        "r7Bytes": 112640,
+        "r8Bytes": 112640,
+        "sameSize": true,
+        "equalAfterCommitSwap": false,
+        "equalAfterBuildValuesSwap": false
+      },
+      {
+        "name": "resources/app/node_modules.asar.unpacked/@vscode/deviceid/build/Release/windows.node",
+        "r7Bytes": 116736,
+        "r8Bytes": 116736,
+        "sameSize": true,
+        "equalAfterCommitSwap": false,
+        "equalAfterBuildValuesSwap": false
+      },
+      {
+        "name": "resources/app/node_modules.asar.unpacked/@parcel/watcher/build/Release/watcher.node",
+        "r7Bytes": 531968,
+        "r8Bytes": 531968,
+        "sameSize": true,
+        "equalAfterCommitSwap": false,
+        "equalAfterBuildValuesSwap": false
+      },
+      {
+        "name": "resources/app/node_modules/@vscode/sandbox-runtime/dist/cli.js",
+        "r7Bytes": 6838,
+        "r8Bytes": 6838,
+        "sameSize": true,
+        "equalAfterCommitSwap": true
+      },
+      {
+        "name": "resources/app/node_modules/@vscode/sandbox-runtime/dist/index.js",
+        "r7Bytes": 648,
+        "r8Bytes": 648,
+        "sameSize": true,
+        "equalAfterCommitSwap": true
+      },
+      {
+        "name": "resources/app/node_modules/@vscode/sandbox-runtime/dist/utils/config-loader.js",
+        "r7Bytes": 1971,
+        "r8Bytes": 1971,
+        "sameSize": true,
+        "equalAfterCommitSwap": true
+      },
+      {
+        "name": "resources/app/node_modules/@vscode/sandbox-runtime/dist/utils/debug.js",
+        "r7Bytes": 952,
+        "r8Bytes": 952,
+        "sameSize": true,
+        "equalAfterCommitSwap": true
+      },
+      {
+        "name": "resources/app/node_modules/@vscode/sandbox-runtime/dist/utils/platform.js",
+        "r7Bytes": 1660,
+        "r8Bytes": 1660,
+        "sameSize": true,
+        "equalAfterCommitSwap": true
+      },
+      {
+        "name": "resources/app/node_modules/@vscode/sandbox-runtime/dist/utils/ripgrep.js",
+        "r7Bytes": 1763,
+        "r8Bytes": 1763,
+        "sameSize": true,
+        "equalAfterCommitSwap": true
+      },
+      {
+        "name": "resources/app/node_modules/@vscode/sandbox-runtime/dist/utils/which.js",
+        "r7Bytes": 947,
+        "r8Bytes": 947,
+        "sameSize": true,
+        "equalAfterCommitSwap": true
+      },
+      {
+        "name": "resources/app/node_modules/@vscode/sandbox-runtime/dist/sandbox/generate-seccomp-filter.js",
+        "r7Bytes": 7566,
+        "r8Bytes": 7566,
+        "sameSize": true,
+        "equalAfterCommitSwap": true
+      },
+      {
+        "name": "resources/app/node_modules/@vscode/sandbox-runtime/dist/sandbox/http-proxy.js",
+        "r7Bytes": 10366,
+        "r8Bytes": 10366,
+        "sameSize": true,
+        "equalAfterCommitSwap": true
+      },
+      {
+        "name": "resources/app/node_modules/@vscode/sandbox-runtime/dist/sandbox/linux-sandbox-utils.js",
+        "r7Bytes": 46782,
+        "r8Bytes": 46782,
+        "sameSize": true,
+        "equalAfterCommitSwap": true
+      },
+      {
+        "name": "resources/app/node_modules/@vscode/sandbox-runtime/dist/sandbox/macos-sandbox-utils.js",
+        "r7Bytes": 30682,
+        "r8Bytes": 30682,
+        "sameSize": true,
+        "equalAfterCommitSwap": true
+      },
+      {
+        "name": "resources/app/node_modules/@vscode/sandbox-runtime/dist/sandbox/parent-proxy.js",
+        "r7Bytes": 17302,
+        "r8Bytes": 17302,
+        "sameSize": true,
+        "equalAfterCommitSwap": true
+      },
+      {
+        "name": "resources/app/node_modules/@vscode/sandbox-runtime/dist/sandbox/sandbox-config.js",
+        "r7Bytes": 10154,
+        "r8Bytes": 10154,
+        "sameSize": true,
+        "equalAfterCommitSwap": true
+      },
+      {
+        "name": "resources/app/node_modules/@vscode/sandbox-runtime/dist/sandbox/sandbox-manager.js",
+        "r7Bytes": 34067,
+        "r8Bytes": 34067,
+        "sameSize": true,
+        "equalAfterCommitSwap": true
+      },
+      {
+        "name": "resources/app/node_modules/@vscode/sandbox-runtime/dist/sandbox/sandbox-schemas.js",
+        "r7Bytes": 267,
+        "r8Bytes": 267,
+        "sameSize": true,
+        "equalAfterCommitSwap": true
+      },
+      {
+        "name": "resources/app/node_modules/@vscode/sandbox-runtime/dist/sandbox/sandbox-utils.js",
+        "r7Bytes": 19281,
+        "r8Bytes": 19281,
+        "sameSize": true,
+        "equalAfterCommitSwap": true
+      },
+      {
+        "name": "resources/app/node_modules/@vscode/sandbox-runtime/dist/sandbox/sandbox-violation-store.js",
+        "r7Bytes": 1767,
+        "r8Bytes": 1767,
+        "sameSize": true,
+        "equalAfterCommitSwap": true
+      },
+      {
+        "name": "resources/app/node_modules/@vscode/sandbox-runtime/dist/sandbox/socks-proxy.js",
+        "r7Bytes": 6876,
+        "r8Bytes": 6876,
+        "sameSize": true,
+        "equalAfterCommitSwap": true
+      },
+      {
+        "name": "resources/app/extensions/mydist/package.json",
+        "r7Bytes": 6055,
+        "r8Bytes": 5879,
+        "sameSize": false,
+        "equalAfterCommitSwap": false,
+        "equalAfterBuildValuesSwap": false
+      },
+      {
+        "name": "resources/app/extensions/mydist/README.md",
+        "r7Bytes": 4965,
+        "r8Bytes": 5232,
+        "sameSize": false,
+        "equalAfterCommitSwap": false,
+        "equalAfterBuildValuesSwap": false
+      },
+      {
+        "name": "bin/sukuna",
+        "r7Bytes": 2008,
+        "r8Bytes": 2008,
+        "sameSize": true,
+        "equalAfterCommitSwap": true
+      }
+    ]
+  }
+}

@@ -14,8 +14,8 @@ const count = (re, text) => (text.match(new RegExp(re.source, 'gi')) ?? []).leng
 /**
  * @param {string} log Claude VSCode.log の本文
  * @returns {{ status: 'pass'|'fail'|'info', launched: boolean, essentialTrafficOnly: number, bridgeNotEnabled: number, autoEnableFailed: number, detail: string }}
+ *  - essential-traffic-only が出ている: fail（包括の変数が効いている。起動の印の有無より先に見る）
  *  - claude.exe が起動していない: info（見られないだけ）
- *  - essential-traffic-only が出ている: fail（包括の変数が効いている）
  *  - それ以外: pass。ただし bridge not enabled・auto-enable failed の回数は detail に残す（記録だけ。未ログインでも出る）
  */
 export function checkClaudeBridge(log) {
@@ -26,11 +26,12 @@ export function checkClaudeBridge(log) {
   const autoEnableFailed = count(AUTO_ENABLE_FAILED, text);
   const base = { launched, essentialTrafficOnly, bridgeNotEnabled, autoEnableFailed };
   const note = `記録: bridge not enabled ${bridgeNotEnabled} 回、auto-enable failed ${autoEnableFailed} 回（未ログインでも出るので合否にしない）`;
-  if (!launched) {
-    return { ...base, status: 'info', detail: `claude.exe が起動していない（Launching Claude on channel が無い）ので見られない。${note}` };
-  }
+  // essential-traffic-only は起動の印より先に見る（印の文言が変わっても、確かな印があれば fail にする）
   if (essentialTrafficOnly) {
     return { ...base, status: 'fail', detail: `essential-traffic-only が ${essentialTrafficOnly} 回出ている（付帯の通信の包括の変数が効いている）。${note}` };
+  }
+  if (!launched) {
+    return { ...base, status: 'info', detail: `claude.exe が起動していない（Launching Claude on channel が無い）ので見られない。${note}` };
   }
   return { ...base, status: 'pass', detail: `essential-traffic-only は出ていない。${note}` };
 }
