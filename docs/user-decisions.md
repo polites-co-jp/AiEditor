@@ -172,7 +172,7 @@
 
 | 論点 | 裁定 |
 |---|---|
-| Claude Code の CLI 自身が送る付帯の通信（テレメトリ、エラーの報告、自動更新の確認など） | 止める。CLI の本来の通信（Claude との対話）は残す。このエディタから起動する CLI にだけ、環境変数 `CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC=1` を渡す（`mydist` の既定に書く）。普段のターミナルの `claude` には効かせない。CLI の自動更新が止まるので、CLI の版は台帳の Claude Code 拡張の更新で上がる。**2026-12-04 に手段を改めた**（包括の変数は Remote Control も止めるため、個別の変数に分ける。下の「裁定（2026-12-04、…Remote Control…）」） |
+| Claude Code の CLI 自身が送る付帯の通信（テレメトリ、エラーの報告、自動更新の確認など） | 止める。CLI の本来の通信（Claude との対話）は残す。このエディタから起動する CLI にだけ、環境変数 `CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC=1` を渡す（`mydist` の既定に書く）。普段のターミナルの `claude` には効かせない。CLI の自動更新が止まるので、CLI の版は台帳の Claude Code 拡張の更新で上がる。**2026-12-04 に取り消した**（Claude Code の通信は止めない。下の「裁定（2026-12-04、Remote Control の件の続き。Claude Code の通信を止めない）」） |
 | Claude の宛先を観測して許可の一覧を確定させる監査（パネルから1文を送る手の操作が要る） | 自作のビルドができてから行う。Phase 2 の終わりの動作の確認（手の項目でパネルから送信する）と同じ回に行う。CLI の宛先に名前を付けるための DNS の記録（管理者の権限）を有効にするかは、そのときに諮る。それまで許可の一覧の Claude の行は裁定から書いた仮のもの |
 
 ## 記録（2026-11-13、.env の拡張を決めた。裁定の当てはめ）
@@ -185,7 +185,7 @@
 
 | 論点 | 扱い |
 |---|---|
-| `CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC` で止まらない CLI の通信 | 公式のプラグインのマーケットプレイスの自動登録は「付帯の通信」に当たるので、`CLAUDE_CODE_DISABLE_OFFICIAL_MARKETPLACE_AUTOINSTALL=1` も渡して止める。WebFetch の宛先の安全確認（`api.anthropic.com`）は Claude の作業に伴う安全のための確認なので止めない。根拠: `tasks/2026-11-13-p1-ledger-mydist-decisions/handoff-notes.md` の「未解決の点」3 |
+| `CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC` で止まらない CLI の通信 | 公式のプラグインのマーケットプレイスの自動登録は「付帯の通信」に当たるので、`CLAUDE_CODE_DISABLE_OFFICIAL_MARKETPLACE_AUTOINSTALL=1` も渡して止める。WebFetch の宛先の安全確認（`api.anthropic.com`）は Claude の作業に伴う安全のための確認なので止めない。根拠: `tasks/2026-11-13-p1-ledger-mydist-decisions/handoff-notes.md` の「未解決の点」3。**2026-12-04 に取り消した**（Claude Code の通信は止めない） |
 
 ## 記録（2026-11-14、Phase 2 の段階 A の作業で出た点。リーダーの判断）
 
@@ -783,5 +783,22 @@
 
 | 論点 | 裁定 |
 |---|---|
-| 直し方 | **変数を細かく分ける**（ユーザーの答え「変数を細かく分ける（推奨）」）。mydist の既定から包括の `CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC` を外し、テレメトリ・エラーの報告・自動更新の確認などを個別の変数で止める。Remote Control が動く組み合わせを課が確かめ、スモークと通信の監査で検証する。別案（変数を外すだけ、今のままにする）は採らない |
+| 直し方（同じ日の続きの裁定で置き換えた） | **変数を細かく分ける**（ユーザーの答え「変数を細かく分ける（推奨）」）。mydist の既定から包括の `CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC` を外し、テレメトリ・エラーの報告・自動更新の確認などを個別の変数で止める。Remote Control が動く組み合わせを課が確かめ、スモークと通信の監査で検証する。別案（変数を外すだけ、今のままにする）は採らない |
 | 2026-11-13 の裁定（CLI の付帯の通信を止める）との関係 | 改める。「付帯の通信を止める」の方針は保ち、手段を包括の変数から個別の変数に変える。Remote Control（ユーザーが使う機能）のための通信は付帯の通信に含めない。`CLAUDE_CODE_DISABLE_OFFICIAL_MARKETPLACE_AUTOINSTALL=1` は残す |
+
+## 裁定（2026-12-04、Remote Control の件の続き。Claude Code の通信を止めない）
+
+上の裁定（変数を細かく分ける）の後に、蒙恬が公式の資料と 2.1.322 の CLI のコードで確かめた（`tasks/2026-12-04-remote-control/env-vars-decision.md`）。
+- 包括の変数は機能のフラグの取得も止め、Remote Control を使えなくする（公式 env-vars の頁: "Also disables feature-flag fetching, which makes Remote Control … unavailable"）。
+- `DISABLE_TELEMETRY` だけなら Remote Control は使える。ただし、既定の自動接続が働かず、Trusted Devices を求める組織では使えない。
+- 個別の変数に分けても、起動のときの設定・モデルの目録・fast mode の可用性・公式の MCP の目録の取得、PR の状態の確認などは止まらない。
+
+この事実を諮った問いへの答え。
+
+| 論点 | 裁定 |
+|---|---|
+| Sukuna から起動する Claude Code の通信 | **Claude 関連の通信はすべて素通しする**（ユーザーの答え「claude関連の通信はすべて素通しする」。確かめの問いに「変数をすべて外す（推奨）」）。mydist の既定から `claudeCode.environmentVariables` を外し、`CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC`・`CLAUDE_CODE_DISABLE_OFFICIAL_MARKETPLACE_AUTOINSTALL` を含む変数を何も渡さない。テレメトリ・エラーの報告・自動更新・フィードバック・公式のマーケットプレイスの自動登録も止めない。普段のターミナルの `claude` と同じになり、Remote Control の自動接続も効く |
+| 2026-11-13 の裁定（CLI の付帯の通信を止める）と、同じ日の当てはめ（マーケットプレイスの自動登録を止める） | Claude Code については取り消す。エディタ本体（Code - OSS）の付帯の通信を止める裁定は、そのまま |
+| すぐ上の裁定（変数を細かく分ける） | この裁定で置き換える |
+| ユーザーの利用の状態 | 「Require trusted devices」は入れておらず、プランは pro・max・team・enterprise のどれか（ユーザーの答え「どちらも問題ない」） |
+| スモークの `Remote Control auto-enable failed` の基準での扱い（リーダーの判断） | 基準はそのまま（3回の和）。台本の環境は未ログインで、この誤りと `bridge not enabled` は出続けうる。`claude.bridge` の項目は `essential-traffic-only` が出たら FAIL にする |
