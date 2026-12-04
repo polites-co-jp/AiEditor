@@ -17,6 +17,7 @@ import {
 } from './common.mjs';
 import { buildUserSettings, defaultExtensionIds, findVsix, prepareExtensions, prepareRunDir, readLedger } from './env.mjs';
 import { COMPLETION_POSITIONS, createWorkspace, diffFixtures } from './fixtures.mjs';
+import { checkClaudeBridge } from './claude-bridge.mjs';
 
 const HERE = fileURLToPath(new URL('.', import.meta.url));
 export const PROBE_DIR = resolve(HERE, '..', 'probe');
@@ -521,6 +522,9 @@ export async function runSmoke(opts, log = console.log) {
         `${mine.length} 個: ${desc}。ログの MCP port ${portInLog ?? 'なし'}${portInLog && mine.some((l) => String(l.port) === portInLog) ? '（.lock の port と一致）' : '（.lock の port とは別）'}。` +
         (opts.keepLocks ? '消していない' : `後始末で消した ${removedLocks.length} 個（自分のものだけ）`));
     }
+    // 2026-12-04 の裁定: 付帯の通信の包括の変数で Remote Control の bridge を止めていないこと
+    const bridge = checkClaudeBridge(claudeLog);
+    add('claude.bridge', 'claude-code', 'Claude Code の bridge（Remote Control）が付帯の通信の変数で止められていない', bridge.status, bridge.detail);
     if (notMine.length) add('claude.lock-foreign', 'claude-code', '他人の .lock には触れていない', 'info', `増えたが木のものでない .lock: ${notMine.map((l) => l.port).join(', ')}（消していない）`);
   }
 

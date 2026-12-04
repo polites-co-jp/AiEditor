@@ -3,7 +3,7 @@
 - タグ: product（企画・開発）
 - 担当: meng-tian（蒙恬）。検証は ooka-echizen（大岡越前守）
 - 依頼日: 2026-12-04
-- 状態: 依頼中
+- 状態: 完了（2026-12-04。大岡越前守の検証に合格）
 
 ## 目的
 
@@ -55,12 +55,18 @@
 
 ## 結果
 
-（完了後にリーダーが記入する）
+- 公式の資料（code.claude.com/docs/en/env-vars・remote-control・data-usage）と 2.1.322 の CLI のコードで、`CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC` が機能のフラグの取得を止め、Remote Control を使えなくすることを裏づけた（`env-vars-decision.md`）。
+- 初めは個別の変数6件に分けたが、その事実を諮った続きの裁定（変数を何も渡さない）で置き換え、`extensions-src/mydist/package.json` から `claudeCode.environmentVariables` をキーごと外した。README も直した。
+- 手順3（CLI を起動しての確かめ）は、許可が無いことと未ログインでは見分けられないことから行わず、コードを読んで代えた（`bridge-check.md`）。
+- docs/04・05・install.md は `docs-changes.md` の案Aのとおりリーダーが直した。
+- 大岡越前守の検証に合格（`tasks/2026-12-04-remote-control-verify/verification-remote-control.md`）。
 
 ## 未解決
 
-（完了後に記入する）
+- `bridge-check.md` に、採らなかった案（6件の変数）の記録だという注記が無い（検証の指摘5）。
+- 試しの台本 `scripts/trial-claude-*.mjs` と `tmp/b/trial-rc/` は、消す許可を持つ人がおらず残っている（コミットしない）。
+- 実物での確かめ（新しい版のビルド・入れ替えの後、スマートフォンから）。
 
 ## 次の担当
 
-大岡越前守（検証）。合格の後、ビルド・入れ替えの依頼と、ユーザーのスマートフォンからの手の確かめ
+新しい版のビルド・スモーク・通信の監査・入れ替え（別の依頼）

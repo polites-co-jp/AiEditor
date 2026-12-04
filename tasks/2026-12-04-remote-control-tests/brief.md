@@ -3,7 +3,7 @@
 - タグ: product（企画・開発）
 - 担当: cao-shen（曹参）。検証は ooka-echizen（大岡越前守）
 - 依頼日: 2026-12-04
-- 状態: 依頼中
+- 状態: 完了（2026-12-04。大岡越前守の検証に合格）
 
 ## 目的
 
@@ -38,12 +38,18 @@
 
 ## 結果
 
-（完了後にリーダーが記入する）
+- `tests/mydist-defaults.test.mjs`（新規 11件。`claudeCode.environmentVariables` が無いこと、変数名が書かれていないこと、他の既定が残ること）。
+- スモークに `claude.bridge` を足した（`tests/smoke/lib/claude-bridge.mjs`・`run.mjs`）。`essential-traffic-only` で FAIL、`bridge not enabled`・`auto-enable failed` は記録だけ、claude.exe が起動しない回は INFO。基準の扱いは案 B（そのまま）。
+- 通信の監査の案は、Claude Code の通信を止めない前提に書き直した（`test-notes.md`）。
+- 大岡越前守の検証に合格（`tasks/2026-12-04-remote-control-verify/verification-remote-control.md`）。
 
 ## 未解決
 
-（完了後に記入する）
+- `handoff-notes.md` が差し戻し前のまま（件数 99、表との一致の行）（検証の指摘1）。
+- `claude-bridge.mjs` が起動の判定を先にするため、ログの文言が変わると `essential-traffic-only` を見逃す（指摘2）。
+- `tasks/2026-11-13-p1-smoke/smoke-design.md` の claude-code の組に `claude.bridge` が無い（指摘3）。
+- 使わない `mydist-fixed-sample.json` は、消す許可を持つ人がおらず残っている（コミットしない）。
 
 ## 次の担当
 
-大岡越前守（検証）
+曹参（指摘1〜3の直し）
