@@ -1,0 +1,2 @@
+cli-run.test.mjs                   tests   14  pass   14  fail   0  skip   0
+TOTAL                              tests   14  pass   14  fail   0  skip   0

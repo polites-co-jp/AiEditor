@@ -1,0 +1,120 @@
+﻿{
+    "DailyArgvTouched":  [
+
+                         ],
+    "DailyArgvAfter":  [
+                           {
+                               "Path":  "C:\\Users\\kou_z\\.vscode\\argv.json",
+                               "Exists":  false,
+                               "LastWriteUtc":  null
+                           },
+                           {
+                               "Path":  "C:\\Users\\kou_z\\.vscode-oss\\argv.json",
+                               "Exists":  false,
+                               "LastWriteUtc":  null
+                           },
+                           {
+                               "Path":  "C:\\Users\\kou_z\\.shuko\\argv.json",
+                               "Exists":  true,
+                               "LastWriteUtc":  "2026-11-16T16:05:20.6072554Z"
+                           },
+                           {
+                               "Path":  "C:\\Users\\kou_z\\.sukuna\\argv.json",
+                               "Exists":  true,
+                               "LastWriteUtc":  "2026-11-16T16:05:20.6072554Z"
+                           }
+                       ],
+    "RunDataLeftOver":  [
+
+                        ],
+    "StaleRunDirsBefore":  [
+
+                           ],
+    "Label":  "r9gate-r8-folder",
+    "Exe":  "E:/develop/self/Team/projects/ai-editor/tmp/b/p2/1.146.0-p5-c-all-r8-ooka/Sukuna-win32-x64-1.146.0-p5-c-all-r8/Sukuna.exe",
+    "ExeVersion":  "1.146.0",
+    "EnvDir":  "tasks/2026-11-14-p2-gates/netaudit-env",
+    "Workspace":  {
+                      "Path":  "E:\\develop\\self\\Team\\projects\\ai-editor\\tmp\\ws",
+                      "Commit":  "2385a2ff1ea22ceaa5a039500f3f88361eef2392",
+                      "Dirty":  true
+                  },
+    "OpenFiles":  [
+                      "E:\\develop\\self\\Team\\projects\\ai-editor\\tmp\\ws\\apps\\api\\src\\routes\\extraction.ts",
+                      "E:\\develop\\self\\Team\\projects\\ai-editor\\tmp\\ws\\local-apps\\topic-clusterer\\topic_clusterer\\labeling.py"
+                  ],
+    "Warmup":  1,
+    "Runs":  5,
+    "Milestone":  false,
+    "EmptyWindow":  false,
+    "LaunchWaitSeconds":  30,
+    "SettleSeconds":  120,
+    "StopWaitSeconds":  10,
+    "PrimaryMetric":  "PrivateExclClaude",
+    "Metrics":  {
+                    "PrivateExclClaude":  {
+                                              "Values":  [
+                                                             939909120,
+                                                             931979264,
+                                                             952397824,
+                                                             958230528,
+                                                             950251520
+                                                         ],
+                                              "Stats":  {
+                                                            "Count":  5,
+                                                            "Median":  950251520,
+                                                            "Min":  931979264,
+                                                            "Max":  958230528,
+                                                            "Range":  26251264
+                                                        }
+                                          },
+                    "PrivateInclClaude":  {
+                                              "Values":  [
+                                                             939909120,
+                                                             931979264,
+                                                             952397824,
+                                                             958230528,
+                                                             950251520
+                                                         ],
+                                              "Stats":  {
+                                                            "Count":  5,
+                                                            "Median":  950251520,
+                                                            "Min":  931979264,
+                                                            "Max":  958230528,
+                                                            "Range":  26251264
+                                                        }
+                                          },
+                    "WorkingSetExclClaude":  {
+                                                 "Values":  [
+                                                                1318629376,
+                                                                1306898432,
+                                                                1325543424,
+                                                                1323851776,
+                                                                1336315904
+                                                            ],
+                                                 "Stats":  {
+                                                               "Count":  5,
+                                                               "Median":  1323851776,
+                                                               "Min":  1306898432,
+                                                               "Max":  1336315904,
+                                                               "Range":  29417472
+                                                           }
+                                             },
+                    "WorkingSetInclClaude":  {
+                                                 "Values":  [
+                                                                1318629376,
+                                                                1306898432,
+                                                                1325543424,
+                                                                1323851776,
+                                                                1336315904
+                                                            ],
+                                                 "Stats":  {
+                                                               "Count":  5,
+                                                               "Median":  1323851776,
+                                                               "Min":  1306898432,
+                                                               "Max":  1336315904,
+                                                               "Range":  29417472
+                                                           }
+                                             }
+                }
+}

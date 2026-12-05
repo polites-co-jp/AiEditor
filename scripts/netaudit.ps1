@@ -49,6 +49,7 @@ param(
     [switch]$NoNetLog,
     [switch]$NoNodeDebug,      # do not set NODE_DEBUG=net / ELECTRON_ENABLE_LOGGING=1 (host names of Node code)
     [switch]$NoHints,          # skip the weak name hints (reverse lookup, forward lookup of allowlist hosts)
+    [switch]$EmptyWindow,      # start an empty window (no folder, no files). Same name and meaning as measure.ps1. Default (open the workspace) is unchanged
     [switch]$KeepData,
     [switch]$CleanStale,
     [string]$StaleFilter = '*',
@@ -62,7 +63,7 @@ $na = @{
     LaunchWaitSeconds = $LaunchWaitSeconds; OutDir = $OutDir; Allowlist = $Allowlist; Previous = $Previous
     NetLogDir = $NetLogDir; NoNetLog = [bool]$NoNetLog; NoNodeDebug = [bool]$NoNodeDebug; NoHints = [bool]$NoHints
     WorkRoot = $WorkRoot; ProcessName = $ProcessName; KeepData = [bool]$KeepData; Force = [bool]$Force
-    CleanStale = [bool]$CleanStale; StaleFilter = $StaleFilter
+    CleanStale = [bool]$CleanStale; StaleFilter = $StaleFilter; EmptyWindow = [bool]$EmptyWindow
 }
 $naIsLibrary = ($MyInvocation.InvocationName -eq '.')
 
@@ -840,6 +841,7 @@ function New-AuditMarkdown {
     $new = @(Get-NewDestinations $Rows)
     $md = @("# Network audit: $($Meta.Label)", '',
         "- editor: $($Meta.Exe)",
+        "- launch: $(if ($Meta.PSObject.Properties['EmptyWindow'] -and $Meta.EmptyWindow) { 'empty window (no folder, no files)' } else { 'folder window (workspace given)' })",
         "- duration: $($Meta.DurationSeconds) s, interval: $($Meta.IntervalSeconds) s, samples: $($Meta.Samples)",
         "- destinations: editor $($editor.Count), claude $($claude.Count)",
         "- not in allowlist: $($unlisted.Count)",
@@ -906,6 +908,12 @@ function New-AuditMarkdown {
 function Invoke-NetAudit {
     param($P)
     $ErrorActionPreference = 'Stop'
+    $emptyWindow = [bool]$P.EmptyWindow
+    if ($emptyWindow) {
+        # empty window: no workspace, no files (docs/06 section 5; same rule as measure.ps1). Checked before anything starts.
+        if ($P.Workspace) { throw '-EmptyWindow cannot be combined with -Workspace' }
+        if ($P.OpenFiles -and @($P.OpenFiles).Count -gt 0) { throw '-EmptyWindow cannot be combined with -OpenFiles' }
+    }
     if (-not $P.EnvDir -or -not (Test-Path -LiteralPath $P.EnvDir)) { throw "-EnvDir not found: $($P.EnvDir)" }
     if (-not $P.Exe) {
         $rec = Read-P0EnvRecord $P.EnvDir
@@ -913,16 +921,23 @@ function Invoke-NetAudit {
     }
     if (-not $P.Exe -or -not (Test-Path -LiteralPath $P.Exe)) { throw "-Exe not found (and no p0-env.json with editor.exe): $($P.Exe)" }
     if (-not $P.Label) { throw '-Label is required' }
-    if (-not $P.Workspace) { $P.Workspace = Get-DefaultWorkspace }
-    if (-not (Test-Path -LiteralPath $P.Workspace)) { throw "-Workspace not found: $($P.Workspace)" }
+    if (-not $emptyWindow) {
+        if (-not $P.Workspace) { $P.Workspace = Get-DefaultWorkspace }
+        if (-not (Test-Path -LiteralPath $P.Workspace)) { throw "-Workspace not found: $($P.Workspace)" }
+    }
     if ($P.IntervalSeconds -lt 1) { throw '-IntervalSeconds must be 1 or more' }
     # -File passes "a,b" as one string: split it, and check that there are two existing files
-    $ofiles = $P.OpenFiles
-    if (-not $ofiles -or @($ofiles).Count -eq 0) { $ofiles = @(Get-DefaultOpenFiles) }
-    $of = Resolve-OpenFiles -Files $ofiles -Workspace $P.Workspace
-    foreach ($w in $of.Warnings) { Write-Warning $w }
-    if ($of.Errors.Count -gt 0) { throw ("-OpenFiles: " + ($of.Errors -join '; ')) }
-    $P.OpenFiles = $of.Files
+    if ($emptyWindow) {
+        $P.OpenFiles = @()
+    }
+    else {
+        $ofiles = $P.OpenFiles
+        if (-not $ofiles -or @($ofiles).Count -eq 0) { $ofiles = @(Get-DefaultOpenFiles) }
+        $of = Resolve-OpenFiles -Files $ofiles -Workspace $P.Workspace
+        foreach ($w in $of.Warnings) { Write-Warning $w }
+        if ($of.Errors.Count -gt 0) { throw ("-OpenFiles: " + ($of.Errors -join '; ')) }
+        $P.OpenFiles = $of.Files
+    }
     $procName = $P.ProcessName
     if (-not $procName) { $procName = [IO.Path]::GetFileName($P.Exe) }
     if (-not $P.WorkRoot) { $P.WorkRoot = Get-DefaultWorkRoot }
@@ -974,7 +989,7 @@ function Invoke-NetAudit {
     try {
         # time zero = just before the editor is started (B-7); first-seen seconds are measured from here
         $t0 = Get-Date
-        $launchArgs = Get-EditorArguments -User $data.User -Ext $data.Ext -Workspace $P.Workspace
+        $launchArgs = Get-EditorArguments -User $data.User -Ext $data.Ext -Workspace $P.Workspace -EmptyWindow:$emptyWindow
         if ($netLogPath) { $launchArgs = $launchArgs + ' --log-net-log="' + $netLogPath + '"' }
         if ($nodeOut) {
             $launched = Start-EditorProcess -Exe $P.Exe -Arguments $launchArgs -Portable $data.User -ExtraEnv @{ NODE_DEBUG = 'net'; ELECTRON_ENABLE_LOGGING = '1' } -StdoutFile $nodeOut -StderrFile $nodeErr
@@ -1103,6 +1118,7 @@ function Invoke-NetAudit {
         Allowlist = $allowPath; AllowlistMissing = $allow.Missing; Previous = $P.Previous
         NetLogPath = $netLogPath; NetLogEvents = $(if ($netLog) { $netLog.Events } else { 0 }); NetLogComplete = $(if ($netLog) { $netLog.Complete } else { $false })
         NetLogFilesRemoved = ($logStuck.Count -eq 0); NetLogFilesStuck = $logStuck
+        EmptyWindow = $emptyWindow
     }
     ([ordered]@{ Meta = $meta; Destinations = $rows }) | ConvertTo-Json -Depth 6 | Set-Content -LiteralPath (Join-Path $outDir 'destinations.json') -Encoding UTF8
     $md = New-AuditMarkdown -Meta ([pscustomobject]$meta) -Rows $rows -HasPrevious ($null -ne $prev) -AllowlistInfo $allow -NetLogHostRows $nlRows

@@ -1,0 +1,2 @@
+measure.tests.ps1                  tests  148  pass  148  fail   0  skip   0  exit 0
+TOTAL                              tests  148  pass  148  fail   0  skip   0

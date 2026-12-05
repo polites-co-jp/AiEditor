@@ -322,6 +322,32 @@ export function panelTitleState(titles, nameShort) {
   };
 }
 
+/**
+ * 窓のタイトルの項目の判定（純粋）。{ id, group, title, status, detail } を返す。
+ * 2026-12-06 の直し（r9 の関門の指摘 T1）: 主プロセスの MainWindowTitle は窓1つ分しか返さず、2つめの窓（空の窓。
+ * recent-projects が仕様どおり画面を開く）を開いた回は、そちらの題が返る。window1 を見ている保証が無いので、
+ * フォルダーの窓の項目は info にする（window1 の画面の有無は probe の ext.recent-projects.no-panel・panel-not-loaded が見る。
+ * 窓のタイトルでの確認は --no-second-window の回）。空の窓の検査は窓が1つなので、そのまま pass/fail。
+ */
+export function windowTitleCheck({ emptyWindow, titles, nameShort, secondWindowOpened }) {
+  const list = (Array.isArray(titles) ? titles : []).map(String);
+  const t = panelTitleState(list, nameShort);
+  if (emptyWindow) {
+    const id = 'empty.window-title';
+    if (!list.length) return { id, group: 'empty', title: '窓のタイトルから画面の有無を見る', status: 'info', detail: '窓のタイトルが取れなかった（見えない）' };
+    return { id, group: 'empty', title: `空の窓のタイトルが「最近のプロジェクト - ${nameShort}」になる`, status: t.hasPanelTitle ? 'pass' : 'fail', detail: `窓のタイトル: ${JSON.stringify(list)}` };
+  }
+  const id = 'ext.recent-projects.window-title';
+  if (!list.length) return { id, group: 'base', title: '窓のタイトルから画面の有無を見る', status: 'info', detail: '窓のタイトルが取れなかった（見えない）' };
+  if (secondWindowOpened) {
+    return {
+      id, group: 'base', title: 'フォルダーを開いた窓のタイトルに「最近のプロジェクト」が出ない（2つめの窓を開いた回は見ない）', status: 'info',
+      detail: `2つめの窓（空の窓）を開いた回は、取れるタイトルが window1 のものとは限らない（空の窓には画面が開いてよい）ので判定しない。window1 の画面の有無は ext.recent-projects.no-panel・panel-not-loaded で見る。窓のタイトルでの確認は --no-second-window の回。取れたタイトル: ${JSON.stringify(list)}`,
+    };
+  }
+  return { id, group: 'base', title: 'フォルダーを開いた窓のタイトルに「最近のプロジェクト」が出ない（画面が開いていない）', status: t.mentionsPanel ? 'fail' : 'pass', detail: `窓のタイトル: ${JSON.stringify(list)}` };
+}
+
 /** 起動した木のうち、窓を持つプロセスの窓のタイトル（空でないもの）。取れなければ空の配列。 */
 export function windowTitles(pids) {
   const ids = (pids ?? []).map(Number).filter((n) => Number.isInteger(n) && n > 0);
@@ -581,10 +607,8 @@ export async function runSmoke(opts, log = console.log) {
     }
     // 窓のタイトル（webview のタブが前に出ると「最近のプロジェクト - <nameShort>」になる。開発用の拡張を読むので前に [Extension Development Host] が付く）
     const titles = titlesBeforeStop; // 止める前に取っておいたもの
-    const t =panelTitleState(titles, editor.nameShort);
-    if (!titles.length) add(emptyWindow ? 'empty.window-title' : 'ext.recent-projects.window-title', emptyWindow ? 'empty' : 'base', '窓のタイトルから画面の有無を見る', 'info', '窓のタイトルが取れなかった（見えない）');
-    else if (emptyWindow) add('empty.window-title', 'empty', `空の窓のタイトルが「最近のプロジェクト - ${editor.nameShort}」になる`, t.hasPanelTitle ? 'pass' : 'fail', `窓のタイトル: ${JSON.stringify(titles)}`);
-    else add('ext.recent-projects.window-title', 'base', 'フォルダーを開いた窓のタイトルに「最近のプロジェクト」が出ない（画面が開いていない）', t.mentionsPanel ? 'fail' : 'pass', `窓のタイトル: ${JSON.stringify(titles)}`);
+    const wt = windowTitleCheck({ emptyWindow, titles, nameShort: editor.nameShort, secondWindowOpened: window2 !== null });
+    add(wt.id, wt.group, wt.title, wt.status, wt.detail);
     add('ext.recent-projects.l10n', emptyWindow ? 'empty' : 'base', '日本語の表示で No bundle location found が出ない（recent-projects）', rpLog.bundleMissing ? 'fail' : 'pass', rpLog.bundleMissing ? 'exthost.log に No bundle location found がある' : '出ていない');
   }
 

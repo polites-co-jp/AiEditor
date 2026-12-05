@@ -1,0 +1,2 @@
+commit-author.test.mjs             tests    2  pass    2  fail   0  skip   0
+TOTAL                              tests    2  pass    2  fail   0  skip   0

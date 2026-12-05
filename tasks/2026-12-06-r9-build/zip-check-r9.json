@@ -1,0 +1,1641 @@
+{
+  "zip": "tmp/b/dist/1.146.0-p5-c-all-r9.zip",
+  "prevZip": "tmp/b/dist/1.146.0-p5-c-all-r8.zip",
+  "sha256": "382caabd4e16a9985b537ebe62999d2349c04431399874c0f4b8d914ac28e018",
+  "bytes": 220115669,
+  "entryCount": 2147,
+  "tops": [
+    "Sukuna-win32-x64-1.146.0-p5-c-all-r9"
+  ],
+  "files": {
+    "Sukuna.exe": true,
+    "bin/sukuna.cmd": true,
+    "bin/sukuna": true,
+    "resources/app/product.json": true
+  },
+  "exeAtTop": [
+    "Sukuna.exe"
+  ],
+  "binEntries": [
+    "bin/sukuna",
+    "bin/sukuna.cmd"
+  ],
+  "builtinIds": [
+    "sukuna.recent-projects",
+    "sukuna.notion-sync",
+    "sukuna.mydist",
+    "sukuna.language-pack-ja"
+  ],
+  "own": {
+    "mydist": {
+      "present": true,
+      "id": "sukuna.mydist",
+      "version": "0.0.1",
+      "zipFileCount": 3,
+      "repoFileCount": 3,
+      "zipFiles": [
+        "README.md",
+        "ThirdPartyNotices.txt",
+        "package.json"
+      ],
+      "onlyZip": [],
+      "onlyRepo": [],
+      "sameCount": 2,
+      "differ": [
+        {
+          "file": "package.json",
+          "zipBytes": 5879,
+          "repoBytes": 8924,
+          "zipSha256": "0a8fb9846e2e515bdc76bf6cec24e696c0a792e9a5a7fccb1a368cca063d2f9d",
+          "repoSha256": "f331a3778e241df4012abf78b69a8f10627920d79f54e6d8aa2c611d1a918072",
+          "jsonEqual": false,
+          "topKeysDiffer": [
+            "contributes"
+          ],
+          "contributesKeysDiffer": [
+            "configurationDefaults"
+          ]
+        }
+      ]
+    },
+    "notion-sync": {
+      "present": true,
+      "id": "sukuna.notion-sync",
+      "version": "0.0.1",
+      "zipFileCount": 5,
+      "repoFileCount": 5,
+      "zipFiles": [
+        "README.md",
+        "ThirdPartyNotices.txt",
+        "dist/extension.js",
+        "dist/i18n/sukuna.notion-sync.ja.i18n.json",
+        "package.json"
+      ],
+      "onlyZip": [],
+      "onlyRepo": [],
+      "sameCount": 3,
+      "differ": [
+        {
+          "file": "dist/i18n/sukuna.notion-sync.ja.i18n.json",
+          "zipBytes": 57,
+          "repoBytes": 82,
+          "zipSha256": "56d49990d524563366e627b9ef4fc080d74084d494286708bc361b3aa4cd9d0e",
+          "repoSha256": "1f9a7de849d529a3a3b425a0bb82ea809742881ef1c8924f4991c87750c62916",
+          "jsonEqual": true
+        },
+        {
+          "file": "package.json",
+          "zipBytes": 2155,
+          "repoBytes": 2942,
+          "zipSha256": "f06ffd97c7fee80811cefc8b054082f2cd2ddf79c9c4b703825611e85b64e509",
+          "repoSha256": "192b379da0c975b2ab35409e23e7e3fe7e54fe521477d1fe5be089518c2c919d",
+          "jsonEqual": true
+        }
+      ]
+    },
+    "recent-projects": {
+      "present": true,
+      "id": "sukuna.recent-projects",
+      "version": "0.0.1",
+      "zipFileCount": 5,
+      "repoFileCount": 5,
+      "zipFiles": [
+        "README.md",
+        "dist/extension.js",
+        "dist/i18n/sukuna.recent-projects.ja.i18n.json",
+        "dist/panel.js",
+        "package.json"
+      ],
+      "onlyZip": [],
+      "onlyRepo": [],
+      "sameCount": 3,
+      "differ": [
+        {
+          "file": "dist/i18n/sukuna.recent-projects.ja.i18n.json",
+          "zipBytes": 57,
+          "repoBytes": 82,
+          "zipSha256": "56d49990d524563366e627b9ef4fc080d74084d494286708bc361b3aa4cd9d0e",
+          "repoSha256": "1f9a7de849d529a3a3b425a0bb82ea809742881ef1c8924f4991c87750c62916",
+          "jsonEqual": true
+        },
+        {
+          "file": "package.json",
+          "zipBytes": 1033,
+          "repoBytes": 1356,
+          "zipSha256": "d086674b07857edef879d1bd0af9b20f9533bc8d12e5d39cc0dcfefac900930d",
+          "repoSha256": "18241a09e759329aaa997f6e58d0377b3c92e1045b432a64c7ab5924d9c17c85",
+          "jsonEqual": true
+        }
+      ]
+    },
+    "language-pack-ja": {
+      "present": true,
+      "id": "sukuna.language-pack-ja",
+      "version": "1.146.0",
+      "zipFileCount": 98,
+      "repoFileCount": 98,
+      "zipFiles": [
+        "README.md",
+        "ThirdPartyNotices.txt",
+        "dist/translations/extensions/ms-vscode.js-debug.i18n.json",
+        "dist/translations/extensions/vscode.bat.i18n.json",
+        "dist/translations/extensions/vscode.builtin-notebook-renderers.i18n.json",
+        "dist/translations/extensions/vscode.clojure.i18n.json",
+        "dist/translations/extensions/vscode.coffeescript.i18n.json",
+        "dist/translations/extensions/vscode.configuration-editing.i18n.json",
+        "dist/translations/extensions/vscode.cpp.i18n.json",
+        "dist/translations/extensions/vscode.csharp.i18n.json",
+        "dist/translations/extensions/vscode.css-language-features.i18n.json",
+        "dist/translations/extensions/vscode.css.i18n.json",
+        "dist/translations/extensions/vscode.dart.i18n.json",
+        "dist/translations/extensions/vscode.debug-auto-launch.i18n.json",
+        "dist/translations/extensions/vscode.debug-server-ready.i18n.json",
+        "dist/translations/extensions/vscode.diff.i18n.json",
+        "dist/translations/extensions/vscode.docker.i18n.json",
+        "dist/translations/extensions/vscode.dotenv.i18n.json",
+        "dist/translations/extensions/vscode.emmet.i18n.json",
+        "dist/translations/extensions/vscode.extension-editing.i18n.json",
+        "dist/translations/extensions/vscode.fsharp.i18n.json",
+        "dist/translations/extensions/vscode.git-base.i18n.json",
+        "dist/translations/extensions/vscode.git.i18n.json",
+        "dist/translations/extensions/vscode.github-authentication.i18n.json",
+        "dist/translations/extensions/vscode.github.i18n.json",
+        "dist/translations/extensions/vscode.go.i18n.json",
+        "dist/translations/extensions/vscode.groovy.i18n.json",
+        "dist/translations/extensions/vscode.grunt.i18n.json",
+        "dist/translations/extensions/vscode.gulp.i18n.json",
+        "dist/translations/extensions/vscode.handlebars.i18n.json",
+        "dist/translations/extensions/vscode.hlsl.i18n.json",
+        "dist/translations/extensions/vscode.html-language-features.i18n.json",
+        "dist/translations/extensions/vscode.html.i18n.json",
+        "dist/translations/extensions/vscode.ini.i18n.json",
+        "dist/translations/extensions/vscode.ipynb.i18n.json",
+        "dist/translations/extensions/vscode.jake.i18n.json",
+        "dist/translations/extensions/vscode.java.i18n.json",
+        "dist/translations/extensions/vscode.javascript.i18n.json",
+        "dist/translations/extensions/vscode.json-language-features.i18n.json",
+        "dist/translations/extensions/vscode.json.i18n.json",
+        "dist/translations/extensions/vscode.julia.i18n.json",
+        "dist/translations/extensions/vscode.latex.i18n.json",
+        "dist/translations/extensions/vscode.less.i18n.json",
+        "dist/translations/extensions/vscode.log.i18n.json",
+        "dist/translations/extensions/vscode.lua.i18n.json",
+        "dist/translations/extensions/vscode.make.i18n.json",
+        "dist/translations/extensions/vscode.markdown-language-features.i18n.json",
+        "dist/translations/extensions/vscode.markdown-math.i18n.json",
+        "dist/translations/extensions/vscode.markdown.i18n.json",
+        "dist/translations/extensions/vscode.media-preview.i18n.json",
+        "dist/translations/extensions/vscode.merge-conflict.i18n.json",
+        "dist/translations/extensions/vscode.mermaid-chat-features.i18n.json",
+        "dist/translations/extensions/vscode.mermaid-markdown-features.i18n.json",
+        "dist/translations/extensions/vscode.microsoft-authentication.i18n.json",
+        "dist/translations/extensions/vscode.npm.i18n.json",
+        "dist/translations/extensions/vscode.objective-c.i18n.json",
+        "dist/translations/extensions/vscode.perl.i18n.json",
+        "dist/translations/extensions/vscode.php-language-features.i18n.json",
+        "dist/translations/extensions/vscode.php.i18n.json",
+        "dist/translations/extensions/vscode.powershell.i18n.json",
+        "dist/translations/extensions/vscode.prompt.i18n.json",
+        "dist/translations/extensions/vscode.pug.i18n.json",
+        "dist/translations/extensions/vscode.python.i18n.json",
+        "dist/translations/extensions/vscode.r.i18n.json",
+        "dist/translations/extensions/vscode.razor.i18n.json",
+        "dist/translations/extensions/vscode.references-view.i18n.json",
+        "dist/translations/extensions/vscode.restructuredtext.i18n.json",
+        "dist/translations/extensions/vscode.ruby.i18n.json",
+        "dist/translations/extensions/vscode.rust.i18n.json",
+        "dist/translations/extensions/vscode.scss.i18n.json",
+        "dist/translations/extensions/vscode.search-result.i18n.json",
+        "dist/translations/extensions/vscode.shaderlab.i18n.json",
+        "dist/translations/extensions/vscode.shellscript.i18n.json",
+        "dist/translations/extensions/vscode.simple-browser.i18n.json",
+        "dist/translations/extensions/vscode.sql.i18n.json",
+        "dist/translations/extensions/vscode.swift.i18n.json",
+        "dist/translations/extensions/vscode.terminal-suggest.i18n.json",
+        "dist/translations/extensions/vscode.theme-2026.i18n.json",
+        "dist/translations/extensions/vscode.theme-abyss.i18n.json",
+        "dist/translations/extensions/vscode.theme-defaults.i18n.json",
+        "dist/translations/extensions/vscode.theme-kimbie-dark.i18n.json",
+        "dist/translations/extensions/vscode.theme-monokai-dimmed.i18n.json",
+        "dist/translations/extensions/vscode.theme-monokai.i18n.json",
+        "dist/translations/extensions/vscode.theme-quietlight.i18n.json",
+        "dist/translations/extensions/vscode.theme-red.i18n.json",
+        "dist/translations/extensions/vscode.theme-solarized-dark.i18n.json",
+        "dist/translations/extensions/vscode.theme-solarized-light.i18n.json",
+        "dist/translations/extensions/vscode.theme-tomorrow-night-blue.i18n.json",
+        "dist/translations/extensions/vscode.tunnel-forwarding.i18n.json",
+        "dist/translations/extensions/vscode.typescript-language-features.i18n.json",
+        "dist/translations/extensions/vscode.typescript.i18n.json",
+        "dist/translations/extensions/vscode.vb.i18n.json",
+        "dist/translations/extensions/vscode.vscode-modern-icons.i18n.json",
+        "dist/translations/extensions/vscode.vscode-theme-seti.i18n.json",
+        "dist/translations/extensions/vscode.xml.i18n.json",
+        "dist/translations/extensions/vscode.yaml.i18n.json",
+        "dist/translations/main.i18n.json",
+        "package.json"
+      ],
+      "onlyZip": [],
+      "onlyRepo": [],
+      "sameCount": 2,
+      "differ": [
+        {
+          "file": "dist/translations/extensions/ms-vscode.js-debug.i18n.json",
+          "zipBytes": 63736,
+          "repoBytes": 66065,
+          "zipSha256": "81cba3421d2f50ca672d0001a6935239b5ca04553a62280cd3a34ff00e610f93",
+          "repoSha256": "420ba46b31029fb5196e7d1476efd70bad5bba44549be2c305349671219f15a4",
+          "jsonEqual": true
+        },
+        {
+          "file": "dist/translations/extensions/vscode.bat.i18n.json",
+          "zipBytes": 250,
+          "repoBytes": 281,
+          "zipSha256": "7b470b0ad6d36534d9100145b9a93e88198f96d0f26d70df73ff83cbe67f33f0",
+          "repoSha256": "ddb01c96a74349df4dc8a51215c3f1bc1ca608b930c22ce1831acd81c47c2e67",
+          "jsonEqual": true
+        },
+        {
+          "file": "dist/translations/extensions/vscode.builtin-notebook-renderers.i18n.json",
+          "zipBytes": 217,
+          "repoBytes": 248,
+          "zipSha256": "4b113f0aab39366f378ce59a1ecedfc313a5dc4bd833250e830c54f38022a18e",
+          "repoSha256": "7e92eab2b8e427947d9b2e4b8c5eafc698c7669dbb01403272ab07e1e7be8375",
+          "jsonEqual": true
+        },
+        {
+          "file": "dist/translations/extensions/vscode.clojure.i18n.json",
+          "zipBytes": 211,
+          "repoBytes": 242,
+          "zipSha256": "61cf9826af5b42252f6407e44bbc90f555df32937c2e977c3325d8c9e9be98ad",
+          "repoSha256": "e35ef06f48a61b2b4334721542bb87e841029ba6646461f6bf5e35407f5d1479",
+          "jsonEqual": true
+        },
+        {
+          "file": "dist/translations/extensions/vscode.coffeescript.i18n.json",
+          "zipBytes": 256,
+          "repoBytes": 287,
+          "zipSha256": "4e6cb608a9864597902748ce954687b75312258a4a268a32fb4aa609d6ded767",
+          "repoSha256": "f310300906e18775270fa5e025a6abaf7e9c245e984e058cda407c034c119af2",
+          "jsonEqual": true
+        },
+        {
+          "file": "dist/translations/extensions/vscode.configuration-editing.i18n.json",
+          "zipBytes": 8735,
+          "repoBytes": 9079,
+          "zipSha256": "58cd3e6f3f54b8cebc1c8d53c37c741fc9dd21dd72b8ba5d73a0445a2e7f9189",
+          "repoSha256": "a0770df9c969b787f510b2207fc9c25454658a5f103c2360e5626a92e3fa31d8",
+          "jsonEqual": true
+        },
+        {
+          "file": "dist/translations/extensions/vscode.cpp.i18n.json",
+          "zipBytes": 243,
+          "repoBytes": 274,
+          "zipSha256": "39d9975604cc10ce5d68d002cfefed184b31869804143f53f764955d51154c7b",
+          "repoSha256": "6d613e8472f5ecfd98c0698ed96a8419f8d60d75bb0c856093fec9ab462ad574",
+          "jsonEqual": true
+        },
+        {
+          "file": "dist/translations/extensions/vscode.csharp.i18n.json",
+          "zipBytes": 237,
+          "repoBytes": 268,
+          "zipSha256": "58f708071d467c34bbf789935cc3fa98d5593504b306523c7e1b07122e09481d",
+          "repoSha256": "4d4e1dc926b69be5bb45082f2b567e70e94b29d20fe0887a5baa59e247e824d7",
+          "jsonEqual": true
+        },
+        {
+          "file": "dist/translations/extensions/vscode.css-language-features.i18n.json",
+          "zipBytes": 40643,
+          "repoBytes": 42422,
+          "zipSha256": "fd95ef7a96544b28dc5fe78682962474bd5a3dc3d2c0531dee19c927bb1a677e",
+          "repoSha256": "5a6de02068cbd1f6f37abee41ac6b82873427c570f4bb4770b48d4bd0a38759f",
+          "jsonEqual": true
+        },
+        {
+          "file": "dist/translations/extensions/vscode.css.i18n.json",
+          "zipBytes": 217,
+          "repoBytes": 248,
+          "zipSha256": "2a2fd1d8ae1d0eb0de6e7be88657f7bc9fc95b98afef1c21fa6f4c16499affa2",
+          "repoSha256": "95292cb781049a681864260b49c8454bc0096a59e110ad0c19df82502e8eea09",
+          "jsonEqual": true
+        },
+        {
+          "file": "dist/translations/extensions/vscode.dart.i18n.json",
+          "zipBytes": 214,
+          "repoBytes": 245,
+          "zipSha256": "c7b8cb3d660010e137c1293c0ecebc48c345a697186623d124bd7dcb8f8362e2",
+          "repoSha256": "f5b5fa63a9b4d850b722431790e98d5c5ecf33c741474795ce5fd3ff895ee6df",
+          "jsonEqual": true
+        },
+        {
+          "file": "dist/translations/extensions/vscode.debug-auto-launch.i18n.json",
+          "zipBytes": 1907,
+          "repoBytes": 2041,
+          "zipSha256": "aa3ef2fd66160a499fe442c2b57afe710bb9169098f003237a90d44573d869e8",
+          "repoSha256": "3b2ea0106bb69856b5c4b2e644b2d4621310cd41ffb9f4fecf4d9585326052d0",
+          "jsonEqual": true
+        },
+        {
+          "file": "dist/translations/extensions/vscode.debug-server-ready.i18n.json",
+          "zipBytes": 2457,
+          "repoBytes": 2561,
+          "zipSha256": "52a504a7f58a9964dfaa74b102d8246f448e25ebcacc371aa8003294027e960a",
+          "repoSha256": "f4e08feaa42d46220ffafe6d38ce516e49e9f508347dc0bb2a601d8b962e6960",
+          "jsonEqual": true
+        },
+        {
+          "file": "dist/translations/extensions/vscode.diff.i18n.json",
+          "zipBytes": 195,
+          "repoBytes": 226,
+          "zipSha256": "3a5dabbdbae6702a4a6ec49db1f6444f110473dc898820aaa20ccedb7513f47a",
+          "repoSha256": "69275077e26fb50370ee0fb5bae4e7eeccbf13007682bbd10bdfd840e5050d97",
+          "jsonEqual": true
+        },
+        {
+          "file": "dist/translations/extensions/vscode.docker.i18n.json",
+          "zipBytes": 221,
+          "repoBytes": 252,
+          "zipSha256": "4a5f1b69e089f115ad793801a119e593b51d77839da860f1a141b8dc89374c66",
+          "repoSha256": "200ee69797ed901c305343748346bfffb55fb59902dcb769a2ec8b8302e00594",
+          "jsonEqual": true
+        },
+        {
+          "file": "dist/translations/extensions/vscode.dotenv.i18n.json",
+          "zipBytes": 197,
+          "repoBytes": 228,
+          "zipSha256": "d1d4c5723d44aa2389ae7b67a1805a113a796b43bed7768e80b10559240cd74e",
+          "repoSha256": "9c99a0388903d692466e3591f8b31bead693118dd1bd8d22784986be7e951173",
+          "jsonEqual": true
+        },
+        {
+          "file": "dist/translations/extensions/vscode.emmet.i18n.json",
+          "zipBytes": 9441,
+          "repoBytes": 9800,
+          "zipSha256": "67867339855c7f9967f828c3ecbcf6f7d739110a85e0e1e255696bca0f8688f1",
+          "repoSha256": "6bfa1227851ddf4959296efa154fede690081f49d5c25de3840d3db7ef2c1989",
+          "jsonEqual": true
+        },
+        {
+          "file": "dist/translations/extensions/vscode.extension-editing.i18n.json",
+          "zipBytes": 2762,
+          "repoBytes": 2871,
+          "zipSha256": "bdfcaebb4e49c9c074f7819702d720919e45cefd4931c281335086bdbed4a323",
+          "repoSha256": "060f7bcc797097d0aea747f963100ce0d692c1db091a46b6ed8892b41e240568",
+          "jsonEqual": true
+        },
+        {
+          "file": "dist/translations/extensions/vscode.fsharp.i18n.json",
+          "zipBytes": 237,
+          "repoBytes": 268,
+          "zipSha256": "45d176afab9cec313b021d33be2ba018b411c2a7500320225970601573144eb8",
+          "repoSha256": "5f34f85c8eed70954e2aa8ea237d280452dbfc4f6d7b7157da1de0a8252b4159",
+          "jsonEqual": true
+        },
+        {
+          "file": "dist/translations/extensions/vscode.git-base.i18n.json",
+          "zipBytes": 893,
+          "repoBytes": 987,
+          "zipSha256": "1d62980985c9bc81383bcb106398cb6424c7ba26b63b0a06577e63d7ecce52f3",
+          "repoSha256": "4a277fa0dd88544e3734c3a907054a63bb7702c15f4ab6aad032a04d04960deb",
+          "jsonEqual": true
+        },
+        {
+          "file": "dist/translations/extensions/vscode.git.i18n.json",
+          "zipBytes": 85165,
+          "repoBytes": 89329,
+          "zipSha256": "4e88edaa857b7105c20493e5872570657450b7aa199f27125941cb57a3f2e9e6",
+          "repoSha256": "83751fa772e77cedd23e01b3c629e7e842cd90c52cb6b9cb59fcf7e0b57cb753",
+          "jsonEqual": true
+        },
+        {
+          "file": "dist/translations/extensions/vscode.github-authentication.i18n.json",
+          "zipBytes": 10096,
+          "repoBytes": 10430,
+          "zipSha256": "87f393ce6d7f80f2b0605b0a72a632b2b7749e4831636a71a990050360c8a5f5",
+          "repoSha256": "0f20a0673d4ce5e92b7f954a2d275ef7f45dc129021a4a6a0cbf72080578029f",
+          "jsonEqual": true
+        },
+        {
+          "file": "dist/translations/extensions/vscode.github.i18n.json",
+          "zipBytes": 5995,
+          "repoBytes": 6304,
+          "zipSha256": "38ad9ec83d8dc70fb27250d5dca2a072f3a5fa7abf8883f7f61733ce097f65c9",
+          "repoSha256": "553dc97c97b17e860b7e51730344f0fbd4a946ae06036c5d536a65a26d655cba",
+          "jsonEqual": true
+        },
+        {
+          "file": "dist/translations/extensions/vscode.go.i18n.json",
+          "zipBytes": 189,
+          "repoBytes": 220,
+          "zipSha256": "aec5a68e85d94f6cbbf3c6c2ade69dc57f269462892a8c62cb00cbd2401b2063",
+          "repoSha256": "3bbb92d1d8b49260d6077694fd1dc02f3ff5d9194843e74317ccef267f4ed74b",
+          "jsonEqual": true
+        },
+        {
+          "file": "dist/translations/extensions/vscode.groovy.i18n.json",
+          "zipBytes": 227,
+          "repoBytes": 258,
+          "zipSha256": "3d044c39800e301aeca88de7bbbc9d132809b98566779d87ff8fbb5d5aaab735",
+          "repoSha256": "5a0c087f942b5e2bc2b045f824d2131f92d04f09077ac7db76e3abc04a4d341c",
+          "jsonEqual": true
+        },
+        {
+          "file": "dist/translations/extensions/vscode.grunt.i18n.json",
+          "zipBytes": 1187,
+          "repoBytes": 1256,
+          "zipSha256": "a9bd33f660317a79b08ef5d3baba44ef378da3b10a104a35d3820c41979bbcbc",
+          "repoSha256": "efda852b1b2fa6dc560d3c0c05a2624430a7aa874888ed66212acb0b04fe36c1",
+          "jsonEqual": true
+        },
+        {
+          "file": "dist/translations/extensions/vscode.gulp.i18n.json",
+          "zipBytes": 1099,
+          "repoBytes": 1163,
+          "zipSha256": "83620e2a51cd1110059a9f80a2301a45e85d13e13b8489afa32163d31b658fd6",
+          "repoSha256": "ef0a145b14e5c6de5b7b0ed6bf70cb3971e729f42f8b03a934d12549d3e6da6a",
+          "jsonEqual": true
+        },
+        {
+          "file": "dist/translations/extensions/vscode.handlebars.i18n.json",
+          "zipBytes": 217,
+          "repoBytes": 248,
+          "zipSha256": "4ed2fc72dfea9ede8e3700e6b853fec57bde45b291084fc04cf270a188cc10db",
+          "repoSha256": "5588600d987f644bd2f2455348969ec227ee2780a7631c992de931ca767e9555",
+          "jsonEqual": true
+        },
+        {
+          "file": "dist/translations/extensions/vscode.hlsl.i18n.json",
+          "zipBytes": 205,
+          "repoBytes": 236,
+          "zipSha256": "5c760714f38640ca599edb0683e3f59da6bdd07b9a4f3bfa101abaac6ca360b0",
+          "repoSha256": "fc435ecce4dc77bdde829e94f6fce7f80cf63df5a45120782c937c8a0a02bebb",
+          "jsonEqual": true
+        },
+        {
+          "file": "dist/translations/extensions/vscode.html-language-features.i18n.json",
+          "zipBytes": 32794,
+          "repoBytes": 34263,
+          "zipSha256": "79259f5e95758e165134b5c7df6cfb2cdaddd1fa8f1f17ed89621287549c3f49",
+          "repoSha256": "0207a57c4c7eda7564a6997ebf71b7b726cb06b8a50960c21f3505de8bb9e0c5",
+          "jsonEqual": true
+        },
+        {
+          "file": "dist/translations/extensions/vscode.html.i18n.json",
+          "zipBytes": 232,
+          "repoBytes": 263,
+          "zipSha256": "d125859e15523cfbcec918401d13506c9e1e66e2ae2f3066ca2698028fa048e4",
+          "repoSha256": "2836e69721576ad022de32aaca6ec3715f1489b3d5ee834d4d38e7046d52e648",
+          "jsonEqual": true
+        },
+        {
+          "file": "dist/translations/extensions/vscode.ini.i18n.json",
+          "zipBytes": 203,
+          "repoBytes": 234,
+          "zipSha256": "9575f6a5b9a479a7b5342f82ebfd4e0c934d2251aa22b71a05392213d5b63b5f",
+          "repoSha256": "4968362f29fccd329d08b9c246dbd59d93ef7fddaa64337551606d5ac43f5adf",
+          "jsonEqual": true
+        },
+        {
+          "file": "dist/translations/extensions/vscode.ipynb.i18n.json",
+          "zipBytes": 1283,
+          "repoBytes": 1372,
+          "zipSha256": "35ae604bbe00dfa280fed53249be1a61b288e898c5d0e699ebf260a400e81616",
+          "repoSha256": "8fee568a055dbaec0a2c923151c8582677d9bc1b4b72582e64e41e6cd7a22705",
+          "jsonEqual": true
+        },
+        {
+          "file": "dist/translations/extensions/vscode.jake.i18n.json",
+          "zipBytes": 1088,
+          "repoBytes": 1152,
+          "zipSha256": "4733692336c7cef527e3e89cf58123117f6a7cb869f64684c3146f660e234abd",
+          "repoSha256": "8c234afaac499756b4d081a81f724eb7cd35885514523e73f14a7ffbd41250c5",
+          "jsonEqual": true
+        },
+        {
+          "file": "dist/translations/extensions/vscode.java.i18n.json",
+          "zipBytes": 241,
+          "repoBytes": 272,
+          "zipSha256": "f090614cf27b00586690337b983fe1d11b9baed04399b8087fc49773287b7103",
+          "repoSha256": "58e10c6272f454fca5442ff05dd793d25f90d8c6e22a6034d076b295fe92d26a",
+          "jsonEqual": true
+        },
+        {
+          "file": "dist/translations/extensions/vscode.javascript.i18n.json",
+          "zipBytes": 253,
+          "repoBytes": 284,
+          "zipSha256": "46feeee787ceaecc408b149de0295ab958fb6172a7990b36946256b01eddec66",
+          "repoSha256": "f755e5202575f750b0c107f40a59039ce7a4e7ad46bb78267a44f486d08b2ff2",
+          "jsonEqual": true
+        },
+        {
+          "file": "dist/translations/extensions/vscode.json-language-features.i18n.json",
+          "zipBytes": 24081,
+          "repoBytes": 25050,
+          "zipSha256": "e5872b0ab23c48fe7a987b967399e443e9ca73a003df41423d5d78d7343779af",
+          "repoSha256": "80e7c38b916dd256f4f2b01f01b7d0a1976d249e3b01800dab0676a90fbd51f3",
+          "jsonEqual": true
+        },
+        {
+          "file": "dist/translations/extensions/vscode.json.i18n.json",
+          "zipBytes": 214,
+          "repoBytes": 245,
+          "zipSha256": "34033122d8f4365622f9d082433b3171f08d9cda2bf15727a75a43f4f00564d9",
+          "repoSha256": "dc0eb3898198316f7408261d848ec61e45c4824817a462d21a5d6b3341571770",
+          "jsonEqual": true
+        },
+        {
+          "file": "dist/translations/extensions/vscode.julia.i18n.json",
+          "zipBytes": 195,
+          "repoBytes": 226,
+          "zipSha256": "ea27e8c34384ae5992499830501d78416c07f2cc6296d004d435ed5ae79c38c6",
+          "repoSha256": "4f086b286b20f2f360346ee8a0d6f34a94faf138d1ee4011432314f3108b9036",
+          "jsonEqual": true
+        },
+        {
+          "file": "dist/translations/extensions/vscode.latex.i18n.json",
+          "zipBytes": 203,
+          "repoBytes": 234,
+          "zipSha256": "d1af25da890fa6ac9c9a4676f96fcef4147e605277d60939d9c3a8868087256e",
+          "repoSha256": "f087250476610a85bb58dedebb56dc8285b645a7ed5b7a023fa111a2a82e2cc8",
+          "jsonEqual": true
+        },
+        {
+          "file": "dist/translations/extensions/vscode.less.i18n.json",
+          "zipBytes": 220,
+          "repoBytes": 251,
+          "zipSha256": "7920307745831a056cb65e93a3581b79836fcd4ebe0fbfe053e1457ed3472239",
+          "repoSha256": "a2e5ba508c8c512ca167a28c164c8b3f3779855b88d0322bff70bef8b10c489e",
+          "jsonEqual": true
+        },
+        {
+          "file": "dist/translations/extensions/vscode.log.i18n.json",
+          "zipBytes": 176,
+          "repoBytes": 207,
+          "zipSha256": "33a0b751ed3e42d87d5a98cb971d438e1bc61e0b8e2cabb4a10e14870a7c7345",
+          "repoSha256": "4a5ca372bbebeea205332815bcc7741b09a7a9fe3883b08b6301cb9923cd9dd7",
+          "jsonEqual": true
+        },
+        {
+          "file": "dist/translations/extensions/vscode.lua.i18n.json",
+          "zipBytes": 203,
+          "repoBytes": 234,
+          "zipSha256": "a51ac162571335bf021767e1b2840560a5ced669f7b438b10f1992519b0dace7",
+          "repoSha256": "4700dbffd7110c6ae2fee2dc935ef2b8bb84b2249b5f893febeb2a7394796134",
+          "jsonEqual": true
+        },
+        {
+          "file": "dist/translations/extensions/vscode.make.i18n.json",
+          "zipBytes": 205,
+          "repoBytes": 236,
+          "zipSha256": "35b54c6c81cd008d38d889838a832317be75f5eb173d1a03b812f3eb5624a57d",
+          "repoSha256": "1976a368537ff956ca80ce342539b3cb8794db272b492970d90d1bc87629d4dd",
+          "jsonEqual": true
+        },
+        {
+          "file": "dist/translations/extensions/vscode.markdown-language-features.i18n.json",
+          "zipBytes": 36037,
+          "repoBytes": 37396,
+          "zipSha256": "18ff326a5606ae7f9f751bdd415f71189cc5d39d09d1d999ed6439e381d2ed62",
+          "repoSha256": "0ac667f6dfe27945dfea0115cf834c0f3b898879951393e8115c3e12d68768bf",
+          "jsonEqual": true
+        },
+        {
+          "file": "dist/translations/extensions/vscode.markdown-math.i18n.json",
+          "zipBytes": 538,
+          "repoBytes": 579,
+          "zipSha256": "815a9d9714c85c6bf3185989597d80a95e96817bc59e0d583d1c08d2d74bbfc5",
+          "repoSha256": "8735de5de07354c6da0278db779639ce2fb5e23b54805d9864e5ed28a1827997",
+          "jsonEqual": true
+        },
+        {
+          "file": "dist/translations/extensions/vscode.markdown.i18n.json",
+          "zipBytes": 198,
+          "repoBytes": 229,
+          "zipSha256": "6d4ef789f12246d58670ad0e6ec03f291d63f763768433cb9c907bba5bcfab7f",
+          "repoSha256": "83f081b1fef13c1f9d8e6abfdd519b941f7ff20264a7e72a7d4d96436a98541e",
+          "jsonEqual": true
+        },
+        {
+          "file": "dist/translations/extensions/vscode.media-preview.i18n.json",
+          "zipBytes": 2173,
+          "repoBytes": 2342,
+          "zipSha256": "8248fdfd02a14bdd81591471507a4b1139140971f37e73a7ce04a6d63133d900",
+          "repoSha256": "dad2a9c2f87dcb0cf67226d4d9ea8266ecbf23f51b1bf2efb1e126e5e996c594",
+          "jsonEqual": true
+        },
+        {
+          "file": "dist/translations/extensions/vscode.merge-conflict.i18n.json",
+          "zipBytes": 2979,
+          "repoBytes": 3168,
+          "zipSha256": "cfef6065f62f4f35ed9a25c02dbf19315c4bdb786dbb34ae62b0538c3595e0ba",
+          "repoSha256": "fc009c747d0fa0b8113ba007f0d05f7046438a5e7eb1316b06e37a29d0ad804e",
+          "jsonEqual": true
+        },
+        {
+          "file": "dist/translations/extensions/vscode.mermaid-chat-features.i18n.json",
+          "zipBytes": 518,
+          "repoBytes": 582,
+          "zipSha256": "6d3496b8a158a9fb7a9f5e01aa9b84234e03a56047b34a01db196526558ecc24",
+          "repoSha256": "e80c77eb6ae0809232e778ae96b0fe8fdfea6773478a19557620c9a2b155bda3",
+          "jsonEqual": true
+        },
+        {
+          "file": "dist/translations/extensions/vscode.mermaid-markdown-features.i18n.json",
+          "zipBytes": 3783,
+          "repoBytes": 3967,
+          "zipSha256": "a9075ec1b05f5d0f39713b7e21c55224881053188b9309219b6b3b7d5a9cadc4",
+          "repoSha256": "c3e041254c508e1d171a3365ab66999875197e40c2de690672fdacb9229bf6b6",
+          "jsonEqual": true
+        },
+        {
+          "file": "dist/translations/extensions/vscode.microsoft-authentication.i18n.json",
+          "zipBytes": 4926,
+          "repoBytes": 5135,
+          "zipSha256": "16af65518e409993aa2677ecd0316d04bd7dcdbd7cc0500a6cc1103112753b41",
+          "repoSha256": "9e68ac860deca180ebca3113d75554593af26f0206ec7335987f4d796e840b1b",
+          "jsonEqual": true
+        },
+        {
+          "file": "dist/translations/extensions/vscode.npm.i18n.json",
+          "zipBytes": 8223,
+          "repoBytes": 8817,
+          "zipSha256": "782db4832c838a5dd7c058565b70fca7b0f9bad6609722c6443c528b83600ff0",
+          "repoSha256": "a113a2adb0daf6b6c3bdef116b33af5745634267cd32eff1f77ae13b2af4a39f",
+          "jsonEqual": true
+        },
+        {
+          "file": "dist/translations/extensions/vscode.objective-c.i18n.json",
+          "zipBytes": 219,
+          "repoBytes": 250,
+          "zipSha256": "68ac3851686e9f4b752206a898afffe35e59303ec4f3cf881a754082d4c13cb7",
+          "repoSha256": "9e5baab95b0ce2ca7c78af0b13d6cc856f9beeddaaa043e2c1175cccd6cf9665",
+          "jsonEqual": true
+        },
+        {
+          "file": "dist/translations/extensions/vscode.perl.i18n.json",
+          "zipBytes": 205,
+          "repoBytes": 236,
+          "zipSha256": "903444edd642f7a6f479acbdd00ec0b5e66b53b1adc6bd5ce827e6023d7f9a6c",
+          "repoSha256": "2ebbd63b7afbafbd38496d217507731e0b1e3bfc77adff57d60689bb59d70036",
+          "jsonEqual": true
+        },
+        {
+          "file": "dist/translations/extensions/vscode.php-language-features.i18n.json",
+          "zipBytes": 2546,
+          "repoBytes": 2650,
+          "zipSha256": "064c768424b7197a7ab743089957e7cc66411c2225b0922fba456c11fdc759ea",
+          "repoSha256": "00b8244241ba8cb63d586ffc1205411decfd4fcfe8805d03a40cc0d267613cf6",
+          "jsonEqual": true
+        },
+        {
+          "file": "dist/translations/extensions/vscode.php.i18n.json",
+          "zipBytes": 203,
+          "repoBytes": 234,
+          "zipSha256": "06533e2001d3cf6733bd2a216794aaa624ed1a8dc042e2c33edb65901032578b",
+          "repoSha256": "7a320ebe6dd2077f86de7203c2e3939ba05996d028cb30f409ed3533a4dab3c5",
+          "jsonEqual": true
+        },
+        {
+          "file": "dist/translations/extensions/vscode.powershell.i18n.json",
+          "zipBytes": 253,
+          "repoBytes": 284,
+          "zipSha256": "7e33844e2559c4a348dd0eae37df992bf5b6dc6bb41baeae1f57dbfcc99793c0",
+          "repoSha256": "5b9397335a970877d2e9099167d8815e7b7de846644e78b0e3b3e8717385847e",
+          "jsonEqual": true
+        },
+        {
+          "file": "dist/translations/extensions/vscode.prompt.i18n.json",
+          "zipBytes": 195,
+          "repoBytes": 226,
+          "zipSha256": "b4047422f486bdbc6bdcf230ab3a0dced694d947a7b2a202c1829c4d5bd50888",
+          "repoSha256": "ae53255d28e707f9193f3b0912f5bfdefe0080280a08553574bdd3d838e3fdee",
+          "jsonEqual": true
+        },
+        {
+          "file": "dist/translations/extensions/vscode.pug.i18n.json",
+          "zipBytes": 203,
+          "repoBytes": 234,
+          "zipSha256": "5c571d4771bf0f32a2613a7ae875edd404bd96a52c95a2ca2e25f98a2c490643",
+          "repoSha256": "73d1520dfb7707e9cc8fa3b11068b7b6f5a90d2f50d598fdc607e4d5c0c200e0",
+          "jsonEqual": true
+        },
+        {
+          "file": "dist/translations/extensions/vscode.python.i18n.json",
+          "zipBytes": 227,
+          "repoBytes": 258,
+          "zipSha256": "b48243dc00c889311dc12755003581ecf587b91773775ac8ecb820f9462bea03",
+          "repoSha256": "f385b8e478354ac3fca9e97d9ed7143e7874f228fd58f4bfe6d4eb81fbb51662",
+          "jsonEqual": true
+        },
+        {
+          "file": "dist/translations/extensions/vscode.r.i18n.json",
+          "zipBytes": 199,
+          "repoBytes": 230,
+          "zipSha256": "b107736c85f91d452f1a060459c18aea858d77315f60aa636fe2c7fb99d4050f",
+          "repoSha256": "978b7f1f737f73d8913352339987492ae1a7ac6f8863a17c5af6f403afd3bef4",
+          "jsonEqual": true
+        },
+        {
+          "file": "dist/translations/extensions/vscode.razor.i18n.json",
+          "zipBytes": 225,
+          "repoBytes": 256,
+          "zipSha256": "54380c4819b21335ed65f9e403d30c2d131682c32483044cfbe199abda4beb10",
+          "repoSha256": "8f2a70cd7ae7e87b2eaec3f8551191ba5c0b6b4b5c3d07ee2fd33e8ef9f743b6",
+          "jsonEqual": true
+        },
+        {
+          "file": "dist/translations/extensions/vscode.references-view.i18n.json",
+          "zipBytes": 2683,
+          "repoBytes": 2932,
+          "zipSha256": "2fc67125db7238ff589819722ad8337a4f7e4a4f2840da7ab5f20dc63b4be71e",
+          "repoSha256": "d04f923ff1065f5af3c84152c55a8173be10503a81dd0cc338dd7afcaaf6d67e",
+          "jsonEqual": true
+        },
+        {
+          "file": "dist/translations/extensions/vscode.restructuredtext.i18n.json",
+          "zipBytes": 205,
+          "repoBytes": 236,
+          "zipSha256": "4d96f685c30d2b567ecb596ebf2219c4e7d35fc539c6a8f3b7d6be1825a7d672",
+          "repoSha256": "28bd5eefbd0f4ce17a0ee847b8880f048487316555c85f85b6c51b926a1cf972",
+          "jsonEqual": true
+        },
+        {
+          "file": "dist/translations/extensions/vscode.ruby.i18n.json",
+          "zipBytes": 205,
+          "repoBytes": 236,
+          "zipSha256": "703dc0353fbcb3e2a76cfe291a698ab3bcbf98982f2d3b904c37d6c1f7a57320",
+          "repoSha256": "ab83a0608809531881fb52f3c03bb81376c6c5d6b56a4bf6986bc843ca87fd44",
+          "jsonEqual": true
+        },
+        {
+          "file": "dist/translations/extensions/vscode.rust.i18n.json",
+          "zipBytes": 205,
+          "repoBytes": 236,
+          "zipSha256": "6106de7ec4f496213031d16d8df26f449d2d91ef91f51fe1bb5185ed4dbfd1a3",
+          "repoSha256": "7c1af2d6cf4e365e3f1119abe6e1d9622c072e8975be5d1cd384fb17b90738ce",
+          "jsonEqual": true
+        },
+        {
+          "file": "dist/translations/extensions/vscode.scss.i18n.json",
+          "zipBytes": 223,
+          "repoBytes": 254,
+          "zipSha256": "732dc0ca2fbe37f96fd3f3515c82bdc2c638a683fee95d4586edc6e1594fb0cf",
+          "repoSha256": "ce50aa45679df0ed95932b9b0dcf00b17c32da6b2b5ee6070c8edabb752eb6f7",
+          "jsonEqual": true
+        },
+        {
+          "file": "dist/translations/extensions/vscode.search-result.i18n.json",
+          "zipBytes": 201,
+          "repoBytes": 232,
+          "zipSha256": "72ca0dd442160386eaddbb7e6f40e131dc92b5b9cc611eac14dddba6b9d69d93",
+          "repoSha256": "3e754a3ec8126c19af5db65b383b596a14c163909b85e003d9e2cb4d83b92eb9",
+          "jsonEqual": true
+        },
+        {
+          "file": "dist/translations/extensions/vscode.shaderlab.i18n.json",
+          "zipBytes": 215,
+          "repoBytes": 246,
+          "zipSha256": "18fb55cf0d5c65ea51c2bc91f300de231eeef9cf81f43880e59db96cb806ae49",
+          "repoSha256": "540cab32b62d35345d60aea1d8817b2e3af1756a0a141bb3d76de2554fb33c30",
+          "jsonEqual": true
+        },
+        {
+          "file": "dist/translations/extensions/vscode.shellscript.i18n.json",
+          "zipBytes": 221,
+          "repoBytes": 252,
+          "zipSha256": "f3581e5ded85f3c980530a82e1aeec21ceb3556ba6e11076a1c91a5cd70cc310",
+          "repoSha256": "3b98cc4a35541d5a5d0c44c9579e6e241249bb31260078024c3d86ab6841cddd",
+          "jsonEqual": true
+        },
+        {
+          "file": "dist/translations/extensions/vscode.simple-browser.i18n.json",
+          "zipBytes": 819,
+          "repoBytes": 903,
+          "zipSha256": "122d93099a0a37da1b0776bda3841adf7e95b7ab1c327fd44edd8574b8c1b22c",
+          "repoSha256": "9adc86386557c7826c8a203fe923b956e431bb5eba06935f423e61d06c5f079e",
+          "jsonEqual": true
+        },
+        {
+          "file": "dist/translations/extensions/vscode.sql.i18n.json",
+          "zipBytes": 203,
+          "repoBytes": 234,
+          "zipSha256": "6e2b3de25b61d72871bd7cd693215260465e43d667abe7773aa999d4ac487c0c",
+          "repoSha256": "d7658b9bcf98b5012f1f1da6dab300baa7cd9065e3d2ff5d82bebbcba793ffb1",
+          "jsonEqual": true
+        },
+        {
+          "file": "dist/translations/extensions/vscode.swift.i18n.json",
+          "zipBytes": 225,
+          "repoBytes": 256,
+          "zipSha256": "efad3c3b7de4ec772f78ab4753ad7df5e16182a72ba38698749b6ed6c04ad071",
+          "repoSha256": "f990eee3eaa52da9af02852199fac34e74add010b72f960abf0ad8863abb6529",
+          "jsonEqual": true
+        },
+        {
+          "file": "dist/translations/extensions/vscode.terminal-suggest.i18n.json",
+          "zipBytes": 355,
+          "repoBytes": 396,
+          "zipSha256": "f2eba11a1648dc21dd930d76b9fa2bc58568356d87225f0adf76dcd124e41b3a",
+          "repoSha256": "9f05d26c5da8402f6585359e572f41b0373e8cf14b17374cf4419cbc59582035",
+          "jsonEqual": true
+        },
+        {
+          "file": "dist/translations/extensions/vscode.theme-2026.i18n.json",
+          "zipBytes": 362,
+          "repoBytes": 403,
+          "zipSha256": "d55446895887d75e38763ed382b7c64c2075b65710cb03b8a939d80165ba0696",
+          "repoSha256": "5708077b6d5baa195a3f60e752d4d9176d39c8650339e2033531e6ad8b8519fe",
+          "jsonEqual": true
+        },
+        {
+          "file": "dist/translations/extensions/vscode.theme-abyss.i18n.json",
+          "zipBytes": 164,
+          "repoBytes": 200,
+          "zipSha256": "f70ca92377659efc696bc7601b8ce28f2944abf84f2307ab3e64b4f2a88211fe",
+          "repoSha256": "6b648c735fffdec668325be138f45f592d994932f3437d532bbb40b7008a57b8",
+          "jsonEqual": true
+        },
+        {
+          "file": "dist/translations/extensions/vscode.theme-defaults.i18n.json",
+          "zipBytes": 695,
+          "repoBytes": 781,
+          "zipSha256": "c9fe451272d3e8368cf771aeac6018bbd2741015be36957bdcf5f2ad968f5854",
+          "repoSha256": "f3c1b52e5846b11a185316b63ceccec2459488a2cf0e7e5481f16835333ed276",
+          "jsonEqual": true
+        },
+        {
+          "file": "dist/translations/extensions/vscode.theme-kimbie-dark.i18n.json",
+          "zipBytes": 182,
+          "repoBytes": 218,
+          "zipSha256": "0b814cdf92fd99c9a7deaa3535af0c613c337c3495151f388b1f1ef2aecff1d9",
+          "repoSha256": "74ae752db4f376de81639ef7df1842e9e5228f34f63699e0938684c2baf69b56",
+          "jsonEqual": true
+        },
+        {
+          "file": "dist/translations/extensions/vscode.theme-monokai-dimmed.i18n.json",
+          "zipBytes": 191,
+          "repoBytes": 227,
+          "zipSha256": "85051af3d9168f1a13f2b0bfa8da6483a184c73f730ef554d6d8097c493902c1",
+          "repoSha256": "0bf944b8da1720cd64d8b47d94bd9b940ed4c94b13c2ac871654be4ecce1a847",
+          "jsonEqual": true
+        },
+        {
+          "file": "dist/translations/extensions/vscode.theme-monokai.i18n.json",
+          "zipBytes": 170,
+          "repoBytes": 206,
+          "zipSha256": "0a10bc1f55358a72ca36f53c600bc9776dcc169f3187b4b5e91f6398fb95c597",
+          "repoSha256": "888254e4454e4c0a15519cbe8b2706da47a1bb57d896aaf0fa71cb51723b138f",
+          "jsonEqual": true
+        },
+        {
+          "file": "dist/translations/extensions/vscode.theme-quietlight.i18n.json",
+          "zipBytes": 182,
+          "repoBytes": 218,
+          "zipSha256": "3393ffe3be8ed5a6f1d13f92d41e3cc1f622770a04d84a1e0e849dde005de760",
+          "repoSha256": "1a40174fb9d9d6091042ede7385355902677e2138cc66e132eefb0cd325ecba9",
+          "jsonEqual": true
+        },
+        {
+          "file": "dist/translations/extensions/vscode.theme-red.i18n.json",
+          "zipBytes": 158,
+          "repoBytes": 194,
+          "zipSha256": "3b322db76137f31a73ca2ead9004f1519b955293425229ba8fb60d958f7b0ab2",
+          "repoSha256": "ab93e45772c6d4b53ac73f6bd9a7a0d72d1aecde2e6dd266f544c5345e666bd2",
+          "jsonEqual": true
+        },
+        {
+          "file": "dist/translations/extensions/vscode.theme-solarized-dark.i18n.json",
+          "zipBytes": 191,
+          "repoBytes": 227,
+          "zipSha256": "f5a87c443e2ba6914869ebd988b848112fef27b33d93114d5af33e4a8046e64c",
+          "repoSha256": "5dd20709e81c6e03547738a776a2a0487f4cc86b807bd98dec321aa1a25ea505",
+          "jsonEqual": true
+        },
+        {
+          "file": "dist/translations/extensions/vscode.theme-solarized-light.i18n.json",
+          "zipBytes": 194,
+          "repoBytes": 230,
+          "zipSha256": "917a0d57390616063780a0f488f7daff78cbc3b4dd4036d8ec8b61c5c8d9577e",
+          "repoSha256": "3057eebd58985a8cabee5587a8f2e04497a6b967cd971005ed621bd973acf915",
+          "jsonEqual": true
+        },
+        {
+          "file": "dist/translations/extensions/vscode.theme-tomorrow-night-blue.i18n.json",
+          "zipBytes": 206,
+          "repoBytes": 242,
+          "zipSha256": "6c5942bc2f5a76df44a1044317e1d4076b1be6077bfb1de806e037aa0c04042e",
+          "repoSha256": "e076ed488746dc252b7d9a9af3570a7dfc209e79b0c10b9bc0a09438484e5810",
+          "jsonEqual": true
+        },
+        {
+          "file": "dist/translations/extensions/vscode.tunnel-forwarding.i18n.json",
+          "zipBytes": 1023,
+          "repoBytes": 1102,
+          "zipSha256": "54d412fce258f681f7695c4813abd329d3ebb61757c216a03362bf2068eb1818",
+          "repoSha256": "9ddb86daeea539c4ecce79ee44ad965a0075647b67b4abfb0c23e0372cdf9ada",
+          "jsonEqual": true
+        },
+        {
+          "file": "dist/translations/extensions/vscode.typescript-language-features.i18n.json",
+          "zipBytes": 77792,
+          "repoBytes": 80101,
+          "zipSha256": "f8fd37657df8309f70628d872b6668c65b3aa48674c5b91766383d452a976d48",
+          "repoSha256": "516c7169cd85371b0dbc4451c1fe179d6fc94b60fcb37e00aebc3476d34e0bd2",
+          "jsonEqual": true
+        },
+        {
+          "file": "dist/translations/extensions/vscode.typescript.i18n.json",
+          "zipBytes": 241,
+          "repoBytes": 272,
+          "zipSha256": "e1d92daa0cde35bc7f105ab25afa8ec214468903ac0a32a1a9d7ab3eb94695b3",
+          "repoSha256": "45618a816cec4317a1a7b01674807726c5925c5b343c61e288a767d90e78d29d",
+          "jsonEqual": true
+        },
+        {
+          "file": "dist/translations/extensions/vscode.vb.i18n.json",
+          "zipBytes": 257,
+          "repoBytes": 288,
+          "zipSha256": "c76870a1224b1f8bea7a6c9456b065b7a7198b0b4e8925a03692a1637bfbed0a",
+          "repoSha256": "08d68919294106b035cfd338cd6d4efb56c5c7339d1ff160465ccc674ef86691",
+          "jsonEqual": true
+        },
+        {
+          "file": "dist/translations/extensions/vscode.vscode-modern-icons.i18n.json",
+          "zipBytes": 251,
+          "repoBytes": 287,
+          "zipSha256": "f93168cf437315b2a41c65d0160515038bca98c06b573976ef6fe8ceff81f726",
+          "repoSha256": "1b289006da9fe58f69e48a5676aa7f687cc8e490067123f4a92b998da2a439f8",
+          "jsonEqual": true
+        },
+        {
+          "file": "dist/translations/extensions/vscode.vscode-theme-seti.i18n.json",
+          "zipBytes": 226,
+          "repoBytes": 262,
+          "zipSha256": "3b82aa9cb10c6373212db95656e9a9880d9f5ef3ae7ed1ab2429e6a111c41589",
+          "repoSha256": "9708dbfbd362b8889345c7db61a3df72a18b358cd8f1b99c76cdcb905b47af02",
+          "jsonEqual": true
+        },
+        {
+          "file": "dist/translations/extensions/vscode.xml.i18n.json",
+          "zipBytes": 203,
+          "repoBytes": 234,
+          "zipSha256": "dca1b09bbde17b9453340edb8f7af07b2cce1065c12d62d0b95e27b5820b699e",
+          "repoSha256": "d3420de82b45a7c60990ceba914ae67597d950387f82b25d7f0f9e03c6b3125d",
+          "jsonEqual": true
+        },
+        {
+          "file": "dist/translations/extensions/vscode.yaml.i18n.json",
+          "zipBytes": 205,
+          "repoBytes": 236,
+          "zipSha256": "b55da931f9e3f1a0a93a620c98078e7c11383a5423a9282bd4a4cef94cdca4bc",
+          "repoSha256": "c0e434cff4e15965cc7999605c77ddb1f4b5d0b9ee37fc512b00ca99f4e7ac4d",
+          "jsonEqual": true
+        },
+        {
+          "file": "dist/translations/main.i18n.json",
+          "zipBytes": 3482706,
+          "repoBytes": 3653167,
+          "zipSha256": "8964437f100276af5e3c6d7d725864482a4103f4489b81ebd0a734c97287fc32",
+          "repoSha256": "880f255a978942cee18e9ca4bfdd2bb88bb4358f59d16eb3ff0b404a410dea39",
+          "jsonEqual": true
+        },
+        {
+          "file": "package.json",
+          "zipBytes": 9561,
+          "repoBytes": 14447,
+          "zipSha256": "9fd009eb5f1e83ca511c66be6d8c15b82203771a471de95e72a69c37339d74b6",
+          "repoSha256": "1f5815ee8b2c702bc8a87c3ef054535a948bbd58a274f47e844f048b0ee9b877",
+          "jsonEqual": true
+        }
+      ]
+    }
+  },
+  "recentProjectsKeyFiles": {
+    "package.json": {
+      "inZip": true,
+      "zipSha256": "d086674b07857edef879d1bd0af9b20f9533bc8d12e5d39cc0dcfefac900930d",
+      "repoSha256": "18241a09e759329aaa997f6e58d0377b3c92e1045b432a64c7ab5924d9c17c85",
+      "equal": false
+    },
+    "dist/extension.js": {
+      "inZip": true,
+      "zipSha256": "2b7567b2df4d64c3ddc1907a11618720482068531ad0da90b905106d145a9f1e",
+      "repoSha256": "2b7567b2df4d64c3ddc1907a11618720482068531ad0da90b905106d145a9f1e",
+      "equal": true
+    },
+    "dist/panel.js": {
+      "inZip": true,
+      "zipSha256": "0f7e3733e047778d023f87e67790662bac39088f8d0cb317e355e7e40b8bd887",
+      "repoSha256": "0f7e3733e047778d023f87e67790662bac39088f8d0cb317e355e7e40b8bd887",
+      "equal": true
+    },
+    "dist/i18n/sukuna.recent-projects.ja.i18n.json": {
+      "inZip": true,
+      "zipSha256": "56d49990d524563366e627b9ef4fc080d74084d494286708bc361b3aa4cd9d0e",
+      "repoSha256": "1f9a7de849d529a3a3b425a0bb82ea809742881ef1c8924f4991c87750c62916",
+      "equal": false
+    },
+    "README.md": {
+      "inZip": true,
+      "zipSha256": "515023ec838648398c42266a4edae2776948d1b4b678554555462c722e04a9f7",
+      "repoSha256": "515023ec838648398c42266a4edae2776948d1b4b678554555462c722e04a9f7",
+      "equal": true
+    }
+  },
+  "recentProjectsManifest": {
+    "main": "./dist/extension.js",
+    "activationEvents": [
+      "onStartupFinished"
+    ],
+    "commands": [
+      {
+        "command": "recentProjects.show",
+        "title": "最近のプロジェクトを表示"
+      }
+    ],
+    "localizations": [
+      {
+        "languageId": "ja",
+        "languageName": "Japanese",
+        "localizedLanguageName": "日本語",
+        "translations": [
+          {
+            "id": "sukuna.recent-projects",
+            "path": "./dist/i18n/sukuna.recent-projects.ja.i18n.json"
+          }
+        ]
+      }
+    ]
+  },
+  "mydist": {
+    "hasEnvironmentVariablesKey": false,
+    "textHasEnvironmentVariables": false,
+    "textHasClaudeCode": false,
+    "configurationDefaultsKeys": [
+      "workbench.colorTheme",
+      "basedpyright.importStrategy",
+      "typescript.disableAutomaticTypeAcquisition",
+      "npm.fetchOnlinePackageInfo",
+      "json.schemaDownload.enable",
+      "workbench.settings.enableNaturalLanguageSearch"
+    ],
+    "packageJsonBytesEqualPrev": true,
+    "equalsPrevJson": true
+  },
+  "product": {
+    "commit": "4066665a18de0a0afaa99526dbd4409bd9ad9f86",
+    "date": "2026-12-06T00:41:29+09:00",
+    "version": "1.146.0",
+    "nameShort": "Sukuna",
+    "applicationName": "sukuna",
+    "dataFolderName": ".sukuna",
+    "win32AppUserModelId": "Sukuna.Editor"
+  },
+  "productDiffFromPrev": [
+    {
+      "key": "checksums",
+      "prev": "{\"vs/base/parts/sandbox/electron-browser/preload.js\":\"W2RqVq4hL/UcAWLoSuhDVSHGY4bk0cJNvH72gQtJyTE\",\"vs/workbench/workbench.desktop.main.js\":\"mwuLoPTY5MJxZaJEbWLvYjhFWFXwBhDkjJBKJCdPKAk\",\"vs/workbench/…",
+      "cur": "{\"vs/base/parts/sandbox/electron-browser/preload.js\":\"W2RqVq4hL/UcAWLoSuhDVSHGY4bk0cJNvH72gQtJyTE\",\"vs/workbench/workbench.desktop.main.js\":\"Ia6FafR0nyCv8ev7mP3ZMrDd72FaLaiSyo3iqUJqpCs\",\"vs/workbench/…"
+    },
+    {
+      "key": "commit",
+      "prev": "8fd71c859bd6b4d9af9158c325b82e5314623b61",
+      "cur": "4066665a18de0a0afaa99526dbd4409bd9ad9f86"
+    },
+    {
+      "key": "date",
+      "prev": "2026-12-04T18:59:58+09:00",
+      "cur": "2026-12-06T00:41:29+09:00"
+    },
+    {
+      "key": "nlsMetadataHash",
+      "prev": "c8c1543b63591289cf58ecfadfeb781110139b3cc9df6c3888171404d73693d1",
+      "cur": "fd1461a6fecd896ef184711f8b8d98bf6f8901cde9a3c252dda93720561e68c7"
+    }
+  ],
+  "contentScan": {
+    "scanned": 1735,
+    "hits": {
+      "shuko": [],
+      "nonessential": [
+        {
+          "name": "resources/app/extensions/mydist/README.md",
+          "count": 1
+        }
+      ],
+      "envVarsKey": [
+        {
+          "name": "resources/app/extensions/mydist/README.md",
+          "count": 1
+        }
+      ],
+      "recentProjectsId": [
+        {
+          "name": "resources/app/extensions/recent-projects/package.json",
+          "count": 2
+        },
+        {
+          "name": "resources/app/extensions/recent-projects/README.md",
+          "count": 1
+        }
+      ]
+    }
+  },
+  "vsPrev": {
+    "prevTop": "Sukuna-win32-x64-1.146.0-p5-c-all-r8",
+    "prevEntryCount": 2139,
+    "onlyCur": [
+      "resources/app/extensions/recent-projects/",
+      "resources/app/extensions/recent-projects/dist/",
+      "resources/app/extensions/recent-projects/package.json",
+      "resources/app/extensions/recent-projects/README.md",
+      "resources/app/extensions/recent-projects/dist/extension.js",
+      "resources/app/extensions/recent-projects/dist/i18n/",
+      "resources/app/extensions/recent-projects/dist/panel.js",
+      "resources/app/extensions/recent-projects/dist/i18n/sukuna.recent-projects.ja.i18n.json"
+    ],
+    "onlyPrev": [],
+    "changedCount": 57,
+    "onlyCurOutsideRecentProjects": [],
+    "notExplainedByBuildValues": [
+      "resources/app/node_modules.asar",
+      "resources/app/out/vs/workbench/api/worker/extensionHostWorkerMain.js",
+      "resources/app/node_modules.asar.unpacked/windows-foreground-love/build/Release/foreground_love.node",
+      "resources/app/node_modules.asar.unpacked/node-pty/build/Release/conpty.node",
+      "resources/app/node_modules.asar.unpacked/node-pty/build/Release/conpty_console_list.node",
+      "resources/app/node_modules.asar.unpacked/native-keymap/build/Release/keymapping.node",
+      "resources/app/node_modules.asar.unpacked/native-is-elevated/build/Release/iselevated.node",
+      "resources/app/node_modules.asar.unpacked/kerberos/build/Release/kerberos.node",
+      "resources/app/node_modules.asar.unpacked/@vscode/windows-registry/build/Release/winregistry.node",
+      "resources/app/node_modules.asar.unpacked/@vscode/windows-process-tree/build/Release/windows_process_tree.node",
+      "resources/app/node_modules.asar.unpacked/@vscode/windows-mutex/build/Release/CreateMutex.node",
+      "resources/app/node_modules.asar.unpacked/@vscode/windows-ca-certs/build/Release/crypt32.node",
+      "resources/app/node_modules.asar.unpacked/@vscode/sqlite3/build/Release/vscode-sqlite3.node",
+      "resources/app/node_modules.asar.unpacked/@vscode/spdlog/build/Release/spdlog.node",
+      "resources/app/node_modules.asar.unpacked/@vscode/policy-watcher/build/Release/vscode-policy-watcher.node",
+      "resources/app/node_modules.asar.unpacked/@vscode/native-watchdog/build/Release/watchdog.node",
+      "resources/app/node_modules.asar.unpacked/@vscode/deviceid/build/Release/windows.node",
+      "resources/app/node_modules.asar.unpacked/@parcel/watcher/build/Release/watcher.node",
+      "resources/app/extensions/notion-sync/README.md"
+    ],
+    "notExplainedNativeNode": [
+      "resources/app/node_modules.asar.unpacked/windows-foreground-love/build/Release/foreground_love.node",
+      "resources/app/node_modules.asar.unpacked/node-pty/build/Release/conpty.node",
+      "resources/app/node_modules.asar.unpacked/node-pty/build/Release/conpty_console_list.node",
+      "resources/app/node_modules.asar.unpacked/native-keymap/build/Release/keymapping.node",
+      "resources/app/node_modules.asar.unpacked/native-is-elevated/build/Release/iselevated.node",
+      "resources/app/node_modules.asar.unpacked/kerberos/build/Release/kerberos.node",
+      "resources/app/node_modules.asar.unpacked/@vscode/windows-registry/build/Release/winregistry.node",
+      "resources/app/node_modules.asar.unpacked/@vscode/windows-process-tree/build/Release/windows_process_tree.node",
+      "resources/app/node_modules.asar.unpacked/@vscode/windows-mutex/build/Release/CreateMutex.node",
+      "resources/app/node_modules.asar.unpacked/@vscode/windows-ca-certs/build/Release/crypt32.node",
+      "resources/app/node_modules.asar.unpacked/@vscode/sqlite3/build/Release/vscode-sqlite3.node",
+      "resources/app/node_modules.asar.unpacked/@vscode/spdlog/build/Release/spdlog.node",
+      "resources/app/node_modules.asar.unpacked/@vscode/policy-watcher/build/Release/vscode-policy-watcher.node",
+      "resources/app/node_modules.asar.unpacked/@vscode/native-watchdog/build/Release/watchdog.node",
+      "resources/app/node_modules.asar.unpacked/@vscode/deviceid/build/Release/windows.node",
+      "resources/app/node_modules.asar.unpacked/@parcel/watcher/build/Release/watcher.node"
+    ],
+    "notExplainedOther": [
+      "resources/app/node_modules.asar",
+      "resources/app/out/vs/workbench/api/worker/extensionHostWorkerMain.js",
+      "resources/app/extensions/notion-sync/README.md"
+    ],
+    "changed": [
+      {
+        "name": "resources/app/node_modules.asar",
+        "prevBytes": 52643479,
+        "curBytes": 52643479,
+        "sameSize": true,
+        "equalAfterCommitSwap": false,
+        "equalAfterBuildValuesSwap": false
+      },
+      {
+        "name": "resources/app/product.json",
+        "prevBytes": 2590,
+        "curBytes": 2590,
+        "sameSize": true,
+        "equalAfterCommitSwap": false,
+        "equalAfterBuildValuesSwap": true
+      },
+      {
+        "name": "resources/app/out/cli.js",
+        "prevBytes": 220006,
+        "curBytes": 220006,
+        "sameSize": true,
+        "equalAfterCommitSwap": false,
+        "equalAfterBuildValuesSwap": true
+      },
+      {
+        "name": "resources/app/out/cli.js.map",
+        "prevBytes": 1181857,
+        "curBytes": 1181857,
+        "sameSize": true,
+        "equalAfterCommitSwap": false,
+        "equalAfterBuildValuesSwap": true
+      },
+      {
+        "name": "resources/app/out/date",
+        "prevBytes": 25,
+        "curBytes": 25,
+        "sameSize": true,
+        "equalAfterCommitSwap": false,
+        "equalAfterBuildValuesSwap": true
+      },
+      {
+        "name": "resources/app/out/mainImpl.js",
+        "prevBytes": 1242759,
+        "curBytes": 1242759,
+        "sameSize": true,
+        "equalAfterCommitSwap": false,
+        "equalAfterBuildValuesSwap": true
+      },
+      {
+        "name": "resources/app/out/mainImpl.js.map",
+        "prevBytes": 6108045,
+        "curBytes": 6108045,
+        "sameSize": true,
+        "equalAfterCommitSwap": false,
+        "equalAfterBuildValuesSwap": true
+      },
+      {
+        "name": "resources/app/out/vs/workbench/workbench.desktop.main.js",
+        "prevBytes": 11748031,
+        "curBytes": 11748031,
+        "sameSize": true,
+        "equalAfterCommitSwap": false,
+        "equalAfterBuildValuesSwap": true
+      },
+      {
+        "name": "resources/app/out/vs/workbench/workbench.desktop.main.js.map",
+        "prevBytes": 51990963,
+        "curBytes": 51990963,
+        "sameSize": true,
+        "equalAfterCommitSwap": false,
+        "equalAfterBuildValuesSwap": true
+      },
+      {
+        "name": "resources/app/out/vs/workbench/api/worker/extensionHostWorkerMain.js",
+        "prevBytes": 1286659,
+        "curBytes": 1286659,
+        "sameSize": true,
+        "equalAfterCommitSwap": false,
+        "equalAfterBuildValuesSwap": false
+      },
+      {
+        "name": "resources/app/out/vs/workbench/api/worker/extensionHostWorkerMain.js.map",
+        "prevBytes": 6948083,
+        "curBytes": 6948083,
+        "sameSize": true,
+        "equalAfterCommitSwap": false,
+        "equalAfterBuildValuesSwap": true
+      },
+      {
+        "name": "resources/app/out/vs/workbench/api/node/extensionHostProcess.js",
+        "prevBytes": 1579682,
+        "curBytes": 1579682,
+        "sameSize": true,
+        "equalAfterCommitSwap": false,
+        "equalAfterBuildValuesSwap": true
+      },
+      {
+        "name": "resources/app/out/vs/workbench/api/node/extensionHostProcess.js.map",
+        "prevBytes": 8355618,
+        "curBytes": 8355618,
+        "sameSize": true,
+        "equalAfterCommitSwap": false,
+        "equalAfterBuildValuesSwap": true
+      },
+      {
+        "name": "resources/app/out/vs/platform/terminal/node/ptyHostMain.js",
+        "prevBytes": 349538,
+        "curBytes": 349538,
+        "sameSize": true,
+        "equalAfterCommitSwap": false,
+        "equalAfterBuildValuesSwap": true
+      },
+      {
+        "name": "resources/app/out/vs/platform/terminal/node/ptyHostMain.js.map",
+        "prevBytes": 1893629,
+        "curBytes": 1893629,
+        "sameSize": true,
+        "equalAfterCommitSwap": false,
+        "equalAfterBuildValuesSwap": true
+      },
+      {
+        "name": "resources/app/out/vs/code/node/cliProcessMain.js",
+        "prevBytes": 657324,
+        "curBytes": 657324,
+        "sameSize": true,
+        "equalAfterCommitSwap": false,
+        "equalAfterBuildValuesSwap": true
+      },
+      {
+        "name": "resources/app/out/vs/code/node/cliProcessMain.js.map",
+        "prevBytes": 3349562,
+        "curBytes": 3349562,
+        "sameSize": true,
+        "equalAfterCommitSwap": false,
+        "equalAfterBuildValuesSwap": true
+      },
+      {
+        "name": "resources/app/out/vs/code/electron-utility/sharedProcess/sharedProcessMain.js",
+        "prevBytes": 1250395,
+        "curBytes": 1250395,
+        "sameSize": true,
+        "equalAfterCommitSwap": false,
+        "equalAfterBuildValuesSwap": true
+      },
+      {
+        "name": "resources/app/out/vs/code/electron-utility/sharedProcess/sharedProcessMain.js.map",
+        "prevBytes": 6098201,
+        "curBytes": 6098201,
+        "sameSize": true,
+        "equalAfterCommitSwap": false,
+        "equalAfterBuildValuesSwap": true
+      },
+      {
+        "name": "resources/app/node_modules.asar.unpacked/windows-foreground-love/build/Release/foreground_love.node",
+        "prevBytes": 111616,
+        "curBytes": 111616,
+        "sameSize": true,
+        "equalAfterCommitSwap": false,
+        "equalAfterBuildValuesSwap": false
+      },
+      {
+        "name": "resources/app/node_modules.asar.unpacked/node-pty/lib/worker/conoutSocketWorker.js",
+        "prevBytes": 990,
+        "curBytes": 990,
+        "sameSize": true,
+        "equalAfterCommitSwap": true
+      },
+      {
+        "name": "resources/app/node_modules.asar.unpacked/node-pty/lib/shared/conout.js",
+        "prevBytes": 434,
+        "curBytes": 434,
+        "sameSize": true,
+        "equalAfterCommitSwap": true
+      },
+      {
+        "name": "resources/app/node_modules.asar.unpacked/node-pty/build/Release/conpty.node",
+        "prevBytes": 299520,
+        "curBytes": 299520,
+        "sameSize": true,
+        "equalAfterCommitSwap": false,
+        "equalAfterBuildValuesSwap": false
+      },
+      {
+        "name": "resources/app/node_modules.asar.unpacked/node-pty/build/Release/conpty_console_list.node",
+        "prevBytes": 137216,
+        "curBytes": 137216,
+        "sameSize": true,
+        "equalAfterCommitSwap": false,
+        "equalAfterBuildValuesSwap": false
+      },
+      {
+        "name": "resources/app/node_modules.asar.unpacked/native-keymap/build/Release/keymapping.node",
+        "prevBytes": 169472,
+        "curBytes": 169472,
+        "sameSize": true,
+        "equalAfterCommitSwap": false,
+        "equalAfterBuildValuesSwap": false
+      },
+      {
+        "name": "resources/app/node_modules.asar.unpacked/native-is-elevated/build/Release/iselevated.node",
+        "prevBytes": 111104,
+        "curBytes": 111104,
+        "sameSize": true,
+        "equalAfterCommitSwap": false,
+        "equalAfterBuildValuesSwap": false
+      },
+      {
+        "name": "resources/app/node_modules.asar.unpacked/kerberos/build/Release/kerberos.node",
+        "prevBytes": 200192,
+        "curBytes": 200192,
+        "sameSize": true,
+        "equalAfterCommitSwap": false,
+        "equalAfterBuildValuesSwap": false
+      },
+      {
+        "name": "resources/app/node_modules.asar.unpacked/@vscode/windows-registry/build/Release/winregistry.node",
+        "prevBytes": 120832,
+        "curBytes": 120832,
+        "sameSize": true,
+        "equalAfterCommitSwap": false,
+        "equalAfterBuildValuesSwap": false
+      },
+      {
+        "name": "resources/app/node_modules.asar.unpacked/@vscode/windows-process-tree/build/Release/windows_process_tree.node",
+        "prevBytes": 155136,
+        "curBytes": 155136,
+        "sameSize": true,
+        "equalAfterCommitSwap": false,
+        "equalAfterBuildValuesSwap": false
+      },
+      {
+        "name": "resources/app/node_modules.asar.unpacked/@vscode/windows-mutex/build/Release/CreateMutex.node",
+        "prevBytes": 146432,
+        "curBytes": 146432,
+        "sameSize": true,
+        "equalAfterCommitSwap": false,
+        "equalAfterBuildValuesSwap": false
+      },
+      {
+        "name": "resources/app/node_modules.asar.unpacked/@vscode/windows-ca-certs/build/Release/crypt32.node",
+        "prevBytes": 145408,
+        "curBytes": 145408,
+        "sameSize": true,
+        "equalAfterCommitSwap": false,
+        "equalAfterBuildValuesSwap": false
+      },
+      {
+        "name": "resources/app/node_modules.asar.unpacked/@vscode/sqlite3/build/Release/vscode-sqlite3.node",
+        "prevBytes": 1811456,
+        "curBytes": 1811456,
+        "sameSize": true,
+        "equalAfterCommitSwap": false,
+        "equalAfterBuildValuesSwap": false
+      },
+      {
+        "name": "resources/app/node_modules.asar.unpacked/@vscode/spdlog/build/Release/spdlog.node",
+        "prevBytes": 571392,
+        "curBytes": 571392,
+        "sameSize": true,
+        "equalAfterCommitSwap": false,
+        "equalAfterBuildValuesSwap": false
+      },
+      {
+        "name": "resources/app/node_modules.asar.unpacked/@vscode/policy-watcher/build/Release/vscode-policy-watcher.node",
+        "prevBytes": 189440,
+        "curBytes": 189440,
+        "sameSize": true,
+        "equalAfterCommitSwap": false,
+        "equalAfterBuildValuesSwap": false
+      },
+      {
+        "name": "resources/app/node_modules.asar.unpacked/@vscode/native-watchdog/build/Release/watchdog.node",
+        "prevBytes": 112640,
+        "curBytes": 112640,
+        "sameSize": true,
+        "equalAfterCommitSwap": false,
+        "equalAfterBuildValuesSwap": false
+      },
+      {
+        "name": "resources/app/node_modules.asar.unpacked/@vscode/deviceid/build/Release/windows.node",
+        "prevBytes": 116736,
+        "curBytes": 116736,
+        "sameSize": true,
+        "equalAfterCommitSwap": false,
+        "equalAfterBuildValuesSwap": false
+      },
+      {
+        "name": "resources/app/node_modules.asar.unpacked/@parcel/watcher/build/Release/watcher.node",
+        "prevBytes": 531968,
+        "curBytes": 531968,
+        "sameSize": true,
+        "equalAfterCommitSwap": false,
+        "equalAfterBuildValuesSwap": false
+      },
+      {
+        "name": "resources/app/node_modules/@vscode/sandbox-runtime/dist/cli.js",
+        "prevBytes": 6838,
+        "curBytes": 6838,
+        "sameSize": true,
+        "equalAfterCommitSwap": true
+      },
+      {
+        "name": "resources/app/node_modules/@vscode/sandbox-runtime/dist/index.js",
+        "prevBytes": 648,
+        "curBytes": 648,
+        "sameSize": true,
+        "equalAfterCommitSwap": true
+      },
+      {
+        "name": "resources/app/node_modules/@vscode/sandbox-runtime/dist/utils/config-loader.js",
+        "prevBytes": 1971,
+        "curBytes": 1971,
+        "sameSize": true,
+        "equalAfterCommitSwap": true
+      },
+      {
+        "name": "resources/app/node_modules/@vscode/sandbox-runtime/dist/utils/debug.js",
+        "prevBytes": 952,
+        "curBytes": 952,
+        "sameSize": true,
+        "equalAfterCommitSwap": true
+      },
+      {
+        "name": "resources/app/node_modules/@vscode/sandbox-runtime/dist/utils/platform.js",
+        "prevBytes": 1660,
+        "curBytes": 1660,
+        "sameSize": true,
+        "equalAfterCommitSwap": true
+      },
+      {
+        "name": "resources/app/node_modules/@vscode/sandbox-runtime/dist/utils/ripgrep.js",
+        "prevBytes": 1763,
+        "curBytes": 1763,
+        "sameSize": true,
+        "equalAfterCommitSwap": true
+      },
+      {
+        "name": "resources/app/node_modules/@vscode/sandbox-runtime/dist/utils/which.js",
+        "prevBytes": 947,
+        "curBytes": 947,
+        "sameSize": true,
+        "equalAfterCommitSwap": true
+      },
+      {
+        "name": "resources/app/node_modules/@vscode/sandbox-runtime/dist/sandbox/generate-seccomp-filter.js",
+        "prevBytes": 7566,
+        "curBytes": 7566,
+        "sameSize": true,
+        "equalAfterCommitSwap": true
+      },
+      {
+        "name": "resources/app/node_modules/@vscode/sandbox-runtime/dist/sandbox/http-proxy.js",
+        "prevBytes": 10366,
+        "curBytes": 10366,
+        "sameSize": true,
+        "equalAfterCommitSwap": true
+      },
+      {
+        "name": "resources/app/node_modules/@vscode/sandbox-runtime/dist/sandbox/linux-sandbox-utils.js",
+        "prevBytes": 46782,
+        "curBytes": 46782,
+        "sameSize": true,
+        "equalAfterCommitSwap": true
+      },
+      {
+        "name": "resources/app/node_modules/@vscode/sandbox-runtime/dist/sandbox/macos-sandbox-utils.js",
+        "prevBytes": 30682,
+        "curBytes": 30682,
+        "sameSize": true,
+        "equalAfterCommitSwap": true
+      },
+      {
+        "name": "resources/app/node_modules/@vscode/sandbox-runtime/dist/sandbox/parent-proxy.js",
+        "prevBytes": 17302,
+        "curBytes": 17302,
+        "sameSize": true,
+        "equalAfterCommitSwap": true
+      },
+      {
+        "name": "resources/app/node_modules/@vscode/sandbox-runtime/dist/sandbox/sandbox-config.js",
+        "prevBytes": 10154,
+        "curBytes": 10154,
+        "sameSize": true,
+        "equalAfterCommitSwap": true
+      },
+      {
+        "name": "resources/app/node_modules/@vscode/sandbox-runtime/dist/sandbox/sandbox-manager.js",
+        "prevBytes": 34067,
+        "curBytes": 34067,
+        "sameSize": true,
+        "equalAfterCommitSwap": true
+      },
+      {
+        "name": "resources/app/node_modules/@vscode/sandbox-runtime/dist/sandbox/sandbox-schemas.js",
+        "prevBytes": 267,
+        "curBytes": 267,
+        "sameSize": true,
+        "equalAfterCommitSwap": true
+      },
+      {
+        "name": "resources/app/node_modules/@vscode/sandbox-runtime/dist/sandbox/sandbox-utils.js",
+        "prevBytes": 19281,
+        "curBytes": 19281,
+        "sameSize": true,
+        "equalAfterCommitSwap": true
+      },
+      {
+        "name": "resources/app/node_modules/@vscode/sandbox-runtime/dist/sandbox/sandbox-violation-store.js",
+        "prevBytes": 1767,
+        "curBytes": 1767,
+        "sameSize": true,
+        "equalAfterCommitSwap": true
+      },
+      {
+        "name": "resources/app/node_modules/@vscode/sandbox-runtime/dist/sandbox/socks-proxy.js",
+        "prevBytes": 6876,
+        "curBytes": 6876,
+        "sameSize": true,
+        "equalAfterCommitSwap": true
+      },
+      {
+        "name": "resources/app/extensions/notion-sync/README.md",
+        "prevBytes": 6494,
+        "curBytes": 6247,
+        "sameSize": false,
+        "equalAfterCommitSwap": false,
+        "equalAfterBuildValuesSwap": false
+      },
+      {
+        "name": "bin/sukuna",
+        "prevBytes": 2008,
+        "curBytes": 2008,
+        "sameSize": true,
+        "equalAfterCommitSwap": true
+      }
+    ]
+  }
+}

@@ -1,0 +1,5 @@
+c3-check-json.test.mjs             tests   11  pass   11  fail   0  skip   0
+c3-mutation.test.mjs               tests   43  pass   43  fail   0  skip   0
+c3-unit.test.mjs                   tests   28  pass   28  fail   0  skip   0
+c3-worktree.test.mjs               tests   19  pass   19  fail   0  skip   0
+TOTAL                              tests  101  pass  101  fail   0  skip   0

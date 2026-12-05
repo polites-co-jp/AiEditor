@@ -1,0 +1,4 @@
+p1-launch-logs.test.mjs            tests    8  pass    8  fail   0  skip   0
+p1-launch-workbench.test.mjs       tests    8  pass    8  fail   0  skip   0
+p1-scripts.test.mjs                tests   34  pass   34  fail   0  skip   0
+TOTAL                              tests   50  pass   50  fail   0  skip   0

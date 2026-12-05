@@ -1,0 +1,2 @@
+start-menu-shortcut.test.mjs       tests   12  pass   12  fail   0  skip   0
+TOTAL                              tests   12  pass   12  fail   0  skip   0

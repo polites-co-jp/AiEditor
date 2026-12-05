@@ -1,0 +1,3 @@
+rename-entries.test.mjs            tests   10  pass   10  fail   0  skip   0
+rename-leftovers.test.mjs          tests    5  pass    5  fail   0  skip   0
+TOTAL                              tests   15  pass   15  fail   0  skip   0

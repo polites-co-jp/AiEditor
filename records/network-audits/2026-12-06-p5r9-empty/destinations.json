@@ -1,0 +1,33 @@
+﻿{
+    "Meta":  {
+                 "Label":  "p5r9-empty",
+                 "Exe":  "E:/develop/self/Team/projects/ai-editor/tmp/b/p2/1.146.0-p5-c-all-r9-ooka/Sukuna-win32-x64-1.146.0-p5-c-all-r9/Sukuna.exe",
+                 "ExeVersion":  "1.146.0",
+                 "EnvDir":  "tasks/2026-11-14-p2-gates/netaudit-env",
+                 "DurationSeconds":  600,
+                 "IntervalSeconds":  2,
+                 "Samples":  300,
+                 "StartedAt":  "2026-12-06T06:29:02.4793741+09:00",
+                 "DnsEntries":  0,
+                 "DailyArgvTouched":  [
+
+                                      ],
+                 "RunDataLeftOver":  [
+                                         "E:\\develop\\self\\Team\\projects\\ai-editor\\tmp\\b\\audit\\p5r9-empty-netaudit"
+                                     ],
+                 "Allowlist":  "E:\\develop\\self\\Team\\projects\\ai-editor\\records\\network-allowlist.json",
+                 "AllowlistMissing":  false,
+                 "Previous":  "records/network-audits/2026-12-06-p5r9",
+                 "NetLogPath":  "E:\\develop\\self\\Team\\projects\\ai-editor\\tmp\\b\\netlog\\p5r9-empty-20261206-062902.netlog.json",
+                 "NetLogEvents":  76,
+                 "NetLogComplete":  true,
+                 "NetLogFilesRemoved":  true,
+                 "NetLogFilesStuck":  [
+
+                                      ],
+                 "EmptyWindow":  true
+             },
+    "Destinations":  [
+
+                     ]
+}

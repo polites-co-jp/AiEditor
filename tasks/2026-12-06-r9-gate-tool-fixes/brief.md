@@ -3,7 +3,7 @@
 - タグ: product（企画・開発）
 - 担当: cao-shen（曹参）
 - 依頼日: 2026-12-06
-- 状態: 依頼中
+- 状態: 完了
 
 ## 目的
 
@@ -35,11 +35,14 @@ r9 の関門（`tasks/2026-12-06-r9-gate/`）で、大岡越前守が台本の�
 
 ## 結果
 
-（完了後にリーダーが記入する）
+曹参の報告（2026-12-06）。詳細は `tool-fixes-notes.md`。大岡越前守のレビューに合格（r9 の関門の12節）。
+- T1: 2つめの窓を開いた回は `ext.recent-projects.window-title` を info にする（タイトルは詳細に残す）。`--no-second-window` の回と、空の窓の `empty.window-title` は今までどおり pass/fail。窓を開く前に取る案は、競争が残るので採らない。window1 に画面が無いことは probe の no-panel・panel-not-loaded が見る
+- P1: `netaudit.ps1 -EmptyWindow` を足した（`-Workspace`・`-OpenFiles` と同時なら起動前に誤り）。印は `destinations.json` の `Meta.EmptyWindow` と `audit.md` の launch 行
+- 単体テスト: smoke.test.mjs 95/0、netaudit.tests.ps1 117/0
 
 ## 未解決
 
-（完了後に記入する）
+- なし（実機のスモーク PASS 54 / FAIL 0、空の窓の監査も済んだ）。N1 は任意の持ち越し
 
 ## 次の担当
 

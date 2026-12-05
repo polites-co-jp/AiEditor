@@ -1,0 +1,5 @@
+c6-check-json.test.mjs             tests   15  pass   15  fail   0  skip   0
+c6-mutation.test.mjs               tests   59  pass   59  fail   0  skip   0
+c6-unit.test.mjs                   tests   30  pass   30  fail   0  skip   0
+c6-worktree.test.mjs               tests   33  pass   33  fail   0  skip   0
+TOTAL                              tests  137  pass  137  fail   0  skip   0

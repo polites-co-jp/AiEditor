@@ -1,0 +1,119 @@
+﻿{
+    "DailyArgvTouched":  [
+
+                         ],
+    "DailyArgvAfter":  [
+                           {
+                               "Path":  "C:\\Users\\kou_z\\.vscode\\argv.json",
+                               "Exists":  false,
+                               "LastWriteUtc":  null
+                           },
+                           {
+                               "Path":  "C:\\Users\\kou_z\\.vscode-oss\\argv.json",
+                               "Exists":  false,
+                               "LastWriteUtc":  null
+                           },
+                           {
+                               "Path":  "C:\\Users\\kou_z\\.shuko\\argv.json",
+                               "Exists":  true,
+                               "LastWriteUtc":  "2026-11-16T16:05:20.6072554Z"
+                           },
+                           {
+                               "Path":  "C:\\Users\\kou_z\\.sukuna\\argv.json",
+                               "Exists":  true,
+                               "LastWriteUtc":  "2026-11-16T16:05:20.6072554Z"
+                           }
+                       ],
+    "RunDataLeftOver":  [
+
+                        ],
+    "StaleRunDirsBefore":  [
+
+                           ],
+    "Label":  "r9gate-r8-empty",
+    "Exe":  "E:/develop/self/Team/projects/ai-editor/tmp/b/p2/1.146.0-p5-c-all-r8-ooka/Sukuna-win32-x64-1.146.0-p5-c-all-r8/Sukuna.exe",
+    "ExeVersion":  "1.146.0",
+    "EnvDir":  "tasks/2026-11-14-p2-gates/netaudit-env",
+    "Workspace":  {
+                      "Path":  null,
+                      "Commit":  null,
+                      "Dirty":  null
+                  },
+    "OpenFiles":  [
+
+                  ],
+    "Warmup":  1,
+    "Runs":  5,
+    "Milestone":  false,
+    "EmptyWindow":  true,
+    "LaunchWaitSeconds":  30,
+    "SettleSeconds":  120,
+    "StopWaitSeconds":  10,
+    "PrimaryMetric":  "PrivateExclClaude",
+    "Metrics":  {
+                    "PrivateExclClaude":  {
+                                              "Values":  [
+                                                             588603392,
+                                                             590290944,
+                                                             581042176,
+                                                             583553024,
+                                                             603115520
+                                                         ],
+                                              "Stats":  {
+                                                            "Count":  5,
+                                                            "Median":  588603392,
+                                                            "Min":  581042176,
+                                                            "Max":  603115520,
+                                                            "Range":  22073344
+                                                        }
+                                          },
+                    "PrivateInclClaude":  {
+                                              "Values":  [
+                                                             588603392,
+                                                             590290944,
+                                                             581042176,
+                                                             583553024,
+                                                             603115520
+                                                         ],
+                                              "Stats":  {
+                                                            "Count":  5,
+                                                            "Median":  588603392,
+                                                            "Min":  581042176,
+                                                            "Max":  603115520,
+                                                            "Range":  22073344
+                                                        }
+                                          },
+                    "WorkingSetExclClaude":  {
+                                                 "Values":  [
+                                                                806809600,
+                                                                825696256,
+                                                                810688512,
+                                                                808165376,
+                                                                821866496
+                                                            ],
+                                                 "Stats":  {
+                                                               "Count":  5,
+                                                               "Median":  810688512,
+                                                               "Min":  806809600,
+                                                               "Max":  825696256,
+                                                               "Range":  18886656
+                                                           }
+                                             },
+                    "WorkingSetInclClaude":  {
+                                                 "Values":  [
+                                                                806809600,
+                                                                825696256,
+                                                                810688512,
+                                                                808165376,
+                                                                821866496
+                                                            ],
+                                                 "Stats":  {
+                                                               "Count":  5,
+                                                               "Median":  810688512,
+                                                               "Min":  806809600,
+                                                               "Max":  825696256,
+                                                               "Range":  18886656
+                                                           }
+                                             }
+                }
+}

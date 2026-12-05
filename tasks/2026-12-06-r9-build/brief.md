@@ -3,7 +3,7 @@
 - タグ: product（企画・開発）
 - 担当: meng-tian（蒙恬）
 - 依頼日: 2026-12-06
-- 状態: 依頼中
+- 状態: 完了
 
 ## 目的
 
@@ -32,7 +32,7 @@ r8（Remote Control の直し）に、自前の組み込み拡張 `recent-projec
 
 ## 結果
 
-（完了後にリーダーが記入する）
+1回で成功（27分）。zip `tmp\b\dist\1.146.0-p5-c-all-r9.zip`、SHA-256 `382caabd4e16a9985b537ebe62999d2349c04431399874c0f4b8d914ac28e018`、版の commit `4066665a`。記録は `build-notes-r9.md`。大岡越前守の関門に合格（`tasks/2026-12-06-r9-gate/`）。build-notes-r9.md 5節の3の「書式が違う」は誤り（M1。注を書いた）
 
 ## 未解決
 

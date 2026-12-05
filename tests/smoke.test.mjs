@@ -16,7 +16,7 @@ import { buildUserSettings, defaultExtensionIds, findVsix, fingerprint, formatAr
 import { COMPLETION_POSITIONS, EXPECTED_CHANGES, createWorkspace, diffFixtures, fixtureFiles, minimalPdf } from './smoke/lib/fixtures.mjs';
 import {
   KEEP_MARK, sameProc, countStatuses, dailyArgvChanged, dailyArgvState, dailyWatchTargets, exitCodeFor, findRg, formatMarkdown, groupErrors, historyHas, mergeBaseline, parseArgs, pruneRuns, uniqueErrors,
-  RECENT_PROJECTS_FILES, recentProjectsMissingFiles, recentProjectsLogState, panelTitleState, windowTitles, USAGE,
+  RECENT_PROJECTS_FILES, recentProjectsMissingFiles, recentProjectsLogState, panelTitleState, windowTitleCheck, windowTitles, USAGE,
 } from './smoke/lib/run.mjs';
 
 import { NEW_DEFAULT } from './build/root.mjs';
@@ -529,6 +529,36 @@ test('panelTitleState: 「最近のプロジェクト - <nameShort>」を見分�
   assert.deepEqual(panelTitleState(['ws - Sukuna'], 'Sukuna'), { hasPanelTitle: false, mentionsPanel: false });
   assert.deepEqual(panelTitleState(['最近のプロジェクト - Other'], 'Sukuna'), { hasPanelTitle: false, mentionsPanel: true });
   assert.deepEqual(panelTitleState(undefined, 'Sukuna'), { hasPanelTitle: false, mentionsPanel: false });
+});
+test('windowTitleCheck: 2つめの窓を開いた回は、フォルダーの窓の項目を info にする（2回の関門の誤りの再現）', () => {
+  // r9 の関門の1・2回目: 取れたタイトルは window2（空の窓）の「最近のプロジェクト」。以前は fail になっていた
+  const r = windowTitleCheck({ emptyWindow: false, titles: ['[拡張機能開発ホスト] 最近のプロジェクト - Sukuna'], nameShort: 'Sukuna', secondWindowOpened: true });
+  assert.equal(r.id, 'ext.recent-projects.window-title');
+  assert.equal(r.group, 'base');
+  assert.equal(r.status, 'info');
+  assert.match(r.detail, /最近のプロジェクト - Sukuna/); // 取れたタイトルは詳細に残す
+  assert.match(r.detail, /no-panel/);
+  // 3回目の形（窓2の画面がまだ出ていない）でも、見ている相手が分からないので同じく info（偶然の pass にしない）
+  assert.equal(windowTitleCheck({ emptyWindow: false, titles: ['[拡張機能開発ホスト] Sukuna'], nameShort: 'Sukuna', secondWindowOpened: true }).status, 'info');
+});
+test('windowTitleCheck: 2つめの窓が無い回（--no-second-window）は、フォルダーの窓のタイトルを pass/fail で見る', () => {
+  const ok = windowTitleCheck({ emptyWindow: false, titles: ['[拡張機能開発ホスト] .env - ws - Sukuna'], nameShort: 'Sukuna', secondWindowOpened: false });
+  assert.equal(ok.status, 'pass');
+  const ng = windowTitleCheck({ emptyWindow: false, titles: ['最近のプロジェクト - Sukuna'], nameShort: 'Sukuna', secondWindowOpened: false });
+  assert.equal(ng.status, 'fail');
+  assert.equal(ng.id, 'ext.recent-projects.window-title');
+});
+test('windowTitleCheck: 空の窓の検査は窓が1つなので、これまでどおり pass/fail（empty.window-title）', () => {
+  const ok = windowTitleCheck({ emptyWindow: true, titles: ['最近のプロジェクト - Sukuna'], nameShort: 'Sukuna', secondWindowOpened: false });
+  assert.deepEqual([ok.id, ok.group, ok.status], ['empty.window-title', 'empty', 'pass']);
+  assert.equal(windowTitleCheck({ emptyWindow: true, titles: ['Sukuna'], nameShort: 'Sukuna', secondWindowOpened: false }).status, 'fail');
+  // secondWindowOpened が来ても空の窓の判定は変わらない
+  assert.equal(windowTitleCheck({ emptyWindow: true, titles: ['Sukuna'], nameShort: 'Sukuna', secondWindowOpened: true }).status, 'fail');
+});
+test('windowTitleCheck: タイトルが取れなければ、どの形でも info', () => {
+  for (const emptyWindow of [true, false]) for (const secondWindowOpened of [true, false]) {
+    assert.equal(windowTitleCheck({ emptyWindow, titles: [], nameShort: 'Sukuna', secondWindowOpened }).status, 'info');
+  }
 });
 test('windowTitles: PID が無ければ空の配列。起動していない PID でも落ちない', () => {
   assert.deepEqual(windowTitles([]), []);

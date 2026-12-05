@@ -1,0 +1,2 @@
+signtool.test.mjs                  tests   17  pass   17  fail   0  skip   0
+TOTAL                              tests   17  pass   17  fail   0  skip   0

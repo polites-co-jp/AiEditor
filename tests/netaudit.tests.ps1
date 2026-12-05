@@ -323,6 +323,48 @@ Test-Case 'markdown: has both tables, the NEW mark and the unlisted entry' {
     Assert-True ($md -match '203\.0\.113\.77') 'unlisted ip'
     Assert-True ($md -match 'Not in the allowlist') 'section'
 }
+# ---- -EmptyWindow (docs/06 section 5; same name and meaning as measure.ps1; the default must not change) ----
+Test-Case 'EmptyWindow: the script has a -EmptyWindow switch and Invoke-NetAudit reads it from $P' {
+    $sp = (Get-Command (Join-Path $repo 'scripts\netaudit.ps1')).Parameters
+    Assert-True ($sp.ContainsKey('EmptyWindow')) 'script parameter'
+    Assert-Equal $sp['EmptyWindow'].ParameterType.Name 'SwitchParameter' 'switch'
+    $src = Get-Content -LiteralPath (Join-Path $repo 'scripts\netaudit.ps1') -Raw
+    Assert-True ($src -match 'EmptyWindow = \[bool\]\$EmptyWindow') 'passed in the parameter table'
+    Assert-True ($src -match 'Get-EditorArguments[^\r\n]*-EmptyWindow:\$emptyWindow') 'passed to Get-EditorArguments'
+}
+Test-Case 'EmptyWindow: the launch arguments have no folder and no -r; the default still has the folder last' {
+    $e = Get-EditorArguments -User 'C:\r\a\user' -Ext 'C:\r\a\ext' -Workspace '' -EmptyWindow
+    Assert-True ($e -notmatch ' -r ') 'no -r'
+    Assert-True ($e -match '"C:\\r\\a\\ext"$') 'ends with the extensions dir, no folder'
+    $d = Get-EditorArguments -User 'C:\r\a\user' -Ext 'C:\r\a\ext' -Workspace 'C:\ws'
+    Assert-True ($d -match '"C:\\ws"$') 'default: workspace last'
+}
+Test-Case 'EmptyWindow: -Workspace or -OpenFiles together with -EmptyWindow is an error, before anything starts' {
+    $envd = Join-Path $ttemp 'na-ew-env'
+    New-Item -ItemType Directory -Force -Path $envd | Out-Null
+    try {
+        $base = @{ Exe = $env:ComSpec; EnvDir = $envd; Label = 'x'; EmptyWindow = $true }
+        $a = $base.Clone(); $a.Workspace = 'C:\ws'
+        $msg = ''
+        try { Invoke-NetAudit -P $a } catch { $msg = "$_" }
+        Assert-True ($msg -match 'EmptyWindow cannot be combined with -Workspace') "workspace: $msg"
+        $b = $base.Clone(); $b.OpenFiles = @('a.ts', 'b.py')
+        $msg = ''
+        try { Invoke-NetAudit -P $b } catch { $msg = "$_" }
+        Assert-True ($msg -match 'EmptyWindow cannot be combined with -OpenFiles') "open files: $msg"
+    }
+    finally { Remove-Item -LiteralPath $envd -Recurse -Force -ErrorAction SilentlyContinue }
+}
+Test-Case 'EmptyWindow: the markdown record says which launch was used' {
+    $rows = @(New-DestinationRows -State (New-StateFrom) -DnsMap $dnsMap -Previous $null -List $list)
+    $m1 = [pscustomobject]@{ Label = 't'; Exe = 'x'; DurationSeconds = 600; IntervalSeconds = 2; Samples = 2; EmptyWindow = $true }
+    $m0 = [pscustomobject]@{ Label = 't'; Exe = 'x'; DurationSeconds = 600; IntervalSeconds = 2; Samples = 2; EmptyWindow = $false }
+    $mOld = [pscustomobject]@{ Label = 't'; Exe = 'x'; DurationSeconds = 600; IntervalSeconds = 2; Samples = 2 }
+    $info = [pscustomobject]@{ Missing = $false }
+    Assert-True (((New-AuditMarkdown -Meta $m1 -Rows $rows -HasPrevious $false -AllowlistInfo $info) -join "`n") -match 'launch: empty window') 'empty'
+    Assert-True (((New-AuditMarkdown -Meta $m0 -Rows $rows -HasPrevious $false -AllowlistInfo $info) -join "`n") -match 'launch: folder window') 'folder'
+    Assert-True (((New-AuditMarkdown -Meta $mOld -Rows $rows -HasPrevious $false -AllowlistInfo $info) -join "`n") -match 'launch: folder window') 'old meta without the field'
+}
 Test-Case 'previous list: destinations.json written by a run can be read back' {
     $dir = Join-Path ([IO.Path]::GetTempPath()) ("na-prev-" + [guid]::NewGuid().ToString('N'))
     New-Item -ItemType Directory -Path $dir | Out-Null

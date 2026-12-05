@@ -1,0 +1,4 @@
+recent-projects-build.test.mjs     tests    2  pass    2  fail   0  skip   0
+recent-projects-panel.test.mjs     tests   15  pass   15  fail   0  skip   0
+recent-projects.test.mjs           tests   66  pass   66  fail   0  skip   0
+TOTAL                              tests   83  pass   83  fail   0  skip   0

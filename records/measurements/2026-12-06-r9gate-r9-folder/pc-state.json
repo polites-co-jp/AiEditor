@@ -1,0 +1,30 @@
+﻿{
+    "CapturedAt":  "2026-12-06T02:25:52.9688055+09:00",
+    "OS":  "Microsoft Windows 11 Pro 10.0.26300",
+    "TotalMemoryMiB":  130134,
+    "FreeMemoryMiB":  15619,
+    "LastBoot":  "2026-11-13T16:25:30.9494950+09:00",
+    "Cpu":  "AMD Ryzen 9 7950X 16-Core Processor            ",
+    "Cores":  16,
+    "LogicalProcessors":  32,
+    "PowerPlan":  "電源設定の GUID: 381b4222-f694-41f0-9685-ff5bb260df2e  (バランス)",
+    "Battery":  "none",
+    "RunningProcessCount":  563,
+    "TopProcessesByWorkingSet":  [
+                                     "Memory Compression (pid 5384) 12,460 MiB",
+                                     "vmmemWSL (pid 24364) 9,492 MiB",
+                                     "Sukuna (pid 96720) 1,145 MiB",
+                                     "node (pid 88836) 1,011 MiB",
+                                     "brave (pid 44196) 989 MiB",
+                                     "brave (pid 38064) 922 MiB",
+                                     "ekrn (pid 4364) 642 MiB",
+                                     "explorer (pid 45204) 600 MiB",
+                                     "Sukuna (pid 60812) 593 MiB",
+                                     "claude (pid 67456) 489 MiB",
+                                     "node (pid 89080) 421 MiB",
+                                     "brave (pid 97188) 411 MiB",
+                                     "brave (pid 57972) 409 MiB",
+                                     "Sukuna (pid 37188) 398 MiB",
+                                     "Secure System (pid 432) 393 MiB"
+                                 ]
+}

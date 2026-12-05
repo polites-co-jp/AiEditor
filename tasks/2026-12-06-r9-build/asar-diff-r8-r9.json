@@ -1,0 +1,2237 @@
+{
+  "a": {
+    "zip": "tmp/b/dist/1.146.0-p5-c-all-r8.zip",
+    "bytes": 52643479,
+    "headerSize": 150480,
+    "headerJsonLen": 150470,
+    "fileCount": 2861
+  },
+  "b": {
+    "zip": "tmp/b/dist/1.146.0-p5-c-all-r9.zip",
+    "bytes": 52643479,
+    "headerSize": 150480,
+    "headerJsonLen": 150470,
+    "fileCount": 2861
+  },
+  "onlyA": [],
+  "onlyB": [],
+  "changed": [
+    {
+      "name": "@isaacs/fs-minipass/dist/commonjs/index.js",
+      "aSize": 12917,
+      "bSize": 12917,
+      "aSha": "c2c63bb4505879cd",
+      "bSha": "ed92cccfcb246836",
+      "equalAfterCommitSwap": true,
+      "firstDiff": {
+        "at": 12817,
+        "a": "c = WriteStreamSync;//# sourceMappingURL=https://main.vscode-cdn.net/sourcemaps/8fd71c859bd6b4d9af9158c325b82e5314623b61/node_modules/@isaacs/fs-minipass/dist/c",
+        "b": "c = WriteStreamSync;//# sourceMappingURL=https://main.vscode-cdn.net/sourcemaps/4066665a18de0a0afaa99526dbd4409bd9ad9f86/node_modules/@isaacs/fs-minipass/dist/c"
+      }
+    },
+    {
+      "name": "@isaacs/fs-minipass/dist/esm/index.js",
+      "aSize": 12250,
+      "bSize": 12250,
+      "aSha": "049ee668bfaca462",
+      "bSha": "40db5e8f9b05be6f",
+      "equalAfterCommitSwap": true,
+      "firstDiff": {
+        "at": 12155,
+        "a": " }\n        }\n    }\n}//# sourceMappingURL=https://main.vscode-cdn.net/sourcemaps/8fd71c859bd6b4d9af9158c325b82e5314623b61/node_modules/@isaacs/fs-minipass/dist/e",
+        "b": " }\n        }\n    }\n}//# sourceMappingURL=https://main.vscode-cdn.net/sourcemaps/4066665a18de0a0afaa99526dbd4409bd9ad9f86/node_modules/@isaacs/fs-minipass/dist/e"
+      }
+    },
+    {
+      "name": "@vscode/deviceid/dist/devdeviceid.js",
+      "aSize": 2154,
+      "bSize": 2154,
+      "aSha": "d5b3d9eb4a20aa06",
+      "bSha": "4aa659cb218d6e9f",
+      "equalAfterCommitSwap": true,
+      "firstDiff": {
+        "at": 2060,
+        "a": "iceId = getDeviceId;//# sourceMappingURL=https://main.vscode-cdn.net/sourcemaps/8fd71c859bd6b4d9af9158c325b82e5314623b61/node_modules/@vscode/deviceid/dist/devd",
+        "b": "iceId = getDeviceId;//# sourceMappingURL=https://main.vscode-cdn.net/sourcemaps/4066665a18de0a0afaa99526dbd4409bd9ad9f86/node_modules/@vscode/deviceid/dist/devd"
+      }
+    },
+    {
+      "name": "@vscode/deviceid/dist/index.js",
+      "aSize": 1498,
+      "bSize": 1498,
+      "aSha": "685a6df46a81317c",
+      "bSha": "2816bfdfb17ed5b2",
+      "equalAfterCommitSwap": true,
+      "firstDiff": {
+        "at": 1410,
+        "a": "ceid.js\"), exports);//# sourceMappingURL=https://main.vscode-cdn.net/sourcemaps/8fd71c859bd6b4d9af9158c325b82e5314623b61/node_modules/@vscode/deviceid/dist/inde",
+        "b": "ceid.js\"), exports);//# sourceMappingURL=https://main.vscode-cdn.net/sourcemaps/4066665a18de0a0afaa99526dbd4409bd9ad9f86/node_modules/@vscode/deviceid/dist/inde"
+      }
+    },
+    {
+      "name": "@vscode/deviceid/dist/storage.js",
+      "aSize": 4263,
+      "bSize": 4263,
+      "aSha": "d2b0584076bf2b6b",
+      "bSha": "e2ae54c1cb0e0cb2",
+      "equalAfterCommitSwap": true,
+      "firstDiff": {
+        "at": 4173,
+        "a": "iceId = setDeviceId;//# sourceMappingURL=https://main.vscode-cdn.net/sourcemaps/8fd71c859bd6b4d9af9158c325b82e5314623b61/node_modules/@vscode/deviceid/dist/stor",
+        "b": "iceId = setDeviceId;//# sourceMappingURL=https://main.vscode-cdn.net/sourcemaps/4066665a18de0a0afaa99526dbd4409bd9ad9f86/node_modules/@vscode/deviceid/dist/stor"
+      }
+    },
+    {
+      "name": "@vscode/diff/dist/api.js",
+      "aSize": 20728,
+      "bSize": 20728,
+      "aSha": "a035d4b23a160929",
+      "bSha": "adecba070ed4654a",
+      "equalAfterCommitSwap": true
+    },
+    {
+      "name": "@vscode/diff/dist/core.js",
+      "aSize": 789,
+      "bSize": 789,
+      "aSha": "ab6727c8e14b4b47",
+      "bSha": "ed0b3782bbee3a78",
+      "equalAfterCommitSwap": true,
+      "firstDiff": {
+        "at": 705,
+        "a": "nesDiffComputer.js';//# sourceMappingURL=https://main.vscode-cdn.net/sourcemaps/8fd71c859bd6b4d9af9158c325b82e5314623b61/node_modules/@vscode/diff/dist/core.js.",
+        "b": "nesDiffComputer.js';//# sourceMappingURL=https://main.vscode-cdn.net/sourcemaps/4066665a18de0a0afaa99526dbd4409bd9ad9f86/node_modules/@vscode/diff/dist/core.js."
+      }
+    },
+    {
+      "name": "@vscode/diff/dist/defaultLinesDiffComputer.js",
+      "aSize": 80417,
+      "bSize": 80417,
+      "aSha": "7b5a473578730f37",
+      "bSha": "aae51d9fa1ffa4ed",
+      "equalAfterCommitSwap": true
+    },
+    {
+      "name": "@vscode/diff/dist/index.js",
+      "aSize": 7604,
+      "bSize": 7604,
+      "aSha": "0949a23125185128",
+      "bSha": "689d0ed87ab15223",
+      "equalAfterCommitSwap": true,
+      "firstDiff": {
+        "at": 7519,
+        "a": "orkerDiffComputer };//# sourceMappingURL=https://main.vscode-cdn.net/sourcemaps/8fd71c859bd6b4d9af9158c325b82e5314623b61/node_modules/@vscode/diff/dist/index.js",
+        "b": "orkerDiffComputer };//# sourceMappingURL=https://main.vscode-cdn.net/sourcemaps/4066665a18de0a0afaa99526dbd4409bd9ad9f86/node_modules/@vscode/diff/dist/index.js"
+      }
+    },
+    {
+      "name": "@vscode/diff/dist/wire.js",
+      "aSize": 25753,
+      "bSize": 25753,
+      "aSha": "c0f8600b65623811",
+      "bSha": "362b2216ef471da4",
+      "equalAfterCommitSwap": true
+    },
+    {
+      "name": "@vscode/diff/dist/worker.js",
+      "aSize": 4311,
+      "bSize": 4311,
+      "aSha": "f0f483c7096cf0f0",
+      "bSha": "1e0c5b9cd13ca9a7",
+      "equalAfterCommitSwap": true,
+      "firstDiff": {
+        "at": 4225,
+        "a": "s;\n    return out;\n}//# sourceMappingURL=https://main.vscode-cdn.net/sourcemaps/8fd71c859bd6b4d9af9158c325b82e5314623b61/node_modules/@vscode/diff/dist/worker.j",
+        "b": "s;\n    return out;\n}//# sourceMappingURL=https://main.vscode-cdn.net/sourcemaps/4066665a18de0a0afaa99526dbd4409bd9ad9f86/node_modules/@vscode/diff/dist/worker.j"
+      }
+    },
+    {
+      "name": "@vscode/iconv-lite-umd/lib/iconv-lite-umd.js",
+      "aSize": 298166,
+      "bSize": 298166,
+      "aSha": "f9190f3d5c6f763e",
+      "bSha": "0e01cd5607000cba",
+      "equalAfterCommitSwap": true
+    },
+    {
+      "name": "@vscode/proxy-agent/out/agent.js",
+      "aSize": 11270,
+      "bSize": 11270,
+      "aSha": "bb8dec54b9e47930",
+      "bSha": "a95e9a707164692a",
+      "equalAfterCommitSwap": true,
+      "firstDiff": {
+        "at": 11178,
+        "a": "createPacProxyAgent;//# sourceMappingURL=https://main.vscode-cdn.net/sourcemaps/8fd71c859bd6b4d9af9158c325b82e5314623b61/node_modules/@vscode/proxy-agent/out/ag",
+        "b": "createPacProxyAgent;//# sourceMappingURL=https://main.vscode-cdn.net/sourcemaps/4066665a18de0a0afaa99526dbd4409bd9ad9f86/node_modules/@vscode/proxy-agent/out/ag"
+      }
+    },
+    {
+      "name": "@vscode/proxy-agent/out/index.js",
+      "aSize": 65786,
+      "bSize": 65786,
+      "aSha": "72ce70e180b188cd",
+      "bSha": "2f4b23670cf0cc77",
+      "equalAfterCommitSwap": true
+    },
+    {
+      "name": "@vscode/proxy-agent/out/systemCertificatesWorker.js",
+      "aSize": 1908,
+      "bSize": 1908,
+      "aSha": "fa5f3c0b95323ab1",
+      "bSha": "6f437805f9ef30d2",
+      "equalAfterCommitSwap": true,
+      "firstDiff": {
+        "at": 1799,
+        "a": "ificates('system'));//# sourceMappingURL=https://main.vscode-cdn.net/sourcemaps/8fd71c859bd6b4d9af9158c325b82e5314623b61/node_modules/@vscode/proxy-agent/out/sy",
+        "b": "ificates('system'));//# sourceMappingURL=https://main.vscode-cdn.net/sourcemaps/4066665a18de0a0afaa99526dbd4409bd9ad9f86/node_modules/@vscode/proxy-agent/out/sy"
+      }
+    },
+    {
+      "name": "@vscode/sandbox-runtime/dist/cli.js",
+      "aSize": 6838,
+      "bSize": 6838,
+      "aSha": "1df75e8a8a221633",
+      "bSha": "ed385c13882b2acb",
+      "equalAfterCommitSwap": true,
+      "firstDiff": {
+        "at": 6745,
+        "a": "process.exit(1);\n});//# sourceMappingURL=https://main.vscode-cdn.net/sourcemaps/8fd71c859bd6b4d9af9158c325b82e5314623b61/node_modules/@vscode/sandbox-runtime/di",
+        "b": "process.exit(1);\n});//# sourceMappingURL=https://main.vscode-cdn.net/sourcemaps/4066665a18de0a0afaa99526dbd4409bd9ad9f86/node_modules/@vscode/sandbox-runtime/di"
+      }
+    },
+    {
+      "name": "@vscode/sandbox-runtime/dist/index.js",
+      "aSize": 648,
+      "bSize": 648,
+      "aSha": "7a65a4f8727bf6af",
+      "bSha": "9443a5ee99501fef",
+      "equalAfterCommitSwap": true,
+      "firstDiff": {
+        "at": 553,
+        "a": "/utils/platform.js';//# sourceMappingURL=https://main.vscode-cdn.net/sourcemaps/8fd71c859bd6b4d9af9158c325b82e5314623b61/node_modules/@vscode/sandbox-runtime/di",
+        "b": "/utils/platform.js';//# sourceMappingURL=https://main.vscode-cdn.net/sourcemaps/4066665a18de0a0afaa99526dbd4409bd9ad9f86/node_modules/@vscode/sandbox-runtime/di"
+      }
+    },
+    {
+      "name": "@vscode/sandbox-runtime/dist/sandbox/generate-seccomp-filter.js",
+      "aSize": 7566,
+      "bSize": 7566,
+      "aSha": "b16bcd29482d4dd6",
+      "bSha": "56735ecfafa736fe",
+      "equalAfterCommitSwap": true,
+      "firstDiff": {
+        "at": 7445,
+        "a": ";\n    return null;\n}//# sourceMappingURL=https://main.vscode-cdn.net/sourcemaps/8fd71c859bd6b4d9af9158c325b82e5314623b61/node_modules/@vscode/sandbox-runtime/di",
+        "b": ";\n    return null;\n}//# sourceMappingURL=https://main.vscode-cdn.net/sourcemaps/4066665a18de0a0afaa99526dbd4409bd9ad9f86/node_modules/@vscode/sandbox-runtime/di"
+      }
+    },
+    {
+      "name": "@vscode/sandbox-runtime/dist/sandbox/http-proxy.js",
+      "aSize": 10366,
+      "bSize": 10366,
+      "aSha": "ffc22492087a5440",
+      "bSha": "6048cf61f2deedf6",
+      "equalAfterCommitSwap": true,
+      "firstDiff": {
+        "at": 10258,
+        "a": "ame: m[1], port };\n}//# sourceMappingURL=https://main.vscode-cdn.net/sourcemaps/8fd71c859bd6b4d9af9158c325b82e5314623b61/node_modules/@vscode/sandbox-runtime/di",
+        "b": "ame: m[1], port };\n}//# sourceMappingURL=https://main.vscode-cdn.net/sourcemaps/4066665a18de0a0afaa99526dbd4409bd9ad9f86/node_modules/@vscode/sandbox-runtime/di"
+      }
+    },
+    {
+      "name": "@vscode/sandbox-runtime/dist/sandbox/linux-sandbox-utils.js",
+      "aSize": 46782,
+      "bSize": 46782,
+      "aSha": "aea1fe7f0014b31d",
+      "bSha": "1c02b3d08e2922ec",
+      "equalAfterCommitSwap": true
+    },
+    {
+      "name": "@vscode/sandbox-runtime/dist/sandbox/macos-sandbox-utils.js",
+      "aSize": 30682,
+      "bSize": 30682,
+      "aSha": "8187155aa7d07113",
+      "bSha": "59f18477c825989b",
+      "equalAfterCommitSwap": true
+    },
+    {
+      "name": "@vscode/sandbox-runtime/dist/sandbox/parent-proxy.js",
+      "aSize": 17302,
+      "bSize": 17302,
+      "aSha": "7aa3231fe2bfd463",
+      "bSha": "2ef3afc8ff9cddce",
+      "equalAfterCommitSwap": true,
+      "firstDiff": {
+        "at": 17159,
+        "a": "nnect')));\n    });\n}//# sourceMappingURL=https://main.vscode-cdn.net/sourcemaps/8fd71c859bd6b4d9af9158c325b82e5314623b61/node_modules/@vscode/sandbox-runtime/di",
+        "b": "nnect')));\n    });\n}//# sourceMappingURL=https://main.vscode-cdn.net/sourcemaps/4066665a18de0a0afaa99526dbd4409bd9ad9f86/node_modules/@vscode/sandbox-runtime/di"
+      }
+    },
+    {
+      "name": "@vscode/sandbox-runtime/dist/sandbox/sandbox-config.js",
+      "aSize": 10154,
+      "bSize": 10154,
+      "aSha": "9fc41f80fa5598ac",
+      "bSha": "862bf63498df51f6",
+      "equalAfterCommitSwap": true,
+      "firstDiff": {
+        "at": 10042,
+        "a": "(Linux only).'),\n});//# sourceMappingURL=https://main.vscode-cdn.net/sourcemaps/8fd71c859bd6b4d9af9158c325b82e5314623b61/node_modules/@vscode/sandbox-runtime/di",
+        "b": "(Linux only).'),\n});//# sourceMappingURL=https://main.vscode-cdn.net/sourcemaps/4066665a18de0a0afaa99526dbd4409bd9ad9f86/node_modules/@vscode/sandbox-runtime/di"
+      }
+    },
+    {
+      "name": "@vscode/sandbox-runtime/dist/sandbox/sandbox-manager.js",
+      "aSize": 34067,
+      "bSize": 34067,
+      "aSha": "d650c7a7e054200e",
+      "bSha": "5dbecaec5a1b66d3",
+      "equalAfterCommitSwap": true
+    },
+    {
+      "name": "@vscode/sandbox-runtime/dist/sandbox/sandbox-schemas.js",
+      "aSize": 267,
+      "bSize": 267,
+      "aSha": "b625848f08083c6c",
+      "bSha": "ba3159048ebfb4b6",
+      "equalAfterCommitSwap": true,
+      "firstDiff": {
+        "at": 154,
+        "a": "on rules)\nexport {};//# sourceMappingURL=https://main.vscode-cdn.net/sourcemaps/8fd71c859bd6b4d9af9158c325b82e5314623b61/node_modules/@vscode/sandbox-runtime/di",
+        "b": "on rules)\nexport {};//# sourceMappingURL=https://main.vscode-cdn.net/sourcemaps/4066665a18de0a0afaa99526dbd4409bd9ad9f86/node_modules/@vscode/sandbox-runtime/di"
+      }
+    },
+    {
+      "name": "@vscode/sandbox-runtime/dist/sandbox/sandbox-utils.js",
+      "aSize": 19281,
+      "bSize": 19281,
+      "aSha": "263c77063d885b32",
+      "bSha": "7430bee1d8c1b737",
+      "equalAfterCommitSwap": true,
+      "firstDiff": {
+        "at": 19170,
+        "a": "   return results;\n}//# sourceMappingURL=https://main.vscode-cdn.net/sourcemaps/8fd71c859bd6b4d9af9158c325b82e5314623b61/node_modules/@vscode/sandbox-runtime/di",
+        "b": "   return results;\n}//# sourceMappingURL=https://main.vscode-cdn.net/sourcemaps/4066665a18de0a0afaa99526dbd4409bd9ad9f86/node_modules/@vscode/sandbox-runtime/di"
+      }
+    },
+    {
+      "name": "@vscode/sandbox-runtime/dist/sandbox/sandbox-violation-store.js",
+      "aSize": 1767,
+      "bSize": 1767,
+      "aSha": "83f9985f1e4cef9e",
+      "bSha": "0a335314d3ca44a8",
+      "equalAfterCommitSwap": true,
+      "firstDiff": {
+        "at": 1646,
+        "a": "iolations));\n    }\n}//# sourceMappingURL=https://main.vscode-cdn.net/sourcemaps/8fd71c859bd6b4d9af9158c325b82e5314623b61/node_modules/@vscode/sandbox-runtime/di",
+        "b": "iolations));\n    }\n}//# sourceMappingURL=https://main.vscode-cdn.net/sourcemaps/4066665a18de0a0afaa99526dbd4409bd9ad9f86/node_modules/@vscode/sandbox-runtime/di"
+      }
+    },
+    {
+      "name": "@vscode/sandbox-runtime/dist/sandbox/socks-proxy.js",
+      "aSize": 6876,
+      "bSize": 6876,
+      "aSha": "0cfd1807a47e4c0f",
+      "bSha": "d97174f91761571e",
+      "equalAfterCommitSwap": true,
+      "firstDiff": {
+        "at": 6763,
+        "a": "\n        },\n    };\n}//# sourceMappingURL=https://main.vscode-cdn.net/sourcemaps/8fd71c859bd6b4d9af9158c325b82e5314623b61/node_modules/@vscode/sandbox-runtime/di",
+        "b": "\n        },\n    };\n}//# sourceMappingURL=https://main.vscode-cdn.net/sourcemaps/4066665a18de0a0afaa99526dbd4409bd9ad9f86/node_modules/@vscode/sandbox-runtime/di"
+      }
+    },
+    {
+      "name": "@vscode/sandbox-runtime/dist/utils/config-loader.js",
+      "aSize": 1971,
+      "bSize": 1971,
+      "aSha": "45ce381920fabe09",
+      "bSha": "92da081a1ca1e779",
+      "equalAfterCommitSwap": true,
+      "firstDiff": {
+        "at": 1862,
+        "a": "return null;\n    }\n}//# sourceMappingURL=https://main.vscode-cdn.net/sourcemaps/8fd71c859bd6b4d9af9158c325b82e5314623b61/node_modules/@vscode/sandbox-runtime/di",
+        "b": "return null;\n    }\n}//# sourceMappingURL=https://main.vscode-cdn.net/sourcemaps/4066665a18de0a0afaa99526dbd4409bd9ad9f86/node_modules/@vscode/sandbox-runtime/di"
+      }
+    },
+    {
+      "name": "@vscode/sandbox-runtime/dist/utils/debug.js",
+      "aSize": 952,
+      "bSize": 952,
+      "aSha": "b8174028724d6935",
+      "bSha": "e318fd5e9f831140",
+      "equalAfterCommitSwap": true,
+      "firstDiff": {
+        "at": 851,
+        "a": "{message}`);\n    }\n}//# sourceMappingURL=https://main.vscode-cdn.net/sourcemaps/8fd71c859bd6b4d9af9158c325b82e5314623b61/node_modules/@vscode/sandbox-runtime/di",
+        "b": "{message}`);\n    }\n}//# sourceMappingURL=https://main.vscode-cdn.net/sourcemaps/4066665a18de0a0afaa99526dbd4409bd9ad9f86/node_modules/@vscode/sandbox-runtime/di"
+      }
+    },
+    {
+      "name": "@vscode/sandbox-runtime/dist/utils/platform.js",
+      "aSize": 1660,
+      "bSize": 1660,
+      "aSha": "3502686789169d18",
+      "bSha": "e5569e1ed46f5dec",
+      "equalAfterCommitSwap": true,
+      "firstDiff": {
+        "at": 1556,
+        "a": "n 'unknown';\n    }\n}//# sourceMappingURL=https://main.vscode-cdn.net/sourcemaps/8fd71c859bd6b4d9af9158c325b82e5314623b61/node_modules/@vscode/sandbox-runtime/di",
+        "b": "n 'unknown';\n    }\n}//# sourceMappingURL=https://main.vscode-cdn.net/sourcemaps/4066665a18de0a0afaa99526dbd4409bd9ad9f86/node_modules/@vscode/sandbox-runtime/di"
+      }
+    },
+    {
+      "name": "@vscode/sandbox-runtime/dist/utils/ripgrep.js",
+      "aSize": 1763,
+      "bSize": 1763,
+      "aSha": "0987e5092cf6de8c",
+      "bSha": "b3a743c962d837a5",
+      "equalAfterCommitSwap": true,
+      "firstDiff": {
+        "at": 1660,
+        "a": "ode}: ${stderr}`);\n}//# sourceMappingURL=https://main.vscode-cdn.net/sourcemaps/8fd71c859bd6b4d9af9158c325b82e5314623b61/node_modules/@vscode/sandbox-runtime/di",
+        "b": "ode}: ${stderr}`);\n}//# sourceMappingURL=https://main.vscode-cdn.net/sourcemaps/4066665a18de0a0afaa99526dbd4409bd9ad9f86/node_modules/@vscode/sandbox-runtime/di"
+      }
+    },
+    {
+      "name": "@vscode/sandbox-runtime/dist/utils/which.js",
+      "aSize": 947,
+      "bSize": 947,
+      "aSha": "224dc7e116d9413e",
+      "bSha": "e0c8620b53c0a9d4",
+      "equalAfterCommitSwap": true,
+      "firstDiff": {
+        "at": 846,
+        "a": "}\n    return null;\n}//# sourceMappingURL=https://main.vscode-cdn.net/sourcemaps/8fd71c859bd6b4d9af9158c325b82e5314623b61/node_modules/@vscode/sandbox-runtime/di",
+        "b": "}\n    return null;\n}//# sourceMappingURL=https://main.vscode-cdn.net/sourcemaps/4066665a18de0a0afaa99526dbd4409bd9ad9f86/node_modules/@vscode/sandbox-runtime/di"
+      }
+    },
+    {
+      "name": "@vscode/vscode-languagedetection/dist/lib/979.js",
+      "aSize": 122365,
+      "bSize": 122365,
+      "aSha": "fd2471d094c801d5",
+      "bSha": "75555192ed8d55f8",
+      "equalAfterCommitSwap": true
+    },
+    {
+      "name": "@vscode/vscode-languagedetection/dist/lib/index.js",
+      "aSize": 706099,
+      "bSize": 706099,
+      "aSha": "04c23dc6f05ca79c",
+      "bSha": "0ae57b18197dda81",
+      "equalAfterCommitSwap": true
+    },
+    {
+      "name": "@vscode/windows-process-tree/lib/index.js",
+      "aSize": 10777,
+      "bSize": 10777,
+      "aSha": "2d8851d879166e38",
+      "bSha": "a9e403ea6b33d737",
+      "equalAfterCommitSwap": true,
+      "firstDiff": {
+        "at": 10672,
+        "a": ".__promisify__ }));\r//# sourceMappingURL=https://main.vscode-cdn.net/sourcemaps/8fd71c859bd6b4d9af9158c325b82e5314623b61/node_modules/@vscode/windows-process-tr",
+        "b": ".__promisify__ }));\r//# sourceMappingURL=https://main.vscode-cdn.net/sourcemaps/4066665a18de0a0afaa99526dbd4409bd9ad9f86/node_modules/@vscode/windows-process-tr"
+      }
+    },
+    {
+      "name": "@vscode/windows-process-tree/lib/promises.js",
+      "aSize": 1231,
+      "bSize": 1231,
+      "aSha": "bf93ff117b0d2a92",
+      "bSha": "2ba4b785b9c0cb8b",
+      "equalAfterCommitSwap": true,
+      "firstDiff": {
+        "at": 1129,
+        "a": "c.getAllProcesses);\r//# sourceMappingURL=https://main.vscode-cdn.net/sourcemaps/8fd71c859bd6b4d9af9158c325b82e5314623b61/node_modules/@vscode/windows-process-tr",
+        "b": "c.getAllProcesses);\r//# sourceMappingURL=https://main.vscode-cdn.net/sourcemaps/4066665a18de0a0afaa99526dbd4409bd9ad9f86/node_modules/@vscode/windows-process-tr"
+      }
+    },
+    {
+      "name": "@vscode/windows-registry/dist/index.js",
+      "aSize": 1281,
+      "bSize": 1281,
+      "aSha": "b79bc4ed915ade26",
+      "bSha": "c5224c998af403bf",
+      "equalAfterCommitSwap": true,
+      "firstDiff": {
+        "at": 1185,
+        "a": "y = GetDWORDRegKey;\r//# sourceMappingURL=https://main.vscode-cdn.net/sourcemaps/8fd71c859bd6b4d9af9158c325b82e5314623b61/node_modules/@vscode/windows-registry/d",
+        "b": "y = GetDWORDRegKey;\r//# sourceMappingURL=https://main.vscode-cdn.net/sourcemaps/4066665a18de0a0afaa99526dbd4409bd9ad9f86/node_modules/@vscode/windows-registry/d"
+      }
+    },
+    {
+      "name": "@tootallnate/once/dist/index.js",
+      "aSize": 1194,
+      "bSize": 1194,
+      "aSha": "9630fa4cf042102d",
+      "bSha": "f0e4848dfac6dcf4",
+      "equalAfterCommitSwap": true,
+      "firstDiff": {
+        "at": 1105,
+        "a": " onError);\n    });\n}//# sourceMappingURL=https://main.vscode-cdn.net/sourcemaps/8fd71c859bd6b4d9af9158c325b82e5314623b61/node_modules/@tootallnate/once/dist/ind",
+        "b": " onError);\n    });\n}//# sourceMappingURL=https://main.vscode-cdn.net/sourcemaps/4066665a18de0a0afaa99526dbd4409bd9ad9f86/node_modules/@tootallnate/once/dist/ind"
+      }
+    },
+    {
+      "name": "@tootallnate/once/dist/overloaded-parameters.js",
+      "aSize": 175,
+      "bSize": 175,
+      "aSha": "75fb3665c8d34a55",
+      "bSha": "05d1da87be9171d5",
+      "equalAfterCommitSwap": true,
+      "firstDiff": {
+        "at": 70,
+        "a": "export {};//# sourceMappingURL=https://main.vscode-cdn.net/sourcemaps/8fd71c859bd6b4d9af9158c325b82e5314623b61/node_modules/@tootallnate/once/dist/ove",
+        "b": "export {};//# sourceMappingURL=https://main.vscode-cdn.net/sourcemaps/4066665a18de0a0afaa99526dbd4409bd9ad9f86/node_modules/@tootallnate/once/dist/ove"
+      }
+    },
+    {
+      "name": "@tootallnate/once/dist/types.js",
+      "aSize": 159,
+      "bSize": 159,
+      "aSha": "e47bc021b9a16617",
+      "bSha": "fde02e5f4b0b0e31",
+      "equalAfterCommitSwap": true,
+      "firstDiff": {
+        "at": 70,
+        "a": "export {};//# sourceMappingURL=https://main.vscode-cdn.net/sourcemaps/8fd71c859bd6b4d9af9158c325b82e5314623b61/node_modules/@tootallnate/once/dist/typ",
+        "b": "export {};//# sourceMappingURL=https://main.vscode-cdn.net/sourcemaps/4066665a18de0a0afaa99526dbd4409bd9ad9f86/node_modules/@tootallnate/once/dist/typ"
+      }
+    },
+    {
+      "name": "@xterm/addon-clipboard/lib/addon-clipboard.js",
+      "aSize": 1850,
+      "bSize": 1850,
+      "aSha": "df42f94052df08aa",
+      "bSha": "ee9d27bb29560981",
+      "equalAfterCommitSwap": true,
+      "firstDiff": {
+        "at": 1747,
+        "a": "Base64=o})(),e})());//# sourceMappingURL=https://main.vscode-cdn.net/sourcemaps/8fd71c859bd6b4d9af9158c325b82e5314623b61/node_modules/@xterm/addon-clipboard/lib",
+        "b": "Base64=o})(),e})());//# sourceMappingURL=https://main.vscode-cdn.net/sourcemaps/4066665a18de0a0afaa99526dbd4409bd9ad9f86/node_modules/@xterm/addon-clipboard/lib"
+      }
+    },
+    {
+      "name": "@xterm/addon-image/lib/addon-image.js",
+      "aSize": 90818,
+      "bSize": 90818,
+      "aSha": "5b2d4c218e77ff2e",
+      "bSha": "390a34cb52077962",
+      "equalAfterCommitSwap": true
+    },
+    {
+      "name": "@xterm/addon-ligatures/lib/addon-ligatures.js",
+      "aSize": 282320,
+      "bSize": 282320,
+      "aSha": "cc15d3a7f75ef65f",
+      "bSha": "e4be0317fe18f99c",
+      "equalAfterCommitSwap": true
+    },
+    {
+      "name": "@xterm/addon-ligatures/node_modules/lru-cache/dist/esm/diagnostics-channel.js",
+      "aSize": 927,
+      "bSize": 927,
+      "aSha": "3a279c8518044cb0",
+      "bSha": "3ac1e034dc0f4ea7",
+      "equalAfterCommitSwap": true,
+      "firstDiff": {
+        "at": 787,
+        "a": "  .catch(() => { });//# sourceMappingURL=https://main.vscode-cdn.net/sourcemaps/8fd71c859bd6b4d9af9158c325b82e5314623b61/node_modules/@xterm/addon-ligatures/nod",
+        "b": "  .catch(() => { });//# sourceMappingURL=https://main.vscode-cdn.net/sourcemaps/4066665a18de0a0afaa99526dbd4409bd9ad9f86/node_modules/@xterm/addon-ligatures/nod"
+      }
+    },
+    {
+      "name": "@xterm/addon-ligatures/node_modules/lru-cache/dist/esm/index.js",
+      "aSize": 62494,
+      "bSize": 62494,
+      "aSha": "f374ceacc53cbb2e",
+      "bSha": "aca1510e6ababf25",
+      "equalAfterCommitSwap": true
+    },
+    {
+      "name": "@xterm/addon-ligatures/node_modules/lru-cache/dist/esm/index.min.js",
+      "aSize": 18945,
+      "bSize": 18945,
+      "aSha": "5c8e16a64496dcd4",
+      "bSha": "0f4b07db30eb29fb",
+      "equalAfterCommitSwap": true,
+      "firstDiff": {
+        "at": 18819,
+        "a": "port{U as LRUCache};//# sourceMappingURL=https://main.vscode-cdn.net/sourcemaps/8fd71c859bd6b4d9af9158c325b82e5314623b61/node_modules/@xterm/addon-ligatures/nod",
+        "b": "port{U as LRUCache};//# sourceMappingURL=https://main.vscode-cdn.net/sourcemaps/4066665a18de0a0afaa99526dbd4409bd9ad9f86/node_modules/@xterm/addon-ligatures/nod"
+      }
+    },
+    {
+      "name": "@xterm/addon-ligatures/node_modules/lru-cache/dist/esm/perf.js",
+      "aSize": 423,
+      "bSize": 423,
+      "aSha": "47d7e5c28653ad81",
+      "bSha": "ff3d9e2689a1bf8a",
+      "equalAfterCommitSwap": true,
+      "firstDiff": {
+        "at": 303,
+        "a": "ignore stop */ Date;//# sourceMappingURL=https://main.vscode-cdn.net/sourcemaps/8fd71c859bd6b4d9af9158c325b82e5314623b61/node_modules/@xterm/addon-ligatures/nod",
+        "b": "ignore stop */ Date;//# sourceMappingURL=https://main.vscode-cdn.net/sourcemaps/4066665a18de0a0afaa99526dbd4409bd9ad9f86/node_modules/@xterm/addon-ligatures/nod"
+      }
+    },
+    {
+      "name": "@xterm/addon-ligatures/node_modules/lru-cache/dist/esm/browser/diagnostics-channel.js",
+      "aSize": 311,
+      "bSize": 311,
+      "aSha": "8d885ddf9a41a2d7",
+      "bSha": "ce2f154c06b998e5",
+      "equalAfterCommitSwap": true,
+      "firstDiff": {
+        "at": 160,
+        "a": "nst tracing = dummy;//# sourceMappingURL=https://main.vscode-cdn.net/sourcemaps/8fd71c859bd6b4d9af9158c325b82e5314623b61/node_modules/@xterm/addon-ligatures/nod",
+        "b": "nst tracing = dummy;//# sourceMappingURL=https://main.vscode-cdn.net/sourcemaps/4066665a18de0a0afaa99526dbd4409bd9ad9f86/node_modules/@xterm/addon-ligatures/nod"
+      }
+    },
+    {
+      "name": "@xterm/addon-ligatures/node_modules/lru-cache/dist/esm/browser/index.js",
+      "aSize": 62502,
+      "bSize": 62502,
+      "aSha": "0ff7389456ce2b9d",
+      "bSha": "a77e541f185346f5",
+      "equalAfterCommitSwap": true
+    },
+    {
+      "name": "@xterm/addon-ligatures/node_modules/lru-cache/dist/esm/browser/index.min.js",
+      "aSize": 18828,
+      "bSize": 18828,
+      "aSha": "8ff1e4ab78343827",
+      "bSha": "05ec9a7252a96777",
+      "equalAfterCommitSwap": true,
+      "firstDiff": {
+        "at": 18694,
+        "a": "port{U as LRUCache};//# sourceMappingURL=https://main.vscode-cdn.net/sourcemaps/8fd71c859bd6b4d9af9158c325b82e5314623b61/node_modules/@xterm/addon-ligatures/nod",
+        "b": "port{U as LRUCache};//# sourceMappingURL=https://main.vscode-cdn.net/sourcemaps/4066665a18de0a0afaa99526dbd4409bd9ad9f86/node_modules/@xterm/addon-ligatures/nod"
+      }
+    },
+    {
+      "name": "@xterm/addon-ligatures/node_modules/lru-cache/dist/esm/browser/perf.js",
+      "aSize": 431,
+      "bSize": 431,
+      "aSha": "c9d52ae8878e09fa",
+      "bSha": "dc2bea69cb919654",
+      "equalAfterCommitSwap": true,
+      "firstDiff": {
+        "at": 303,
+        "a": "ignore stop */ Date;//# sourceMappingURL=https://main.vscode-cdn.net/sourcemaps/8fd71c859bd6b4d9af9158c325b82e5314623b61/node_modules/@xterm/addon-ligatures/nod",
+        "b": "ignore stop */ Date;//# sourceMappingURL=https://main.vscode-cdn.net/sourcemaps/4066665a18de0a0afaa99526dbd4409bd9ad9f86/node_modules/@xterm/addon-ligatures/nod"
+      }
+    },
+    {
+      "name": "@xterm/addon-ligatures/node_modules/lru-cache/dist/esm/node/diagnostics-channel.js",
+      "aSize": 499,
+      "bSize": 499,
+      "aSha": "4daaa9ef08d1b538",
+      "bSha": "fce9ab35b43b63e2",
+      "equalAfterCommitSwap": true,
+      "firstDiff": {
+        "at": 354,
+        "a": "hannel('lru-cache');//# sourceMappingURL=https://main.vscode-cdn.net/sourcemaps/8fd71c859bd6b4d9af9158c325b82e5314623b61/node_modules/@xterm/addon-ligatures/nod",
+        "b": "hannel('lru-cache');//# sourceMappingURL=https://main.vscode-cdn.net/sourcemaps/4066665a18de0a0afaa99526dbd4409bd9ad9f86/node_modules/@xterm/addon-ligatures/nod"
+      }
+    },
+    {
+      "name": "@xterm/addon-ligatures/node_modules/lru-cache/dist/esm/node/index.js",
+      "aSize": 62499,
+      "bSize": 62499,
+      "aSha": "4932c38d74558e2f",
+      "bSha": "c2340250bd2f02db",
+      "equalAfterCommitSwap": true
+    },
+    {
+      "name": "@xterm/addon-ligatures/node_modules/lru-cache/dist/esm/node/index.min.js",
+      "aSize": 18908,
+      "bSize": 18908,
+      "aSha": "a0e690ad996bfa4b",
+      "bSha": "47deb4e3ffeaa397",
+      "equalAfterCommitSwap": true,
+      "firstDiff": {
+        "at": 18777,
+        "a": "port{I as LRUCache};//# sourceMappingURL=https://main.vscode-cdn.net/sourcemaps/8fd71c859bd6b4d9af9158c325b82e5314623b61/node_modules/@xterm/addon-ligatures/nod",
+        "b": "port{I as LRUCache};//# sourceMappingURL=https://main.vscode-cdn.net/sourcemaps/4066665a18de0a0afaa99526dbd4409bd9ad9f86/node_modules/@xterm/addon-ligatures/nod"
+      }
+    },
+    {
+      "name": "@xterm/addon-ligatures/node_modules/lru-cache/dist/esm/node/perf.js",
+      "aSize": 428,
+      "bSize": 428,
+      "aSha": "e9b26e974481f995",
+      "bSha": "eebbd6c63804d76f",
+      "equalAfterCommitSwap": true,
+      "firstDiff": {
+        "at": 303,
+        "a": "ignore stop */ Date;//# sourceMappingURL=https://main.vscode-cdn.net/sourcemaps/8fd71c859bd6b4d9af9158c325b82e5314623b61/node_modules/@xterm/addon-ligatures/nod",
+        "b": "ignore stop */ Date;//# sourceMappingURL=https://main.vscode-cdn.net/sourcemaps/4066665a18de0a0afaa99526dbd4409bd9ad9f86/node_modules/@xterm/addon-ligatures/nod"
+      }
+    },
+    {
+      "name": "@xterm/addon-ligatures/node_modules/lru-cache/dist/commonjs/diagnostics-channel.js",
+      "aSize": 416,
+      "bSize": 416,
+      "aSha": "37db3d6d7bcc5b35",
+      "bSha": "151ec9dfe067c77d",
+      "equalAfterCommitSwap": true,
+      "firstDiff": {
+        "at": 271,
+        "a": "rts.tracing = dummy;//# sourceMappingURL=https://main.vscode-cdn.net/sourcemaps/8fd71c859bd6b4d9af9158c325b82e5314623b61/node_modules/@xterm/addon-ligatures/nod",
+        "b": "rts.tracing = dummy;//# sourceMappingURL=https://main.vscode-cdn.net/sourcemaps/4066665a18de0a0afaa99526dbd4409bd9ad9f86/node_modules/@xterm/addon-ligatures/nod"
+      }
+    },
+    {
+      "name": "@xterm/addon-ligatures/node_modules/lru-cache/dist/commonjs/index.js",
+      "aSize": 63193,
+      "bSize": 63193,
+      "aSha": "d71d030df43682f0",
+      "bSha": "19ac2e21755473e3",
+      "equalAfterCommitSwap": true
+    },
+    {
+      "name": "@xterm/addon-ligatures/node_modules/lru-cache/dist/commonjs/index.min.js",
+      "aSize": 19400,
+      "bSize": 19400,
+      "aSha": "1dbe22605a684365",
+      "bSha": "588105f80028b83f",
+      "equalAfterCommitSwap": true,
+      "firstDiff": {
+        "at": 19269,
+        "a": ";exports.LRUCache=L;//# sourceMappingURL=https://main.vscode-cdn.net/sourcemaps/8fd71c859bd6b4d9af9158c325b82e5314623b61/node_modules/@xterm/addon-ligatures/nod",
+        "b": ";exports.LRUCache=L;//# sourceMappingURL=https://main.vscode-cdn.net/sourcemaps/4066665a18de0a0afaa99526dbd4409bd9ad9f86/node_modules/@xterm/addon-ligatures/nod"
+      }
+    },
+    {
+      "name": "@xterm/addon-ligatures/node_modules/lru-cache/dist/commonjs/perf.js",
+      "aSize": 530,
+      "bSize": 530,
+      "aSha": "7249efa50546a7a4",
+      "bSha": "9a49afb96b816087",
+      "equalAfterCommitSwap": true,
+      "firstDiff": {
+        "at": 405,
+        "a": "ignore stop */ Date;//# sourceMappingURL=https://main.vscode-cdn.net/sourcemaps/8fd71c859bd6b4d9af9158c325b82e5314623b61/node_modules/@xterm/addon-ligatures/nod",
+        "b": "ignore stop */ Date;//# sourceMappingURL=https://main.vscode-cdn.net/sourcemaps/4066665a18de0a0afaa99526dbd4409bd9ad9f86/node_modules/@xterm/addon-ligatures/nod"
+      }
+    },
+    {
+      "name": "@xterm/addon-ligatures/node_modules/lru-cache/dist/commonjs/browser/diagnostics-channel.js",
+      "aSize": 427,
+      "bSize": 427,
+      "aSha": "22f02736c0f4a7f7",
+      "bSha": "a93691a42d9c585b",
+      "equalAfterCommitSwap": true,
+      "firstDiff": {
+        "at": 271,
+        "a": "rts.tracing = dummy;//# sourceMappingURL=https://main.vscode-cdn.net/sourcemaps/8fd71c859bd6b4d9af9158c325b82e5314623b61/node_modules/@xterm/addon-ligatures/nod",
+        "b": "rts.tracing = dummy;//# sourceMappingURL=https://main.vscode-cdn.net/sourcemaps/4066665a18de0a0afaa99526dbd4409bd9ad9f86/node_modules/@xterm/addon-ligatures/nod"
+      }
+    },
+    {
+      "name": "@xterm/addon-ligatures/node_modules/lru-cache/dist/commonjs/browser/index.js",
+      "aSize": 63201,
+      "bSize": 63201,
+      "aSha": "e11251d1e85897e1",
+      "bSha": "ac7b4527dde92ff3",
+      "equalAfterCommitSwap": true
+    },
+    {
+      "name": "@xterm/addon-ligatures/node_modules/lru-cache/dist/commonjs/browser/index.min.js",
+      "aSize": 19408,
+      "bSize": 19408,
+      "aSha": "f27d04f4d7fafa76",
+      "bSha": "4acb168f33bbb10e",
+      "equalAfterCommitSwap": true,
+      "firstDiff": {
+        "at": 19269,
+        "a": ";exports.LRUCache=L;//# sourceMappingURL=https://main.vscode-cdn.net/sourcemaps/8fd71c859bd6b4d9af9158c325b82e5314623b61/node_modules/@xterm/addon-ligatures/nod",
+        "b": ";exports.LRUCache=L;//# sourceMappingURL=https://main.vscode-cdn.net/sourcemaps/4066665a18de0a0afaa99526dbd4409bd9ad9f86/node_modules/@xterm/addon-ligatures/nod"
+      }
+    },
+    {
+      "name": "@xterm/addon-ligatures/node_modules/lru-cache/dist/commonjs/browser/perf.js",
+      "aSize": 538,
+      "bSize": 538,
+      "aSha": "092af1009079bf3b",
+      "bSha": "8c87345b24e87377",
+      "equalAfterCommitSwap": true,
+      "firstDiff": {
+        "at": 405,
+        "a": "ignore stop */ Date;//# sourceMappingURL=https://main.vscode-cdn.net/sourcemaps/8fd71c859bd6b4d9af9158c325b82e5314623b61/node_modules/@xterm/addon-ligatures/nod",
+        "b": "ignore stop */ Date;//# sourceMappingURL=https://main.vscode-cdn.net/sourcemaps/4066665a18de0a0afaa99526dbd4409bd9ad9f86/node_modules/@xterm/addon-ligatures/nod"
+      }
+    },
+    {
+      "name": "@xterm/addon-ligatures/node_modules/lru-cache/dist/commonjs/node/diagnostics-channel.js",
+      "aSize": 683,
+      "bSize": 683,
+      "aSha": "3b4ed97aba654336",
+      "bSha": "14e80ca52580595a",
+      "equalAfterCommitSwap": true,
+      "firstDiff": {
+        "at": 533,
+        "a": "annel)('lru-cache');//# sourceMappingURL=https://main.vscode-cdn.net/sourcemaps/8fd71c859bd6b4d9af9158c325b82e5314623b61/node_modules/@xterm/addon-ligatures/nod",
+        "b": "annel)('lru-cache');//# sourceMappingURL=https://main.vscode-cdn.net/sourcemaps/4066665a18de0a0afaa99526dbd4409bd9ad9f86/node_modules/@xterm/addon-ligatures/nod"
+      }
+    },
+    {
+      "name": "@xterm/addon-ligatures/node_modules/lru-cache/dist/commonjs/node/index.js",
+      "aSize": 63198,
+      "bSize": 63198,
+      "aSha": "1c2a4560b7c924ae",
+      "bSha": "4dc488224f859deb",
+      "equalAfterCommitSwap": true
+    },
+    {
+      "name": "@xterm/addon-ligatures/node_modules/lru-cache/dist/commonjs/node/index.min.js",
+      "aSize": 19486,
+      "bSize": 19486,
+      "aSha": "680101856a908d40",
+      "bSha": "24f12dbd4dcc0f92",
+      "equalAfterCommitSwap": true,
+      "firstDiff": {
+        "at": 19350,
+        "a": ";exports.LRUCache=L;//# sourceMappingURL=https://main.vscode-cdn.net/sourcemaps/8fd71c859bd6b4d9af9158c325b82e5314623b61/node_modules/@xterm/addon-ligatures/nod",
+        "b": ";exports.LRUCache=L;//# sourceMappingURL=https://main.vscode-cdn.net/sourcemaps/4066665a18de0a0afaa99526dbd4409bd9ad9f86/node_modules/@xterm/addon-ligatures/nod"
+      }
+    },
+    {
+      "name": "@xterm/addon-ligatures/node_modules/lru-cache/dist/commonjs/node/perf.js",
+      "aSize": 535,
+      "bSize": 535,
+      "aSha": "7899c5ac0fa97d1b",
+      "bSha": "a2c1ab1047f31677",
+      "equalAfterCommitSwap": true,
+      "firstDiff": {
+        "at": 405,
+        "a": "ignore stop */ Date;//# sourceMappingURL=https://main.vscode-cdn.net/sourcemaps/8fd71c859bd6b4d9af9158c325b82e5314623b61/node_modules/@xterm/addon-ligatures/nod",
+        "b": "ignore stop */ Date;//# sourceMappingURL=https://main.vscode-cdn.net/sourcemaps/4066665a18de0a0afaa99526dbd4409bd9ad9f86/node_modules/@xterm/addon-ligatures/nod"
+      }
+    },
+    {
+      "name": "@xterm/addon-progress/lib/addon-progress.js",
+      "aSize": 1543,
+      "bSize": 1543,
+      "aSha": "1e95bb76552f73a5",
+      "bSha": "fb6ed2d56938f704",
+      "equalAfterCommitSwap": true,
+      "firstDiff": {
+        "at": 1442,
+        "a": "_pr}))}}})(),e})());//# sourceMappingURL=https://main.vscode-cdn.net/sourcemaps/8fd71c859bd6b4d9af9158c325b82e5314623b61/node_modules/@xterm/addon-progress/lib/",
+        "b": "_pr}))}}})(),e})());//# sourceMappingURL=https://main.vscode-cdn.net/sourcemaps/4066665a18de0a0afaa99526dbd4409bd9ad9f86/node_modules/@xterm/addon-progress/lib/"
+      }
+    },
+    {
+      "name": "@xterm/addon-search/lib/addon-search.js",
+      "aSize": 18726,
+      "bSize": 18726,
+      "aSha": "90d3b75886e0fe3c",
+      "bSha": "001d934d03c42fcf",
+      "equalAfterCommitSwap": true,
+      "firstDiff": {
+        "at": 18629,
+        "a": "hAddon=d})(),i})());//# sourceMappingURL=https://main.vscode-cdn.net/sourcemaps/8fd71c859bd6b4d9af9158c325b82e5314623b61/node_modules/@xterm/addon-search/lib/ad",
+        "b": "hAddon=d})(),i})());//# sourceMappingURL=https://main.vscode-cdn.net/sourcemaps/4066665a18de0a0afaa99526dbd4409bd9ad9f86/node_modules/@xterm/addon-search/lib/ad"
+      }
+    },
+    {
+      "name": "@xterm/addon-serialize/lib/addon-serialize.js",
+      "aSize": 17946,
+      "bSize": 17946,
+      "aSha": "2e7c19b824221e5d",
+      "bSha": "f0552a30ab4dc972",
+      "equalAfterCommitSwap": true,
+      "firstDiff": {
+        "at": 17843,
+        "a": "andler=f})(),s})());//# sourceMappingURL=https://main.vscode-cdn.net/sourcemaps/8fd71c859bd6b4d9af9158c325b82e5314623b61/node_modules/@xterm/addon-serialize/lib",
+        "b": "andler=f})(),s})());//# sourceMappingURL=https://main.vscode-cdn.net/sourcemaps/4066665a18de0a0afaa99526dbd4409bd9ad9f86/node_modules/@xterm/addon-serialize/lib"
+      }
+    },
+    {
+      "name": "@xterm/addon-unicode11/lib/addon-unicode11.js",
+      "aSize": 11307,
+      "bSize": 11307,
+      "aSha": "3ba5e20ace207af1",
+      "bSha": "23cecbfeb0a48a90",
+      "equalAfterCommitSwap": true,
+      "firstDiff": {
+        "at": 11204,
+        "a": "ose(){}}})(),i})());//# sourceMappingURL=https://main.vscode-cdn.net/sourcemaps/8fd71c859bd6b4d9af9158c325b82e5314623b61/node_modules/@xterm/addon-unicode11/lib",
+        "b": "ose(){}}})(),i})());//# sourceMappingURL=https://main.vscode-cdn.net/sourcemaps/4066665a18de0a0afaa99526dbd4409bd9ad9f86/node_modules/@xterm/addon-unicode11/lib"
+      }
+    },
+    {
+      "name": "@xterm/addon-webgl/lib/addon-webgl.js",
+      "aSize": 266157,
+      "bSize": 266157,
+      "aSha": "1971ec63bdcb6c0c",
+      "bSha": "5115a157c6b2cb9d",
+      "equalAfterCommitSwap": true
+    },
+    {
+      "name": "@xterm/headless/lib-headless/xterm-headless.js",
+      "aSize": 154499,
+      "bSize": 154499,
+      "aSha": "a4145354bd38e605",
+      "bSha": "ed18c3bc94549db7",
+      "equalAfterCommitSwap": true
+    },
+    {
+      "name": "@xterm/xterm/lib/xterm.js",
+      "aSize": 391293,
+      "bSize": 391293,
+      "aSha": "51abe91f2a4393a6",
+      "bSha": "d295667528a00872",
+      "equalAfterCommitSwap": true
+    },
+    {
+      "name": "agent-base/dist/helpers.js",
+      "aSize": 2422,
+      "bSize": 2422,
+      "aSha": "eca4302486f79029",
+      "bSha": "c51ec9f5aab4204d",
+      "equalAfterCommitSwap": true,
+      "firstDiff": {
+        "at": 2338,
+        "a": "}\nexports.req = req;//# sourceMappingURL=https://main.vscode-cdn.net/sourcemaps/8fd71c859bd6b4d9af9158c325b82e5314623b61/node_modules/agent-base/dist/helpers.js",
+        "b": "}\nexports.req = req;//# sourceMappingURL=https://main.vscode-cdn.net/sourcemaps/4066665a18de0a0afaa99526dbd4409bd9ad9f86/node_modules/agent-base/dist/helpers.js"
+      }
+    },
+    {
+      "name": "agent-base/dist/index.js",
+      "aSize": 7432,
+      "bSize": 7432,
+      "aSha": "725387d175615abd",
+      "bSha": "37b129e459932c78",
+      "equalAfterCommitSwap": true,
+      "firstDiff": {
+        "at": 7350,
+        "a": "ports.Agent = Agent;//# sourceMappingURL=https://main.vscode-cdn.net/sourcemaps/8fd71c859bd6b4d9af9158c325b82e5314623b61/node_modules/agent-base/dist/index.js.m",
+        "b": "ports.Agent = Agent;//# sourceMappingURL=https://main.vscode-cdn.net/sourcemaps/4066665a18de0a0afaa99526dbd4409bd9ad9f86/node_modules/agent-base/dist/index.js.m"
+      }
+    },
+    {
+      "name": "chownr/dist/commonjs/index.js",
+      "aSize": 3172,
+      "bSize": 3172,
+      "aSha": "09ac218857deccb0",
+      "bSha": "6d324f829de7e530",
+      "equalAfterCommitSwap": true,
+      "firstDiff": {
+        "at": 3085,
+        "a": "nrSync = chownrSync;//# sourceMappingURL=https://main.vscode-cdn.net/sourcemaps/8fd71c859bd6b4d9af9158c325b82e5314623b61/node_modules/chownr/dist/commonjs/index",
+        "b": "nrSync = chownrSync;//# sourceMappingURL=https://main.vscode-cdn.net/sourcemaps/4066665a18de0a0afaa99526dbd4409bd9ad9f86/node_modules/chownr/dist/commonjs/index"
+      }
+    },
+    {
+      "name": "chownr/dist/esm/index.js",
+      "aSize": 2642,
+      "bSize": 2642,
+      "aSha": "c521a73130d0ff17",
+      "bSha": "7df57dc0681be7e2",
+      "equalAfterCommitSwap": true,
+      "firstDiff": {
+        "at": 2560,
+        "a": "ync(p, uid, gid);\n};//# sourceMappingURL=https://main.vscode-cdn.net/sourcemaps/8fd71c859bd6b4d9af9158c325b82e5314623b61/node_modules/chownr/dist/esm/index.js.m",
+        "b": "ync(p, uid, gid);\n};//# sourceMappingURL=https://main.vscode-cdn.net/sourcemaps/4066665a18de0a0afaa99526dbd4409bd9ad9f86/node_modules/chownr/dist/esm/index.js.m"
+      }
+    },
+    {
+      "name": "http-proxy-agent/dist/index.js",
+      "aSize": 6202,
+      "bSize": 6202,
+      "aSha": "560899481034a2d0",
+      "bSha": "653a16b839fb1534",
+      "equalAfterCommitSwap": true,
+      "firstDiff": {
+        "at": 6114,
+        "a": " }\n    return ret;\n}//# sourceMappingURL=https://main.vscode-cdn.net/sourcemaps/8fd71c859bd6b4d9af9158c325b82e5314623b61/node_modules/http-proxy-agent/dist/inde",
+        "b": " }\n    return ret;\n}//# sourceMappingURL=https://main.vscode-cdn.net/sourcemaps/4066665a18de0a0afaa99526dbd4409bd9ad9f86/node_modules/http-proxy-agent/dist/inde"
+      }
+    },
+    {
+      "name": "https-proxy-agent/dist/index.js",
+      "aSize": 7566,
+      "bSize": 7566,
+      "aSha": "34765c726744e906",
+      "bSha": "30b1cc2ebc88690f",
+      "equalAfterCommitSwap": true,
+      "firstDiff": {
+        "at": 7477,
+        "a": " }\n    return ret;\n}//# sourceMappingURL=https://main.vscode-cdn.net/sourcemaps/8fd71c859bd6b4d9af9158c325b82e5314623b61/node_modules/https-proxy-agent/dist/ind",
+        "b": " }\n    return ret;\n}//# sourceMappingURL=https://main.vscode-cdn.net/sourcemaps/4066665a18de0a0afaa99526dbd4409bd9ad9f86/node_modules/https-proxy-agent/dist/ind"
+      }
+    },
+    {
+      "name": "https-proxy-agent/dist/parse-proxy-response.js",
+      "aSize": 4023,
+      "bSize": 4023,
+      "aSha": "8fc05b5f8c05789e",
+      "bSha": "d05048c35d56e1fc",
+      "equalAfterCommitSwap": true,
+      "firstDiff": {
+        "at": 3919,
+        "a": " parseProxyResponse;//# sourceMappingURL=https://main.vscode-cdn.net/sourcemaps/8fd71c859bd6b4d9af9158c325b82e5314623b61/node_modules/https-proxy-agent/dist/par",
+        "b": " parseProxyResponse;//# sourceMappingURL=https://main.vscode-cdn.net/sourcemaps/4066665a18de0a0afaa99526dbd4409bd9ad9f86/node_modules/https-proxy-agent/dist/par"
+      }
+    },
+    {
+      "name": "ip-address/dist/address-error.js",
+      "aSize": 480,
+      "bSize": 480,
+      "aSha": "041de37ffab681db",
+      "bSha": "55dc062b5c7fb5fe",
+      "equalAfterCommitSwap": true,
+      "firstDiff": {
+        "at": 390,
+        "a": "rror = AddressError;//# sourceMappingURL=https://main.vscode-cdn.net/sourcemaps/8fd71c859bd6b4d9af9158c325b82e5314623b61/node_modules/ip-address/dist/address-er",
+        "b": "rror = AddressError;//# sourceMappingURL=https://main.vscode-cdn.net/sourcemaps/4066665a18de0a0afaa99526dbd4409bd9ad9f86/node_modules/ip-address/dist/address-er"
+      }
+    },
+    {
+      "name": "ip-address/dist/common.js",
+      "aSize": 6269,
+      "bSize": 6269,
+      "aSha": "0730b4dfded1f4f0",
+      "bSha": "57bb488ade07db4e",
+      "equalAfterCommitSwap": true,
+      "firstDiff": {
+        "at": 6182,
+        "a": "ring + 1) === '1';\n}//# sourceMappingURL=https://main.vscode-cdn.net/sourcemaps/8fd71c859bd6b4d9af9158c325b82e5314623b61/node_modules/ip-address/dist/common.js.",
+        "b": "ring + 1) === '1';\n}//# sourceMappingURL=https://main.vscode-cdn.net/sourcemaps/4066665a18de0a0afaa99526dbd4409bd9ad9f86/node_modules/ip-address/dist/common.js."
+      }
+    },
+    {
+      "name": "ip-address/dist/ip-address.js",
+      "aSize": 1880,
+      "bSize": 1880,
+      "aSha": "f4deacdfa2f59025",
+      "bSha": "f83a047a998ccdb2",
+      "equalAfterCommitSwap": true,
+      "firstDiff": {
+        "at": 1793,
+        "a": "ts.v6 = { helpers };//# sourceMappingURL=https://main.vscode-cdn.net/sourcemaps/8fd71c859bd6b4d9af9158c325b82e5314623b61/node_modules/ip-address/dist/ip-address",
+        "b": "ts.v6 = { helpers };//# sourceMappingURL=https://main.vscode-cdn.net/sourcemaps/4066665a18de0a0afaa99526dbd4409bd9ad9f86/node_modules/ip-address/dist/ip-address"
+      }
+    },
+    {
+      "name": "ip-address/dist/ipv4.js",
+      "aSize": 24259,
+      "bSize": 24259,
+      "aSha": "ea986c97293fb1ed",
+      "bSha": "2acde4b936cd2043",
+      "equalAfterCommitSwap": true
+    },
+    {
+      "name": "ip-address/dist/ipv6.js",
+      "aSize": 60046,
+      "bSize": 60046,
+      "aSha": "656cd120c1b38903",
+      "bSha": "900964b25e699cbb",
+      "equalAfterCommitSwap": true
+    },
+    {
+      "name": "ip-address/dist/v6/constants.js",
+      "aSize": 5268,
+      "bSize": 5268,
+      "aSha": "a96c9fb0fe0861da",
+      "bSha": "489594fd976a8da0",
+      "equalAfterCommitSwap": true,
+      "firstDiff": {
+        "at": 5179,
+        "a": "Unicast', false],\n];//# sourceMappingURL=https://main.vscode-cdn.net/sourcemaps/8fd71c859bd6b4d9af9158c325b82e5314623b61/node_modules/ip-address/dist/v6/constan",
+        "b": "Unicast', false],\n];//# sourceMappingURL=https://main.vscode-cdn.net/sourcemaps/4066665a18de0a0afaa99526dbd4409bd9ad9f86/node_modules/ip-address/dist/v6/constan"
+      }
+    },
+    {
+      "name": "ip-address/dist/v6/helpers.js",
+      "aSize": 1821,
+      "bSize": 1821,
+      "aSha": "01f4df281ee8441a",
+      "bSha": "9e7dac8cc9d505ba",
+      "equalAfterCommitSwap": true,
+      "firstDiff": {
+        "at": 1734,
+        "a": "}</span>`;\n    });\n}//# sourceMappingURL=https://main.vscode-cdn.net/sourcemaps/8fd71c859bd6b4d9af9158c325b82e5314623b61/node_modules/ip-address/dist/v6/helpers",
+        "b": "}</span>`;\n    });\n}//# sourceMappingURL=https://main.vscode-cdn.net/sourcemaps/4066665a18de0a0afaa99526dbd4409bd9ad9f86/node_modules/ip-address/dist/v6/helpers"
+      }
+    },
+    {
+      "name": "ip-address/dist/v6/regular-expressions.js",
+      "aSize": 3830,
+      "bSize": 3830,
+      "aSha": "366b28470064edc6",
+      "bSha": "e4962440317146df",
+      "equalAfterCommitSwap": true,
+      "firstDiff": {
+        "at": 3731,
+        "a": "es(possibilities);\n}//# sourceMappingURL=https://main.vscode-cdn.net/sourcemaps/8fd71c859bd6b4d9af9158c325b82e5314623b61/node_modules/ip-address/dist/v6/regular",
+        "b": "es(possibilities);\n}//# sourceMappingURL=https://main.vscode-cdn.net/sourcemaps/4066665a18de0a0afaa99526dbd4409bd9ad9f86/node_modules/ip-address/dist/v6/regular"
+      }
+    },
+    {
+      "name": "ip-address/dist/v4/constants.js",
+      "aSize": 2887,
+      "bSize": 2887,
+      "aSha": "3393beefc96d9813",
+      "bSha": "5045307b9f246501",
+      "equalAfterCommitSwap": true,
+      "firstDiff": {
+        "at": 2798,
+        "a": "oadcast', false],\n];//# sourceMappingURL=https://main.vscode-cdn.net/sourcemaps/8fd71c859bd6b4d9af9158c325b82e5314623b61/node_modules/ip-address/dist/v4/constan",
+        "b": "oadcast', false],\n];//# sourceMappingURL=https://main.vscode-cdn.net/sourcemaps/4066665a18de0a0afaa99526dbd4409bd9ad9f86/node_modules/ip-address/dist/v4/constan"
+      }
+    },
+    {
+      "name": "minipass/dist/esm/index.js",
+      "aSize": 33438,
+      "bSize": 33438,
+      "aSha": "d805808ca2bbe545",
+      "bSha": "51f2fc539a40d4ef",
+      "equalAfterCommitSwap": true
+    },
+    {
+      "name": "minipass/dist/commonjs/index.js",
+      "aSize": 34165,
+      "bSize": 34165,
+      "aSha": "9df3fac076fcfa19",
+      "bSha": "5052c649e3ea9959",
+      "equalAfterCommitSwap": true
+    },
+    {
+      "name": "minizlib/dist/commonjs/constants.js",
+      "aSize": 4414,
+      "bSize": 4414,
+      "aSha": "7e3f3c28a727ac3f",
+      "bSha": "e4d38fc76f268baf",
+      "equalAfterCommitSwap": true,
+      "firstDiff": {
+        "at": 4321,
+        "a": "realZlibConstants));//# sourceMappingURL=https://main.vscode-cdn.net/sourcemaps/8fd71c859bd6b4d9af9158c325b82e5314623b61/node_modules/minizlib/dist/commonjs/con",
+        "b": "realZlibConstants));//# sourceMappingURL=https://main.vscode-cdn.net/sourcemaps/4066665a18de0a0afaa99526dbd4409bd9ad9f86/node_modules/minizlib/dist/commonjs/con"
+      }
+    },
+    {
+      "name": "minizlib/dist/commonjs/index.js",
+      "aSize": 14985,
+      "bSize": 14985,
+      "aSha": "e457e940b69d4ae9",
+      "bSha": "52f4906e7c7a1e86",
+      "equalAfterCommitSwap": true,
+      "firstDiff": {
+        "at": 14896,
+        "a": "ss = ZstdDecompress;//# sourceMappingURL=https://main.vscode-cdn.net/sourcemaps/8fd71c859bd6b4d9af9158c325b82e5314623b61/node_modules/minizlib/dist/commonjs/ind",
+        "b": "ss = ZstdDecompress;//# sourceMappingURL=https://main.vscode-cdn.net/sourcemaps/4066665a18de0a0afaa99526dbd4409bd9ad9f86/node_modules/minizlib/dist/commonjs/ind"
+      }
+    },
+    {
+      "name": "minizlib/dist/esm/constants.js",
+      "aSize": 4144,
+      "bSize": 4144,
+      "aSha": "004dfe0708600e2a",
+      "bSha": "2a3e3cdfff1ed369",
+      "equalAfterCommitSwap": true,
+      "firstDiff": {
+        "at": 4056,
+        "a": "realZlibConstants));//# sourceMappingURL=https://main.vscode-cdn.net/sourcemaps/8fd71c859bd6b4d9af9158c325b82e5314623b61/node_modules/minizlib/dist/esm/constant",
+        "b": "realZlibConstants));//# sourceMappingURL=https://main.vscode-cdn.net/sourcemaps/4066665a18de0a0afaa99526dbd4409bd9ad9f86/node_modules/minizlib/dist/esm/constant"
+      }
+    },
+    {
+      "name": "minizlib/dist/esm/index.js",
+      "aSize": 12357,
+      "bSize": 12357,
+      "aSha": "776e6ca19b6ee967",
+      "bSha": "69c5d645abfdb610",
+      "equalAfterCommitSwap": true,
+      "firstDiff": {
+        "at": 12273,
+        "a": "ecompress');\n    }\n}//# sourceMappingURL=https://main.vscode-cdn.net/sourcemaps/8fd71c859bd6b4d9af9158c325b82e5314623b61/node_modules/minizlib/dist/esm/index.js",
+        "b": "ecompress');\n    }\n}//# sourceMappingURL=https://main.vscode-cdn.net/sourcemaps/4066665a18de0a0afaa99526dbd4409bd9ad9f86/node_modules/minizlib/dist/esm/index.js"
+      }
+    },
+    {
+      "name": "node-pty/lib/conpty_console_list_agent.js",
+      "aSize": 1037,
+      "bSize": 1037,
+      "aSha": "200b2468ee7d510f",
+      "bSha": "4f16505b0d4ea063",
+      "equalAfterCommitSwap": true,
+      "firstDiff": {
+        "at": 938,
+        "a": "});\nprocess.exit(0);//# sourceMappingURL=https://main.vscode-cdn.net/sourcemaps/8fd71c859bd6b4d9af9158c325b82e5314623b61/node_modules/node-pty/lib/conpty_consol",
+        "b": "});\nprocess.exit(0);//# sourceMappingURL=https://main.vscode-cdn.net/sourcemaps/4066665a18de0a0afaa99526dbd4409bd9ad9f86/node_modules/node-pty/lib/conpty_consol"
+      }
+    },
+    {
+      "name": "node-pty/lib/eventEmitter2.js",
+      "aSize": 1705,
+      "bSize": 1705,
+      "aSha": "b5d5a5966d1f3a40",
+      "bSha": "adcd5d0c263e0d8c",
+      "equalAfterCommitSwap": true,
+      "firstDiff": {
+        "at": 1618,
+        "a": "er2 = EventEmitter2;//# sourceMappingURL=https://main.vscode-cdn.net/sourcemaps/8fd71c859bd6b4d9af9158c325b82e5314623b61/node_modules/node-pty/lib/eventEmitter2",
+        "b": "er2 = EventEmitter2;//# sourceMappingURL=https://main.vscode-cdn.net/sourcemaps/4066665a18de0a0afaa99526dbd4409bd9ad9f86/node_modules/node-pty/lib/eventEmitter2"
+      }
+    },
+    {
+      "name": "node-pty/lib/index.js",
+      "aSize": 2047,
+      "bSize": 2047,
+      "aSha": "650eb9bd983dc6ff",
+      "bSha": "47309745863092ef",
+      "equalAfterCommitSwap": true,
+      "firstDiff": {
+        "at": 1968,
+        "a": "ty').module : null);//# sourceMappingURL=https://main.vscode-cdn.net/sourcemaps/8fd71c859bd6b4d9af9158c325b82e5314623b61/node_modules/node-pty/lib/index.js.map",
+        "b": "ty').module : null);//# sourceMappingURL=https://main.vscode-cdn.net/sourcemaps/4066665a18de0a0afaa99526dbd4409bd9ad9f86/node_modules/node-pty/lib/index.js.map"
+      }
+    },
+    {
+      "name": "node-pty/lib/interfaces.js",
+      "aSize": 338,
+      "bSize": 338,
+      "aSha": "9041abbfeff70a31",
+      "bSha": "cb7ed022cb1207d8",
+      "equalAfterCommitSwap": true,
+      "firstDiff": {
+        "at": 254,
+        "a": "\", { value: true });//# sourceMappingURL=https://main.vscode-cdn.net/sourcemaps/8fd71c859bd6b4d9af9158c325b82e5314623b61/node_modules/node-pty/lib/interfaces.js",
+        "b": "\", { value: true });//# sourceMappingURL=https://main.vscode-cdn.net/sourcemaps/4066665a18de0a0afaa99526dbd4409bd9ad9f86/node_modules/node-pty/lib/interfaces.js"
+      }
+    },
+    {
+      "name": "node-pty/lib/terminal.js",
+      "aSize": 7604,
+      "bSize": 7604,
+      "aSha": "e834c94796c8387e",
+      "bSha": "062ad76df642954b",
+      "equalAfterCommitSwap": true,
+      "firstDiff": {
+        "at": 7522,
+        "a": "Terminal = Terminal;//# sourceMappingURL=https://main.vscode-cdn.net/sourcemaps/8fd71c859bd6b4d9af9158c325b82e5314623b61/node_modules/node-pty/lib/terminal.js.m",
+        "b": "Terminal = Terminal;//# sourceMappingURL=https://main.vscode-cdn.net/sourcemaps/4066665a18de0a0afaa99526dbd4409bd9ad9f86/node_modules/node-pty/lib/terminal.js.m"
+      }
+    },
+    {
+      "name": "node-pty/lib/types.js",
+      "aSize": 333,
+      "bSize": 333,
+      "aSha": "4e2ac938b0442133",
+      "bSha": "f444631f9222033b",
+      "equalAfterCommitSwap": true,
+      "firstDiff": {
+        "at": 254,
+        "a": "\", { value: true });//# sourceMappingURL=https://main.vscode-cdn.net/sourcemaps/8fd71c859bd6b4d9af9158c325b82e5314623b61/node_modules/node-pty/lib/types.js.map",
+        "b": "\", { value: true });//# sourceMappingURL=https://main.vscode-cdn.net/sourcemaps/4066665a18de0a0afaa99526dbd4409bd9ad9f86/node_modules/node-pty/lib/types.js.map"
+      }
+    },
+    {
+      "name": "node-pty/lib/unixTerminal.js",
+      "aSize": 14144,
+      "bSize": 14144,
+      "aSha": "2e5dfdae35af3bb5",
+      "bSha": "20b9bd10e2e74584",
+      "equalAfterCommitSwap": true,
+      "firstDiff": {
+        "at": 14058,
+        "a": "omWriteStream;\n}());//# sourceMappingURL=https://main.vscode-cdn.net/sourcemaps/8fd71c859bd6b4d9af9158c325b82e5314623b61/node_modules/node-pty/lib/unixTerminal.",
+        "b": "omWriteStream;\n}());//# sourceMappingURL=https://main.vscode-cdn.net/sourcemaps/4066665a18de0a0afaa99526dbd4409bd9ad9f86/node_modules/node-pty/lib/unixTerminal."
+      }
+    },
+    {
+      "name": "node-pty/lib/utils.js",
+      "aSize": 1653,
+      "bSize": 1653,
+      "aSha": "10c0e00071148442",
+      "bSha": "8837995395b77354",
+      "equalAfterCommitSwap": true,
+      "firstDiff": {
+        "at": 1574,
+        "a": "oncat(lastError));\n}//# sourceMappingURL=https://main.vscode-cdn.net/sourcemaps/8fd71c859bd6b4d9af9158c325b82e5314623b61/node_modules/node-pty/lib/utils.js.map",
+        "b": "oncat(lastError));\n}//# sourceMappingURL=https://main.vscode-cdn.net/sourcemaps/4066665a18de0a0afaa99526dbd4409bd9ad9f86/node_modules/node-pty/lib/utils.js.map"
+      }
+    },
+    {
+      "name": "node-pty/lib/windowsConoutConnection.js",
+      "aSize": 6548,
+      "bSize": 6548,
+      "aSha": "b21aa4c8a3157d67",
+      "bSha": "aed0a4b4455d6332",
+      "equalAfterCommitSwap": true,
+      "firstDiff": {
+        "at": 6451,
+        "a": " = ConoutConnection;//# sourceMappingURL=https://main.vscode-cdn.net/sourcemaps/8fd71c859bd6b4d9af9158c325b82e5314623b61/node_modules/node-pty/lib/windowsConout",
+        "b": " = ConoutConnection;//# sourceMappingURL=https://main.vscode-cdn.net/sourcemaps/4066665a18de0a0afaa99526dbd4409bd9ad9f86/node_modules/node-pty/lib/windowsConout"
+      }
+    },
+    {
+      "name": "node-pty/lib/windowsPtyAgent.js",
+      "aSize": 14585,
+      "bSize": 14585,
+      "aSha": "5bb5da831c2372ee",
+      "bSha": "58569bfade30496e",
+      "equalAfterCommitSwap": true,
+      "firstDiff": {
+        "at": 14496,
+        "a": " (!arg1 && arg2));\n}//# sourceMappingURL=https://main.vscode-cdn.net/sourcemaps/8fd71c859bd6b4d9af9158c325b82e5314623b61/node_modules/node-pty/lib/windowsPtyAge",
+        "b": " (!arg1 && arg2));\n}//# sourceMappingURL=https://main.vscode-cdn.net/sourcemaps/4066665a18de0a0afaa99526dbd4409bd9ad9f86/node_modules/node-pty/lib/windowsPtyAge"
+      }
+    },
+    {
+      "name": "node-pty/lib/windowsTerminal.js",
+      "aSize": 8821,
+      "bSize": 8821,
+      "aSha": "ad65ec6a166dbd17",
+      "bSha": "b4b29cbba7a7d32d",
+      "equalAfterCommitSwap": true,
+      "firstDiff": {
+        "at": 8732,
+        "a": "l = WindowsTerminal;//# sourceMappingURL=https://main.vscode-cdn.net/sourcemaps/8fd71c859bd6b4d9af9158c325b82e5314623b61/node_modules/node-pty/lib/windowsTermin",
+        "b": "l = WindowsTerminal;//# sourceMappingURL=https://main.vscode-cdn.net/sourcemaps/4066665a18de0a0afaa99526dbd4409bd9ad9f86/node_modules/node-pty/lib/windowsTermin"
+      }
+    },
+    {
+      "name": "opentype.js/dist/opentype.min.js",
+      "aSize": 245672,
+      "bSize": 245672,
+      "aSha": "bbf832d7468982f3",
+      "bSha": "e05156944eb4ea8d",
+      "equalAfterCommitSwap": true
+    },
+    {
+      "name": "smart-buffer/build/smartbuffer.js",
+      "aSize": 44611,
+      "bSize": 44611,
+      "aSha": "90b0047018ec7494",
+      "bSha": "8f4b2ebea8b56a08",
+      "equalAfterCommitSwap": true
+    },
+    {
+      "name": "smart-buffer/build/utils.js",
+      "aSize": 4384,
+      "bSize": 4384,
+      "aSha": "6e64f0d2e6b268f8",
+      "bSha": "202272948d721cbe",
+      "equalAfterCommitSwap": true,
+      "firstDiff": {
+        "at": 4299,
+        "a": "AndBufferInt64Check;//# sourceMappingURL=https://main.vscode-cdn.net/sourcemaps/8fd71c859bd6b4d9af9158c325b82e5314623b61/node_modules/smart-buffer/build/utils.j",
+        "b": "AndBufferInt64Check;//# sourceMappingURL=https://main.vscode-cdn.net/sourcemaps/4066665a18de0a0afaa99526dbd4409bd9ad9f86/node_modules/smart-buffer/build/utils.j"
+      }
+    },
+    {
+      "name": "socks/build/index.js",
+      "aSize": 950,
+      "bSize": 950,
+      "aSha": "c2b8ab2f40a06976",
+      "bSha": "5d61b6c5b2239fa7",
+      "equalAfterCommitSwap": true,
+      "firstDiff": {
+        "at": 872,
+        "a": "sclient\"), exports);//# sourceMappingURL=https://main.vscode-cdn.net/sourcemaps/8fd71c859bd6b4d9af9158c325b82e5314623b61/node_modules/socks/build/index.js.map",
+        "b": "sclient\"), exports);//# sourceMappingURL=https://main.vscode-cdn.net/sourcemaps/4066665a18de0a0afaa99526dbd4409bd9ad9f86/node_modules/socks/build/index.js.map"
+      }
+    },
+    {
+      "name": "socks/build/client/socksclient.js",
+      "aSize": 35737,
+      "bSize": 35737,
+      "aSha": "c0402956c46efc40",
+      "bSha": "e91706d1d0f2a2d2",
+      "equalAfterCommitSwap": true
+    },
+    {
+      "name": "socks/build/common/constants.js",
+      "aSize": 7661,
+      "bSize": 7661,
+      "aSha": "18134ca8d2a6d0bb",
+      "bSha": "7ea25fffdc744174",
+      "equalAfterCommitSwap": true,
+      "firstDiff": {
+        "at": 7572,
+        "a": "sClientState = {}));//# sourceMappingURL=https://main.vscode-cdn.net/sourcemaps/8fd71c859bd6b4d9af9158c325b82e5314623b61/node_modules/socks/build/common/constan",
+        "b": "sClientState = {}));//# sourceMappingURL=https://main.vscode-cdn.net/sourcemaps/4066665a18de0a0afaa99526dbd4409bd9ad9f86/node_modules/socks/build/common/constan"
+      }
+    },
+    {
+      "name": "socks/build/common/helpers.js",
+      "aSize": 7044,
+      "bSize": 7044,
+      "aSha": "cd94ec1188b2f054",
+      "bSha": "96a8eb2b0135ca2e",
+      "equalAfterCommitSwap": true,
+      "firstDiff": {
+        "at": 6957,
+        "a": "Buffer = ipToBuffer;//# sourceMappingURL=https://main.vscode-cdn.net/sourcemaps/8fd71c859bd6b4d9af9158c325b82e5314623b61/node_modules/socks/build/common/helpers",
+        "b": "Buffer = ipToBuffer;//# sourceMappingURL=https://main.vscode-cdn.net/sourcemaps/4066665a18de0a0afaa99526dbd4409bd9ad9f86/node_modules/socks/build/common/helpers"
+      }
+    },
+    {
+      "name": "socks/build/common/receivebuffer.js",
+      "aSize": 1660,
+      "bSize": 1660,
+      "aSha": "808bea89a9d8b46f",
+      "bSha": "56bde8993c3f9334",
+      "equalAfterCommitSwap": true,
+      "firstDiff": {
+        "at": 1567,
+        "a": "fer = ReceiveBuffer;//# sourceMappingURL=https://main.vscode-cdn.net/sourcemaps/8fd71c859bd6b4d9af9158c325b82e5314623b61/node_modules/socks/build/common/receive",
+        "b": "fer = ReceiveBuffer;//# sourceMappingURL=https://main.vscode-cdn.net/sourcemaps/4066665a18de0a0afaa99526dbd4409bd9ad9f86/node_modules/socks/build/common/receive"
+      }
+    },
+    {
+      "name": "socks/build/common/util.js",
+      "aSize": 809,
+      "bSize": 809,
+      "aSha": "0dafcb6778346860",
+      "bSha": "1b2ff6e51e9b3c04",
+      "equalAfterCommitSwap": true,
+      "firstDiff": {
+        "at": 725,
+        "a": "rray = shuffleArray;//# sourceMappingURL=https://main.vscode-cdn.net/sourcemaps/8fd71c859bd6b4d9af9158c325b82e5314623b61/node_modules/socks/build/common/util.js",
+        "b": "rray = shuffleArray;//# sourceMappingURL=https://main.vscode-cdn.net/sourcemaps/4066665a18de0a0afaa99526dbd4409bd9ad9f86/node_modules/socks/build/common/util.js"
+      }
+    },
+    {
+      "name": "socks-proxy-agent/dist/index.js",
+      "aSize": 6838,
+      "bSize": 6838,
+      "aSha": "64592c2e68b2d0f9",
+      "bSha": "87a72beb32f144a9",
+      "equalAfterCommitSwap": true,
+      "firstDiff": {
+        "at": 6749,
+        "a": " }\n    return ret;\n}//# sourceMappingURL=https://main.vscode-cdn.net/sourcemaps/8fd71c859bd6b4d9af9158c325b82e5314623b61/node_modules/socks-proxy-agent/dist/ind",
+        "b": " }\n    return ret;\n}//# sourceMappingURL=https://main.vscode-cdn.net/sourcemaps/4066665a18de0a0afaa99526dbd4409bd9ad9f86/node_modules/socks-proxy-agent/dist/ind"
+      }
+    },
+    {
+      "name": "tar/node_modules/yallist/dist/commonjs/index.js",
+      "aSize": 10045,
+      "bSize": 10045,
+      "aSha": "365ba8bb6aafae8f",
+      "bSha": "4516327b6da7bd3b",
+      "equalAfterCommitSwap": true,
+      "firstDiff": {
+        "at": 9940,
+        "a": "exports.Node = Node;//# sourceMappingURL=https://main.vscode-cdn.net/sourcemaps/8fd71c859bd6b4d9af9158c325b82e5314623b61/node_modules/tar/node_modules/yallist/d",
+        "b": "exports.Node = Node;//# sourceMappingURL=https://main.vscode-cdn.net/sourcemaps/4066665a18de0a0afaa99526dbd4409bd9ad9f86/node_modules/tar/node_modules/yallist/d"
+      }
+    },
+    {
+      "name": "tar/node_modules/yallist/dist/esm/index.js",
+      "aSize": 9888,
+      "bSize": 9888,
+      "aSha": "53c0fb534c4d8f5a",
+      "bSha": "c3d9a98904ab8ec7",
+      "equalAfterCommitSwap": true,
+      "firstDiff": {
+        "at": 9788,
+        "a": "d;\n        }\n    }\n}//# sourceMappingURL=https://main.vscode-cdn.net/sourcemaps/8fd71c859bd6b4d9af9158c325b82e5314623b61/node_modules/tar/node_modules/yallist/d",
+        "b": "d;\n        }\n    }\n}//# sourceMappingURL=https://main.vscode-cdn.net/sourcemaps/4066665a18de0a0afaa99526dbd4409bd9ad9f86/node_modules/tar/node_modules/yallist/d"
+      }
+    },
+    {
+      "name": "tar/dist/commonjs/create.js",
+      "aSize": 2698,
+      "bSize": 2698,
+      "aSha": "b34d7c87406fb377",
+      "bSha": "1dd8addc16503441",
+      "equalAfterCommitSwap": true,
+      "firstDiff": {
+        "at": 2613,
+        "a": "archive');\n    }\n});//# sourceMappingURL=https://main.vscode-cdn.net/sourcemaps/8fd71c859bd6b4d9af9158c325b82e5314623b61/node_modules/tar/dist/commonjs/create.j",
+        "b": "archive');\n    }\n});//# sourceMappingURL=https://main.vscode-cdn.net/sourcemaps/4066665a18de0a0afaa99526dbd4409bd9ad9f86/node_modules/tar/dist/commonjs/create.j"
+      }
+    },
+    {
+      "name": "tar/dist/commonjs/cwd-error.js",
+      "aSize": 546,
+      "bSize": 546,
+      "aSha": "7d2e87bcc6d4c074",
+      "bSha": "259a0922080e09ca",
+      "equalAfterCommitSwap": true,
+      "firstDiff": {
+        "at": 458,
+        "a": "CwdError = CwdError;//# sourceMappingURL=https://main.vscode-cdn.net/sourcemaps/8fd71c859bd6b4d9af9158c325b82e5314623b61/node_modules/tar/dist/commonjs/cwd-erro",
+        "b": "CwdError = CwdError;//# sourceMappingURL=https://main.vscode-cdn.net/sourcemaps/4066665a18de0a0afaa99526dbd4409bd9ad9f86/node_modules/tar/dist/commonjs/cwd-erro"
+      }
+    },
+    {
+      "name": "tar/dist/commonjs/extract.js",
+      "aSize": 3557,
+      "bSize": 3557,
+      "aSha": "10a6a4fb787cbac2",
+      "bSha": "e7de69a7cf7f7574",
+      "equalAfterCommitSwap": true,
+      "firstDiff": {
+        "at": 3471,
+        "a": "er)(opt, files);\n});//# sourceMappingURL=https://main.vscode-cdn.net/sourcemaps/8fd71c859bd6b4d9af9158c325b82e5314623b61/node_modules/tar/dist/commonjs/extract.",
+        "b": "er)(opt, files);\n});//# sourceMappingURL=https://main.vscode-cdn.net/sourcemaps/4066665a18de0a0afaa99526dbd4409bd9ad9f86/node_modules/tar/dist/commonjs/extract."
+      }
+    },
+    {
+      "name": "tar/dist/commonjs/get-write-flag.js",
+      "aSize": 1601,
+      "bSize": 1601,
+      "aSha": "1cb0ece3bfeb9280",
+      "bSha": "5f1f73d5d0546087",
+      "equalAfterCommitSwap": true,
+      "firstDiff": {
+        "at": 1508,
+        "a": "t ? fMapFlag : 'w');//# sourceMappingURL=https://main.vscode-cdn.net/sourcemaps/8fd71c859bd6b4d9af9158c325b82e5314623b61/node_modules/tar/dist/commonjs/get-writ",
+        "b": "t ? fMapFlag : 'w');//# sourceMappingURL=https://main.vscode-cdn.net/sourcemaps/4066665a18de0a0afaa99526dbd4409bd9ad9f86/node_modules/tar/dist/commonjs/get-writ"
+      }
+    },
+    {
+      "name": "tar/dist/commonjs/header.js",
+      "aSize": 14204,
+      "bSize": 14204,
+      "aSha": "cc02f4d4ef858551",
+      "bSha": "f73ccfcda09a12dd",
+      "equalAfterCommitSwap": true,
+      "firstDiff": {
+        "at": 14119,
+        "a": "str.length > size));//# sourceMappingURL=https://main.vscode-cdn.net/sourcemaps/8fd71c859bd6b4d9af9158c325b82e5314623b61/node_modules/tar/dist/commonjs/header.j",
+        "b": "str.length > size));//# sourceMappingURL=https://main.vscode-cdn.net/sourcemaps/4066665a18de0a0afaa99526dbd4409bd9ad9f86/node_modules/tar/dist/commonjs/header.j"
+      }
+    },
+    {
+      "name": "tar/dist/commonjs/index.js",
+      "aSize": 3247,
+      "bSize": 3247,
+      "aSha": "7e8cf7d25a4385e8",
+      "bSha": "aa28a5a14c9368bf",
+      "equalAfterCommitSwap": true,
+      "firstDiff": {
+        "at": 3163,
+        "a": "ntry.js\"), exports);//# sourceMappingURL=https://main.vscode-cdn.net/sourcemaps/8fd71c859bd6b4d9af9158c325b82e5314623b61/node_modules/tar/dist/commonjs/index.js",
+        "b": "ntry.js\"), exports);//# sourceMappingURL=https://main.vscode-cdn.net/sourcemaps/4066665a18de0a0afaa99526dbd4409bd9ad9f86/node_modules/tar/dist/commonjs/index.js"
+      }
+    },
+    {
+      "name": "tar/dist/commonjs/index.min.js",
+      "aSize": 102863,
+      "bSize": 102863,
+      "aSha": "6fdf41007e5cca67",
+      "bSha": "96f4d8c7aef419be",
+      "equalAfterCommitSwap": true
+    },
+    {
+      "name": "tar/dist/commonjs/large-numbers.js",
+      "aSize": 2843,
+      "bSize": 2843,
+      "aSha": "b027455dcd7b7f60",
+      "bSha": "9501160f5577061d",
+      "equalAfterCommitSwap": true,
+      "firstDiff": {
+        "at": 2751,
+        "a": "^ byte) + 1) & 0xff;//# sourceMappingURL=https://main.vscode-cdn.net/sourcemaps/8fd71c859bd6b4d9af9158c325b82e5314623b61/node_modules/tar/dist/commonjs/large-nu",
+        "b": "^ byte) + 1) & 0xff;//# sourceMappingURL=https://main.vscode-cdn.net/sourcemaps/4066665a18de0a0afaa99526dbd4409bd9ad9f86/node_modules/tar/dist/commonjs/large-nu"
+      }
+    },
+    {
+      "name": "tar/dist/commonjs/list.js",
+      "aSize": 5709,
+      "bSize": 5709,
+      "aSha": "4e5ae414a2d9c7a1",
+      "bSha": "f6681223bf7f6301",
+      "equalAfterCommitSwap": true,
+      "firstDiff": {
+        "at": 5626,
+        "a": "ryFunction(opt);\n});//# sourceMappingURL=https://main.vscode-cdn.net/sourcemaps/8fd71c859bd6b4d9af9158c325b82e5314623b61/node_modules/tar/dist/commonjs/list.js.",
+        "b": "ryFunction(opt);\n});//# sourceMappingURL=https://main.vscode-cdn.net/sourcemaps/4066665a18de0a0afaa99526dbd4409bd9ad9f86/node_modules/tar/dist/commonjs/list.js."
+      }
+    },
+    {
+      "name": "tar/dist/commonjs/make-command.js",
+      "aSize": 1972,
+      "bSize": 1972,
+      "aSha": "cf675adfe03f9d7d",
+      "bSha": "f9a2c0fc178b5b65",
+      "equalAfterCommitSwap": true,
+      "firstDiff": {
+        "at": 1881,
+        "a": "mmand = makeCommand;//# sourceMappingURL=https://main.vscode-cdn.net/sourcemaps/8fd71c859bd6b4d9af9158c325b82e5314623b61/node_modules/tar/dist/commonjs/make-com",
+        "b": "mmand = makeCommand;//# sourceMappingURL=https://main.vscode-cdn.net/sourcemaps/4066665a18de0a0afaa99526dbd4409bd9ad9f86/node_modules/tar/dist/commonjs/make-com"
+      }
+    },
+    {
+      "name": "tar/dist/commonjs/mkdir.js",
+      "aSize": 6868,
+      "bSize": 6868,
+      "aSha": "020cf57428d33357",
+      "bSha": "1640a0a911a2ee46",
+      "equalAfterCommitSwap": true,
+      "firstDiff": {
+        "at": 6784,
+        "a": "dirSync = mkdirSync;//# sourceMappingURL=https://main.vscode-cdn.net/sourcemaps/8fd71c859bd6b4d9af9158c325b82e5314623b61/node_modules/tar/dist/commonjs/mkdir.js",
+        "b": "dirSync = mkdirSync;//# sourceMappingURL=https://main.vscode-cdn.net/sourcemaps/4066665a18de0a0afaa99526dbd4409bd9ad9f86/node_modules/tar/dist/commonjs/mkdir.js"
+      }
+    },
+    {
+      "name": "tar/dist/commonjs/mode-fix.js",
+      "aSize": 986,
+      "bSize": 986,
+      "aSha": "cfe11b1ff8b2bdaf",
+      "bSha": "3ac9ae547cd395a6",
+      "equalAfterCommitSwap": true,
+      "firstDiff": {
+        "at": 899,
+        "a": "s.modeFix = modeFix;//# sourceMappingURL=https://main.vscode-cdn.net/sourcemaps/8fd71c859bd6b4d9af9158c325b82e5314623b61/node_modules/tar/dist/commonjs/mode-fix",
+        "b": "s.modeFix = modeFix;//# sourceMappingURL=https://main.vscode-cdn.net/sourcemaps/4066665a18de0a0afaa99526dbd4409bd9ad9f86/node_modules/tar/dist/commonjs/mode-fix"
+      }
+    },
+    {
+      "name": "tar/dist/commonjs/normalize-unicode.js",
+      "aSize": 1269,
+      "bSize": 1269,
+      "aSha": "3783df5b4d487337",
+      "bSha": "11fdc466a430023d",
+      "equalAfterCommitSwap": true,
+      "firstDiff": {
+        "at": 1173,
+        "a": " = normalizeUnicode;//# sourceMappingURL=https://main.vscode-cdn.net/sourcemaps/8fd71c859bd6b4d9af9158c325b82e5314623b61/node_modules/tar/dist/commonjs/normaliz",
+        "b": " = normalizeUnicode;//# sourceMappingURL=https://main.vscode-cdn.net/sourcemaps/4066665a18de0a0afaa99526dbd4409bd9ad9f86/node_modules/tar/dist/commonjs/normaliz"
+      }
+    },
+    {
+      "name": "tar/dist/commonjs/normalize-windows-path.js",
+      "aSize": 725,
+      "bSize": 725,
+      "aSha": "e81c9ac6cbd3858b",
+      "bSha": "29ed524ea8beb8af",
+      "equalAfterCommitSwap": true,
+      "firstDiff": {
+        "at": 624,
+        "a": "laceAll(/\\\\/g, '/');//# sourceMappingURL=https://main.vscode-cdn.net/sourcemaps/8fd71c859bd6b4d9af9158c325b82e5314623b61/node_modules/tar/dist/commonjs/normaliz",
+        "b": "laceAll(/\\\\/g, '/');//# sourceMappingURL=https://main.vscode-cdn.net/sourcemaps/4066665a18de0a0afaa99526dbd4409bd9ad9f86/node_modules/tar/dist/commonjs/normaliz"
+      }
+    },
+    {
+      "name": "tar/dist/commonjs/options.js",
+      "aSize": 2227,
+      "bSize": 2227,
+      "aSha": "cd712e4671bec0f8",
+      "bSha": "43ec8e9ce738fcf4",
+      "equalAfterCommitSwap": true,
+      "firstDiff": {
+        "at": 2141,
+        "a": "s.dealias = dealias;//# sourceMappingURL=https://main.vscode-cdn.net/sourcemaps/8fd71c859bd6b4d9af9158c325b82e5314623b61/node_modules/tar/dist/commonjs/options.",
+        "b": "s.dealias = dealias;//# sourceMappingURL=https://main.vscode-cdn.net/sourcemaps/4066665a18de0a0afaa99526dbd4409bd9ad9f86/node_modules/tar/dist/commonjs/options."
+      }
+    },
+    {
+      "name": "tar/dist/commonjs/pack.js",
+      "aSize": 17734,
+      "bSize": 17734,
+      "aSha": "97b664018595cab7",
+      "bSha": "2d862981e58c8066",
+      "equalAfterCommitSwap": true,
+      "firstDiff": {
+        "at": 17651,
+        "a": "PackSync = PackSync;//# sourceMappingURL=https://main.vscode-cdn.net/sourcemaps/8fd71c859bd6b4d9af9158c325b82e5314623b61/node_modules/tar/dist/commonjs/pack.js.",
+        "b": "PackSync = PackSync;//# sourceMappingURL=https://main.vscode-cdn.net/sourcemaps/4066665a18de0a0afaa99526dbd4409bd9ad9f86/node_modules/tar/dist/commonjs/pack.js."
+      }
+    },
+    {
+      "name": "tar/dist/commonjs/parse.js",
+      "aSize": 24717,
+      "bSize": 24717,
+      "aSha": "bf61dbbbcac785fc",
+      "bSha": "a8fa3af212ecac49",
+      "equalAfterCommitSwap": true
+    },
+    {
+      "name": "tar/dist/commonjs/path-reservations.js",
+      "aSize": 5809,
+      "bSize": 5809,
+      "aSha": "8ea2e0633aa54638",
+      "bSha": "07bd3fd7e8ac5151",
+      "equalAfterCommitSwap": true,
+      "firstDiff": {
+        "at": 5713,
+        "a": " = PathReservations;//# sourceMappingURL=https://main.vscode-cdn.net/sourcemaps/8fd71c859bd6b4d9af9158c325b82e5314623b61/node_modules/tar/dist/commonjs/path-res",
+        "b": " = PathReservations;//# sourceMappingURL=https://main.vscode-cdn.net/sourcemaps/4066665a18de0a0afaa99526dbd4409bd9ad9f86/node_modules/tar/dist/commonjs/path-res"
+      }
+    },
+    {
+      "name": "tar/dist/commonjs/pax.js",
+      "aSize": 5507,
+      "bSize": 5507,
+      "aSha": "c250d28c3613ec9d",
+      "bSha": "d21435b7b15be3d0",
+      "equalAfterCommitSwap": true,
+      "firstDiff": {
+        "at": 5425,
+        "a": "}\n    return set;\n};//# sourceMappingURL=https://main.vscode-cdn.net/sourcemaps/8fd71c859bd6b4d9af9158c325b82e5314623b61/node_modules/tar/dist/commonjs/pax.js.m",
+        "b": "}\n    return set;\n};//# sourceMappingURL=https://main.vscode-cdn.net/sourcemaps/4066665a18de0a0afaa99526dbd4409bd9ad9f86/node_modules/tar/dist/commonjs/pax.js.m"
+      }
+    },
+    {
+      "name": "tar/dist/commonjs/process-umask.js",
+      "aSize": 383,
+      "bSize": 383,
+      "aSha": "42007c236934984c",
+      "bSha": "3e24fe08e36d72a8",
+      "equalAfterCommitSwap": true,
+      "firstDiff": {
+        "at": 291,
+        "a": "ports.umask = umask;//# sourceMappingURL=https://main.vscode-cdn.net/sourcemaps/8fd71c859bd6b4d9af9158c325b82e5314623b61/node_modules/tar/dist/commonjs/process-",
+        "b": "ports.umask = umask;//# sourceMappingURL=https://main.vscode-cdn.net/sourcemaps/4066665a18de0a0afaa99526dbd4409bd9ad9f86/node_modules/tar/dist/commonjs/process-"
+      }
+    },
+    {
+      "name": "tar/dist/commonjs/read-entry.js",
+      "aSize": 4504,
+      "bSize": 4504,
+      "aSha": "6afa8d278cb02708",
+      "bSha": "342767664d2fc925",
+      "equalAfterCommitSwap": true,
+      "firstDiff": {
+        "at": 4415,
+        "a": "adEntry = ReadEntry;//# sourceMappingURL=https://main.vscode-cdn.net/sourcemaps/8fd71c859bd6b4d9af9158c325b82e5314623b61/node_modules/tar/dist/commonjs/read-ent",
+        "b": "adEntry = ReadEntry;//# sourceMappingURL=https://main.vscode-cdn.net/sourcemaps/4066665a18de0a0afaa99526dbd4409bd9ad9f86/node_modules/tar/dist/commonjs/read-ent"
+      }
+    },
+    {
+      "name": "tar/dist/commonjs/replace.js",
+      "aSize": 7847,
+      "bSize": 7847,
+      "aSha": "c3ad17f3b37528fe",
+      "bSha": "f1f7ba7fb0796a00",
+      "equalAfterCommitSwap": true,
+      "firstDiff": {
+        "at": 7761,
+        "a": "replace');\n    }\n});//# sourceMappingURL=https://main.vscode-cdn.net/sourcemaps/8fd71c859bd6b4d9af9158c325b82e5314623b61/node_modules/tar/dist/commonjs/replace.",
+        "b": "replace');\n    }\n});//# sourceMappingURL=https://main.vscode-cdn.net/sourcemaps/4066665a18de0a0afaa99526dbd4409bd9ad9f86/node_modules/tar/dist/commonjs/replace."
+      }
+    },
+    {
+      "name": "tar/dist/commonjs/strip-absolute-path.js",
+      "aSize": 1342,
+      "bSize": 1342,
+      "aSha": "738f3cd98573397d",
+      "bSha": "e661e2da3dc60e44",
+      "equalAfterCommitSwap": true,
+      "firstDiff": {
+        "at": 1244,
+        "a": "= stripAbsolutePath;//# sourceMappingURL=https://main.vscode-cdn.net/sourcemaps/8fd71c859bd6b4d9af9158c325b82e5314623b61/node_modules/tar/dist/commonjs/strip-ab",
+        "b": "= stripAbsolutePath;//# sourceMappingURL=https://main.vscode-cdn.net/sourcemaps/4066665a18de0a0afaa99526dbd4409bd9ad9f86/node_modules/tar/dist/commonjs/strip-ab"
+      }
+    },
+    {
+      "name": "tar/dist/commonjs/strip-trailing-slashes.js",
+      "aSize": 761,
+      "bSize": 761,
+      "aSha": "4dedfd448bf7a7a6",
+      "bSha": "67f3abaf84fbad2c",
+      "equalAfterCommitSwap": true,
+      "firstDiff": {
+        "at": 660,
+        "a": "tripTrailingSlashes;//# sourceMappingURL=https://main.vscode-cdn.net/sourcemaps/8fd71c859bd6b4d9af9158c325b82e5314623b61/node_modules/tar/dist/commonjs/strip-tr",
+        "b": "tripTrailingSlashes;//# sourceMappingURL=https://main.vscode-cdn.net/sourcemaps/4066665a18de0a0afaa99526dbd4409bd9ad9f86/node_modules/tar/dist/commonjs/strip-tr"
+      }
+    },
+    {
+      "name": "tar/dist/commonjs/symlink-error.js",
+      "aSize": 638,
+      "bSize": 638,
+      "aSha": "34fb65293a18b6db",
+      "bSha": "28054bb0ddcfad2a",
+      "equalAfterCommitSwap": true,
+      "firstDiff": {
+        "at": 546,
+        "a": "rror = SymlinkError;//# sourceMappingURL=https://main.vscode-cdn.net/sourcemaps/8fd71c859bd6b4d9af9158c325b82e5314623b61/node_modules/tar/dist/commonjs/symlink-",
+        "b": "rror = SymlinkError;//# sourceMappingURL=https://main.vscode-cdn.net/sourcemaps/4066665a18de0a0afaa99526dbd4409bd9ad9f86/node_modules/tar/dist/commonjs/symlink-"
+      }
+    },
+    {
+      "name": "tar/dist/commonjs/types.js",
+      "aSize": 1999,
+      "bSize": 1999,
+      "aSha": "11bdae5367f11552",
+      "bSha": "550d43bd60d63b72",
+      "equalAfterCommitSwap": true,
+      "firstDiff": {
+        "at": 1915,
+        "a": "=> [kv[1], kv[0]]));//# sourceMappingURL=https://main.vscode-cdn.net/sourcemaps/8fd71c859bd6b4d9af9158c325b82e5314623b61/node_modules/tar/dist/commonjs/types.js",
+        "b": "=> [kv[1], kv[0]]));//# sourceMappingURL=https://main.vscode-cdn.net/sourcemaps/4066665a18de0a0afaa99526dbd4409bd9ad9f86/node_modules/tar/dist/commonjs/types.js"
+      }
+    },
+    {
+      "name": "tar/dist/commonjs/unpack.js",
+      "aSize": 36524,
+      "bSize": 36524,
+      "aSha": "b7478bb352cc0f7f",
+      "bSha": "c27e14f3aa415e3e",
+      "equalAfterCommitSwap": true
+    },
+    {
+      "name": "tar/dist/commonjs/update.js",
+      "aSize": 1339,
+      "bSize": 1339,
+      "aSha": "ed5a22e1b00d6bfa",
+      "bSha": "f5b768c7d9abf20d",
+      "equalAfterCommitSwap": true,
+      "firstDiff": {
+        "at": 1254,
+        "a": "*/\n            );\n};//# sourceMappingURL=https://main.vscode-cdn.net/sourcemaps/8fd71c859bd6b4d9af9158c325b82e5314623b61/node_modules/tar/dist/commonjs/update.j",
+        "b": "*/\n            );\n};//# sourceMappingURL=https://main.vscode-cdn.net/sourcemaps/4066665a18de0a0afaa99526dbd4409bd9ad9f86/node_modules/tar/dist/commonjs/update.j"
+      }
+    },
+    {
+      "name": "tar/dist/commonjs/warn-method.js",
+      "aSize": 1037,
+      "bSize": 1037,
+      "aSha": "8bc9d078149700a9",
+      "bSha": "63661c33a9201c67",
+      "equalAfterCommitSwap": true,
+      "firstDiff": {
+        "at": 947,
+        "a": "Method = warnMethod;//# sourceMappingURL=https://main.vscode-cdn.net/sourcemaps/8fd71c859bd6b4d9af9158c325b82e5314623b61/node_modules/tar/dist/commonjs/warn-met",
+        "b": "Method = warnMethod;//# sourceMappingURL=https://main.vscode-cdn.net/sourcemaps/4066665a18de0a0afaa99526dbd4409bd9ad9f86/node_modules/tar/dist/commonjs/warn-met"
+      }
+    },
+    {
+      "name": "tar/dist/commonjs/winchars.js",
+      "aSize": 824,
+      "bSize": 824,
+      "aSha": "629e000456c85fae",
+      "bSha": "1b58a4ec3483d33e",
+      "equalAfterCommitSwap": true,
+      "firstDiff": {
+        "at": 737,
+        "a": "rts.decode = decode;//# sourceMappingURL=https://main.vscode-cdn.net/sourcemaps/8fd71c859bd6b4d9af9158c325b82e5314623b61/node_modules/tar/dist/commonjs/winchars",
+        "b": "rts.decode = decode;//# sourceMappingURL=https://main.vscode-cdn.net/sourcemaps/4066665a18de0a0afaa99526dbd4409bd9ad9f86/node_modules/tar/dist/commonjs/winchars"
+      }
+    },
+    {
+      "name": "tar/dist/commonjs/write-entry.js",
+      "aSize": 25464,
+      "bSize": 25464,
+      "aSha": "4ace2a223e3d6a30",
+      "bSha": "ad744849525fe1c9",
+      "equalAfterCommitSwap": true
+    },
+    {
+      "name": "tar/dist/esm/create.js",
+      "aSize": 2282,
+      "bSize": 2282,
+      "aSha": "1efb7e0ad4563f9f",
+      "bSha": "e9ba762df2f99087",
+      "equalAfterCommitSwap": true,
+      "firstDiff": {
+        "at": 2202,
+        "a": "archive');\n    }\n});//# sourceMappingURL=https://main.vscode-cdn.net/sourcemaps/8fd71c859bd6b4d9af9158c325b82e5314623b61/node_modules/tar/dist/esm/create.js.map",
+        "b": "archive');\n    }\n});//# sourceMappingURL=https://main.vscode-cdn.net/sourcemaps/4066665a18de0a0afaa99526dbd4409bd9ad9f86/node_modules/tar/dist/esm/create.js.map"
+      }
+    },
+    {
+      "name": "tar/dist/esm/cwd-error.js",
+      "aSize": 415,
+      "bSize": 415,
+      "aSha": "4bb0b2ed376016b3",
+      "bSha": "38d54c691deb3efa",
+      "equalAfterCommitSwap": true,
+      "firstDiff": {
+        "at": 332,
+        "a": " 'CwdError';\n    }\n}//# sourceMappingURL=https://main.vscode-cdn.net/sourcemaps/8fd71c859bd6b4d9af9158c325b82e5314623b61/node_modules/tar/dist/esm/cwd-error.js.",
+        "b": " 'CwdError';\n    }\n}//# sourceMappingURL=https://main.vscode-cdn.net/sourcemaps/4066665a18de0a0afaa99526dbd4409bd9ad9f86/node_modules/tar/dist/esm/cwd-error.js."
+      }
+    },
+    {
+      "name": "tar/dist/esm/extract.js",
+      "aSize": 1797,
+      "bSize": 1797,
+      "aSha": "63bb327da0486823",
+      "bSha": "ebb1e536bf2ae4fe",
+      "equalAfterCommitSwap": true,
+      "firstDiff": {
+        "at": 1716,
+        "a": "ter(opt, files);\n});//# sourceMappingURL=https://main.vscode-cdn.net/sourcemaps/8fd71c859bd6b4d9af9158c325b82e5314623b61/node_modules/tar/dist/esm/extract.js.ma",
+        "b": "ter(opt, files);\n});//# sourceMappingURL=https://main.vscode-cdn.net/sourcemaps/4066665a18de0a0afaa99526dbd4409bd9ad9f86/node_modules/tar/dist/esm/extract.js.ma"
+      }
+    },
+    {
+      "name": "tar/dist/esm/get-write-flag.js",
+      "aSize": 1310,
+      "bSize": 1310,
+      "aSha": "409d58759a735efb",
+      "bSha": "c04f41a3245159bf",
+      "equalAfterCommitSwap": true,
+      "firstDiff": {
+        "at": 1222,
+        "a": "t ? fMapFlag : 'w');//# sourceMappingURL=https://main.vscode-cdn.net/sourcemaps/8fd71c859bd6b4d9af9158c325b82e5314623b61/node_modules/tar/dist/esm/get-write-fla",
+        "b": "t ? fMapFlag : 'w');//# sourceMappingURL=https://main.vscode-cdn.net/sourcemaps/4066665a18de0a0afaa99526dbd4409bd9ad9f86/node_modules/tar/dist/esm/get-write-fla"
+      }
+    },
+    {
+      "name": "tar/dist/esm/header.js",
+      "aSize": 12657,
+      "bSize": 12657,
+      "aSha": "8df712a6a44036dd",
+      "bSha": "cc59481507c8c45a",
+      "equalAfterCommitSwap": true,
+      "firstDiff": {
+        "at": 12577,
+        "a": "str.length > size));//# sourceMappingURL=https://main.vscode-cdn.net/sourcemaps/8fd71c859bd6b4d9af9158c325b82e5314623b61/node_modules/tar/dist/esm/header.js.map",
+        "b": "str.length > size));//# sourceMappingURL=https://main.vscode-cdn.net/sourcemaps/4066665a18de0a0afaa99526dbd4409bd9ad9f86/node_modules/tar/dist/esm/header.js.map"
+      }
+    },
+    {
+      "name": "tar/dist/esm/index.js",
+      "aSize": 752,
+      "bSize": 752,
+      "aSha": "4a4e159eb21c5a68",
+      "bSha": "1d6927d869026525",
+      "equalAfterCommitSwap": true,
+      "firstDiff": {
+        "at": 673,
+        "a": " './write-entry.js';//# sourceMappingURL=https://main.vscode-cdn.net/sourcemaps/8fd71c859bd6b4d9af9158c325b82e5314623b61/node_modules/tar/dist/esm/index.js.map",
+        "b": " './write-entry.js';//# sourceMappingURL=https://main.vscode-cdn.net/sourcemaps/4066665a18de0a0afaa99526dbd4409bd9ad9f86/node_modules/tar/dist/esm/index.js.map"
+      }
+    },
+    {
+      "name": "tar/dist/esm/index.min.js",
+      "aSize": 84578,
+      "bSize": 84578,
+      "aSha": "3054b7dbaf1f8f02",
+      "bSha": "d80148e1c12e2ea0",
+      "equalAfterCommitSwap": true
+    },
+    {
+      "name": "tar/dist/esm/large-numbers.js",
+      "aSize": 2686,
+      "bSize": 2686,
+      "aSha": "82561ff0d1c30164",
+      "bSha": "7b3a95141e131162",
+      "equalAfterCommitSwap": true,
+      "firstDiff": {
+        "at": 2599,
+        "a": "^ byte) + 1) & 0xff;//# sourceMappingURL=https://main.vscode-cdn.net/sourcemaps/8fd71c859bd6b4d9af9158c325b82e5314623b61/node_modules/tar/dist/esm/large-numbers",
+        "b": "^ byte) + 1) & 0xff;//# sourceMappingURL=https://main.vscode-cdn.net/sourcemaps/4066665a18de0a0afaa99526dbd4409bd9ad9f86/node_modules/tar/dist/esm/large-numbers"
+      }
+    },
+    {
+      "name": "tar/dist/esm/list.js",
+      "aSize": 3712,
+      "bSize": 3712,
+      "aSha": "ce063d058c576d23",
+      "bSha": "f2e16b2b3da95de1",
+      "equalAfterCommitSwap": true,
+      "firstDiff": {
+        "at": 3634,
+        "a": "ryFunction(opt);\n});//# sourceMappingURL=https://main.vscode-cdn.net/sourcemaps/8fd71c859bd6b4d9af9158c325b82e5314623b61/node_modules/tar/dist/esm/list.js.map",
+        "b": "ryFunction(opt);\n});//# sourceMappingURL=https://main.vscode-cdn.net/sourcemaps/4066665a18de0a0afaa99526dbd4409bd9ad9f86/node_modules/tar/dist/esm/list.js.map"
+      }
+    },
+    {
+      "name": "tar/dist/esm/make-command.js",
+      "aSize": 1791,
+      "bSize": 1791,
+      "aSha": "fdf880415273bc54",
+      "bSha": "c610bd5121ab8318",
+      "equalAfterCommitSwap": true,
+      "firstDiff": {
+        "at": 1705,
+        "a": "validate,\n    });\n};//# sourceMappingURL=https://main.vscode-cdn.net/sourcemaps/8fd71c859bd6b4d9af9158c325b82e5314623b61/node_modules/tar/dist/esm/make-command.",
+        "b": "validate,\n    });\n};//# sourceMappingURL=https://main.vscode-cdn.net/sourcemaps/4066665a18de0a0afaa99526dbd4409bd9ad9f86/node_modules/tar/dist/esm/make-command."
+      }
+    },
+    {
+      "name": "tar/dist/esm/mkdir.js",
+      "aSize": 5800,
+      "bSize": 5800,
+      "aSha": "de63dabdb7dd71d4",
+      "bSha": "f9bc6c14430e87aa",
+      "equalAfterCommitSwap": true,
+      "firstDiff": {
+        "at": 5721,
+        "a": "rn done(created);\n};//# sourceMappingURL=https://main.vscode-cdn.net/sourcemaps/8fd71c859bd6b4d9af9158c325b82e5314623b61/node_modules/tar/dist/esm/mkdir.js.map",
+        "b": "rn done(created);\n};//# sourceMappingURL=https://main.vscode-cdn.net/sourcemaps/4066665a18de0a0afaa99526dbd4409bd9ad9f86/node_modules/tar/dist/esm/mkdir.js.map"
+      }
+    },
+    {
+      "name": "tar/dist/esm/mode-fix.js",
+      "aSize": 858,
+      "bSize": 858,
+      "aSha": "9c6a3388f0d20ac7",
+      "bSha": "481e88e9e635ff1d",
+      "equalAfterCommitSwap": true,
+      "firstDiff": {
+        "at": 776,
+        "a": "\n    return mode;\n};//# sourceMappingURL=https://main.vscode-cdn.net/sourcemaps/8fd71c859bd6b4d9af9158c325b82e5314623b61/node_modules/tar/dist/esm/mode-fix.js.m",
+        "b": "\n    return mode;\n};//# sourceMappingURL=https://main.vscode-cdn.net/sourcemaps/4066665a18de0a0afaa99526dbd4409bd9ad9f86/node_modules/tar/dist/esm/mode-fix.js.m"
+      }
+    },
+    {
+      "name": "tar/dist/esm/normalize-unicode.js",
+      "aSize": 1114,
+      "bSize": 1114,
+      "aSha": "5662e69bea8bd66f",
+      "bSha": "bc2c7426619c6c71",
+      "equalAfterCommitSwap": true,
+      "firstDiff": {
+        "at": 1023,
+        "a": "}\n    return ret;\n};//# sourceMappingURL=https://main.vscode-cdn.net/sourcemaps/8fd71c859bd6b4d9af9158c325b82e5314623b61/node_modules/tar/dist/esm/normalize-uni",
+        "b": "}\n    return ret;\n};//# sourceMappingURL=https://main.vscode-cdn.net/sourcemaps/4066665a18de0a0afaa99526dbd4409bd9ad9f86/node_modules/tar/dist/esm/normalize-uni"
+      }
+    },
+    {
+      "name": "tar/dist/esm/normalize-windows-path.js",
+      "aSize": 609,
+      "bSize": 609,
+      "aSha": "6ed4f032f8bb1be9",
+      "bSha": "3e8d1dffd347fd55",
+      "equalAfterCommitSwap": true,
+      "firstDiff": {
+        "at": 513,
+        "a": "laceAll(/\\\\/g, '/');//# sourceMappingURL=https://main.vscode-cdn.net/sourcemaps/8fd71c859bd6b4d9af9158c325b82e5314623b61/node_modules/tar/dist/esm/normalize-win",
+        "b": "laceAll(/\\\\/g, '/');//# sourceMappingURL=https://main.vscode-cdn.net/sourcemaps/4066665a18de0a0afaa99526dbd4409bd9ad9f86/node_modules/tar/dist/esm/normalize-win"
+      }
+    },
+    {
+      "name": "tar/dist/esm/options.js",
+      "aSize": 1744,
+      "bSize": 1744,
+      "aSha": "635b72e18e83d95c",
+      "bSha": "6562ee2ba6b4717c",
+      "equalAfterCommitSwap": true,
+      "firstDiff": {
+        "at": 1663,
+        "a": "   return result;\n};//# sourceMappingURL=https://main.vscode-cdn.net/sourcemaps/8fd71c859bd6b4d9af9158c325b82e5314623b61/node_modules/tar/dist/esm/options.js.ma",
+        "b": "   return result;\n};//# sourceMappingURL=https://main.vscode-cdn.net/sourcemaps/4066665a18de0a0afaa99526dbd4409bd9ad9f86/node_modules/tar/dist/esm/options.js.ma"
+      }
+    },
+    {
+      "name": "tar/dist/esm/pack.js",
+      "aSize": 15727,
+      "bSize": 15727,
+      "aSha": "9ab363c1a7c09c4d",
+      "bSha": "9624f7454e4d3955",
+      "equalAfterCommitSwap": true,
+      "firstDiff": {
+        "at": 15649,
+        "a": ");\n        }\n    }\n}//# sourceMappingURL=https://main.vscode-cdn.net/sourcemaps/8fd71c859bd6b4d9af9158c325b82e5314623b61/node_modules/tar/dist/esm/pack.js.map",
+        "b": ");\n        }\n    }\n}//# sourceMappingURL=https://main.vscode-cdn.net/sourcemaps/4066665a18de0a0afaa99526dbd4409bd9ad9f86/node_modules/tar/dist/esm/pack.js.map"
+      }
+    },
+    {
+      "name": "tar/dist/esm/parse.js",
+      "aSize": 24471,
+      "bSize": 24471,
+      "aSha": "dda44009bc72078b",
+      "bSha": "ff3844e93d57e7a1",
+      "equalAfterCommitSwap": true
+    },
+    {
+      "name": "tar/dist/esm/path-reservations.js",
+      "aSize": 5536,
+      "bSize": 5536,
+      "aSha": "2c597a1048e7160b",
+      "bSha": "ac76e9dabb7906c1",
+      "equalAfterCommitSwap": true,
+      "firstDiff": {
+        "at": 5445,
+        "a": "return true;\n    }\n}//# sourceMappingURL=https://main.vscode-cdn.net/sourcemaps/8fd71c859bd6b4d9af9158c325b82e5314623b61/node_modules/tar/dist/esm/path-reservat",
+        "b": "return true;\n    }\n}//# sourceMappingURL=https://main.vscode-cdn.net/sourcemaps/4066665a18de0a0afaa99526dbd4409bd9ad9f86/node_modules/tar/dist/esm/path-reservat"
+      }
+    },
+    {
+      "name": "tar/dist/esm/pax.js",
+      "aSize": 5352,
+      "bSize": 5352,
+      "aSha": "4c47fb3d31822297",
+      "bSha": "57afc79b5fa20b0e",
+      "equalAfterCommitSwap": true,
+      "firstDiff": {
+        "at": 5275,
+        "a": "}\n    return set;\n};//# sourceMappingURL=https://main.vscode-cdn.net/sourcemaps/8fd71c859bd6b4d9af9158c325b82e5314623b61/node_modules/tar/dist/esm/pax.js.map",
+        "b": "}\n    return set;\n};//# sourceMappingURL=https://main.vscode-cdn.net/sourcemaps/4066665a18de0a0afaa99526dbd4409bd9ad9f86/node_modules/tar/dist/esm/pax.js.map"
+      }
+    },
+    {
+      "name": "tar/dist/esm/process-umask.js",
+      "aSize": 261,
+      "bSize": 261,
+      "aSha": "20ff869e866dfd2d",
+      "bSha": "15b43f4df590688e",
+      "equalAfterCommitSwap": true,
+      "firstDiff": {
+        "at": 174,
+        "a": " => process.umask();//# sourceMappingURL=https://main.vscode-cdn.net/sourcemaps/8fd71c859bd6b4d9af9158c325b82e5314623b61/node_modules/tar/dist/esm/process-umask",
+        "b": " => process.umask();//# sourceMappingURL=https://main.vscode-cdn.net/sourcemaps/4066665a18de0a0afaa99526dbd4409bd9ad9f86/node_modules/tar/dist/esm/process-umask"
+      }
+    },
+    {
+      "name": "tar/dist/esm/read-entry.js",
+      "aSize": 4216,
+      "bSize": 4216,
+      "aSha": "0f1515bd85b21597",
+      "bSha": "70871a62325717ac",
+      "equalAfterCommitSwap": true,
+      "firstDiff": {
+        "at": 4132,
+        "a": "       })));\n    }\n}//# sourceMappingURL=https://main.vscode-cdn.net/sourcemaps/8fd71c859bd6b4d9af9158c325b82e5314623b61/node_modules/tar/dist/esm/read-entry.js",
+        "b": "       })));\n    }\n}//# sourceMappingURL=https://main.vscode-cdn.net/sourcemaps/4066665a18de0a0afaa99526dbd4409bd9ad9f86/node_modules/tar/dist/esm/read-entry.js"
+      }
+    },
+    {
+      "name": "tar/dist/esm/replace.js",
+      "aSize": 7171,
+      "bSize": 7171,
+      "aSha": "02cc5998c3579051",
+      "bSha": "cf1f8df73adeb41d",
+      "equalAfterCommitSwap": true,
+      "firstDiff": {
+        "at": 7090,
+        "a": "replace');\n    }\n});//# sourceMappingURL=https://main.vscode-cdn.net/sourcemaps/8fd71c859bd6b4d9af9158c325b82e5314623b61/node_modules/tar/dist/esm/replace.js.ma",
+        "b": "replace');\n    }\n});//# sourceMappingURL=https://main.vscode-cdn.net/sourcemaps/4066665a18de0a0afaa99526dbd4409bd9ad9f86/node_modules/tar/dist/esm/replace.js.ma"
+      }
+    },
+    {
+      "name": "tar/dist/esm/strip-absolute-path.js",
+      "aSize": 1165,
+      "bSize": 1165,
+      "aSha": "5c88624fd107a87c",
+      "bSha": "fe0fea3ca85b1e5e",
+      "equalAfterCommitSwap": true,
+      "firstDiff": {
+        "at": 1072,
+        "a": "return [r, path];\n};//# sourceMappingURL=https://main.vscode-cdn.net/sourcemaps/8fd71c859bd6b4d9af9158c325b82e5314623b61/node_modules/tar/dist/esm/strip-absolut",
+        "b": "return [r, path];\n};//# sourceMappingURL=https://main.vscode-cdn.net/sourcemaps/4066665a18de0a0afaa99526dbd4409bd9ad9f86/node_modules/tar/dist/esm/strip-absolut"
+      }
+    },
+    {
+      "name": "tar/dist/esm/strip-trailing-slashes.js",
+      "aSize": 594,
+      "bSize": 594,
+      "aSha": "d38e32d578b6b7d6",
+      "bSha": "aec4cda6daa50528",
+      "equalAfterCommitSwap": true,
+      "firstDiff": {
+        "at": 498,
+        "a": "0, slashesStart);\n};//# sourceMappingURL=https://main.vscode-cdn.net/sourcemaps/8fd71c859bd6b4d9af9158c325b82e5314623b61/node_modules/tar/dist/esm/strip-trailin",
+        "b": "0, slashesStart);\n};//# sourceMappingURL=https://main.vscode-cdn.net/sourcemaps/4066665a18de0a0afaa99526dbd4409bd9ad9f86/node_modules/tar/dist/esm/strip-trailin"
+      }
+    },
+    {
+      "name": "tar/dist/esm/symlink-error.js",
+      "aSize": 495,
+      "bSize": 495,
+      "aSha": "3077908e467dd3b5",
+      "bSha": "75c3f00a82c9bda9",
+      "equalAfterCommitSwap": true,
+      "firstDiff": {
+        "at": 408,
+        "a": "mlinkError';\n    }\n}//# sourceMappingURL=https://main.vscode-cdn.net/sourcemaps/8fd71c859bd6b4d9af9158c325b82e5314623b61/node_modules/tar/dist/esm/symlink-error",
+        "b": "mlinkError';\n    }\n}//# sourceMappingURL=https://main.vscode-cdn.net/sourcemaps/4066665a18de0a0afaa99526dbd4409bd9ad9f86/node_modules/tar/dist/esm/symlink-error"
+      }
+    },
+    {
+      "name": "tar/dist/esm/types.js",
+      "aSize": 1776,
+      "bSize": 1776,
+      "aSha": "d5ec7d13c90d8efd",
+      "bSha": "d76e474d87766ef6",
+      "equalAfterCommitSwap": true,
+      "firstDiff": {
+        "at": 1697,
+        "a": "=> [kv[1], kv[0]]));//# sourceMappingURL=https://main.vscode-cdn.net/sourcemaps/8fd71c859bd6b4d9af9158c325b82e5314623b61/node_modules/tar/dist/esm/types.js.map",
+        "b": "=> [kv[1], kv[0]]));//# sourceMappingURL=https://main.vscode-cdn.net/sourcemaps/4066665a18de0a0afaa99526dbd4409bd9ad9f86/node_modules/tar/dist/esm/types.js.map"
+      }
+    },
+    {
+      "name": "tar/dist/esm/unpack.js",
+      "aSize": 33199,
+      "bSize": 33199,
+      "aSha": "efaf28cacadbb571",
+      "bSha": "a526c4dc8d15d016",
+      "equalAfterCommitSwap": true
+    },
+    {
+      "name": "tar/dist/esm/update.js",
+      "aSize": 1111,
+      "bSize": 1111,
+      "aSha": "7ae93439fc1a386e",
+      "bSha": "7b7c461f21a76d65",
+      "equalAfterCommitSwap": true,
+      "firstDiff": {
+        "at": 1031,
+        "a": "*/\n            );\n};//# sourceMappingURL=https://main.vscode-cdn.net/sourcemaps/8fd71c859bd6b4d9af9158c325b82e5314623b61/node_modules/tar/dist/esm/update.js.map",
+        "b": "*/\n            );\n};//# sourceMappingURL=https://main.vscode-cdn.net/sourcemaps/4066665a18de0a0afaa99526dbd4409bd9ad9f86/node_modules/tar/dist/esm/update.js.map"
+      }
+    },
+    {
+      "name": "tar/dist/esm/warn-method.js",
+      "aSize": 900,
+      "bSize": 900,
+      "aSha": "21665683a641c63e",
+      "bSha": "118c5789ff57bd82",
+      "equalAfterCommitSwap": true,
+      "firstDiff": {
+        "at": 815,
+        "a": "`), data));\n    }\n};//# sourceMappingURL=https://main.vscode-cdn.net/sourcemaps/8fd71c859bd6b4d9af9158c325b82e5314623b61/node_modules/tar/dist/esm/warn-method.j",
+        "b": "`), data));\n    }\n};//# sourceMappingURL=https://main.vscode-cdn.net/sourcemaps/4066665a18de0a0afaa99526dbd4409bd9ad9f86/node_modules/tar/dist/esm/warn-method.j"
+      }
+    },
+    {
+      "name": "tar/dist/esm/winchars.js",
+      "aSize": 664,
+      "bSize": 664,
+      "aSha": "4c9074fd58393c7c",
+      "bSha": "bb461c61adb351ec",
+      "equalAfterCommitSwap": true,
+      "firstDiff": {
+        "at": 582,
+        "a": "n(toRaw.get(c)), s);//# sourceMappingURL=https://main.vscode-cdn.net/sourcemaps/8fd71c859bd6b4d9af9158c325b82e5314623b61/node_modules/tar/dist/esm/winchars.js.m",
+        "b": "n(toRaw.get(c)), s);//# sourceMappingURL=https://main.vscode-cdn.net/sourcemaps/4066665a18de0a0afaa99526dbd4409bd9ad9f86/node_modules/tar/dist/esm/winchars.js.m"
+      }
+    },
+    {
+      "name": "tar/dist/esm/write-entry.js",
+      "aSize": 22868,
+      "bSize": 22868,
+      "aSha": "dd00f07272003b4e",
+      "bSha": "7861250f8e01e3a5",
+      "equalAfterCommitSwap": true
+    },
+    {
+      "name": "tas-client/dist/tas-client.min.js",
+      "aSize": 13072,
+      "bSize": 13072,
+      "aSha": "0153ca4febba94df",
+      "bSha": "a64d2bf3a1f9c53a",
+      "equalAfterCommitSwap": true,
+      "firstDiff": {
+        "at": 12980,
+        "a": "rimentationService};//# sourceMappingURL=https://main.vscode-cdn.net/sourcemaps/8fd71c859bd6b4d9af9158c325b82e5314623b61/node_modules/tas-client/dist/tas-client",
+        "b": "rimentationService};//# sourceMappingURL=https://main.vscode-cdn.net/sourcemaps/4066665a18de0a0afaa99526dbd4409bd9ad9f86/node_modules/tas-client/dist/tas-client"
+      }
+    },
+    {
+      "name": "vscode-regexpp/index.js",
+      "aSize": 77025,
+      "bSize": 77025,
+      "aSha": "e3cc526bdc6229ea",
+      "bSha": "0d15b6b2157fe4c4",
+      "equalAfterCommitSwap": true
+    },
+    {
+      "name": "vscode-textmate/release/main.js",
+      "aSize": 61358,
+      "bSize": 61358,
+      "aSha": "03db4d51bfabd6db",
+      "bSha": "a686436c8480480a",
+      "equalAfterCommitSwap": true
+    }
+  ],
+  "changedCount": 185,
+  "notExplainedByCommit": []
+}
