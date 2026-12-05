@@ -129,6 +129,9 @@ records/take-in/1.147.0-1/verdict.md（合格・条件付き・不合格）
 | claude-code | 統合ターミナルの `claude` が IDE に接続する。選択範囲が共有される。差分が差分ビューで開き、採否できる。診断（`mcp__ide__getDiagnostics`）が問題パネルの内容を返す | 手 |
 | languages | TS の補完とエラー、Python（basedpyright）の診断、HTML/CSS/JSON の補完、CSV の検査、.env の補完、sh の ShellCheck の警告、PowerShell 7 のセッション | 自（診断が問題パネルに出ることで見る） |
 | absence | 有効な削除の単位の `checks`（[03](03-removal-design.md) の7節の3） | 自 |
+| recent-projects | 自作の版（`--mode built`）で、組み込みの拡張に入っている。フォルダーを開いた窓で画面（webview）が開かず、画面の部品（`dist/panel.js`）が読まれない（2026-12-06） | 自 |
+| empty | 空の窓で起動する（台本の `--empty-window`。`--mode built` 専用）。フォルダーが無く、拡張が起き、「最近のプロジェクト」の画面がちょうど1つ開き、窓のタイトルが「最近のプロジェクト - Sukuna」、表示が日本語。台本の環境は最近の一覧が空なので、見出しと案内だけが出る。誤りの基準は、フォルダーを開く起動とは別に作る。版の関門では、空の窓の起動で外向き通信の監査を1回行う | 自 |
+| empty | 最近の一覧が空でないときに5件と「すべて表示（N）」が出る、押すとその窓で開く、場所の無い項目で「パスが存在しません」が出る | 手 |
 
 Claude Code の項目は、裁定の「実機の動作で判断する」に当たる。Claude Code の公式文書が挙げる機能（パネル、差分、選択範囲、診断、`.lock` による CLI の接続）[一次] https://code.claude.com/docs/en/vs-code に沿う。
 

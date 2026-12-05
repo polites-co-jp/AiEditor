@@ -116,7 +116,7 @@
 | `telemetry.telemetryLevel` | `off` | テレメトリ（B-1 の補い） | — |
 | `chat.disableAIFeatures` | `true` | C-1 まで本家の AI を眠らせる [一次] https://code.visualstudio.com/docs/agents/reference/ai-settings | C-1 の後（設定が無くなる） |
 | `breadcrumbs.enabled` | `false` | C-7 まで隠す | C-7 の後 |
-| `workbench.startupEditor` | `none` | 歓迎画面を出さない | B-2 の後に要否を見る |
+| `workbench.startupEditor` | `none` | 歓迎画面を出さない | B-2 で設定ごと消え、`apply.mjs` が写す mydist から外している（効き目は無い）。起動の時の画面は 9節の `recent-projects` が受け持つ（2026-12-05） |
 | `workbench.enableExperiments` | `false` | 実験 | B-2 の後に要否を見る |
 | `extensions.autoUpdate` / `extensions.autoCheckUpdates` | `"off"` / `false` | 拡張の更新は台帳で行う。1.146.0 の `extensions.autoUpdate` は文字列（`on`/`off`）（`tasks/2026-11-13-p1-ledger-mydist-decisions/doc-corrections.md` の2） | — |
 | `update.mode` | `none` | 本体の更新は自分で行う | — |
@@ -143,7 +143,7 @@
 ### 6.3 その他
 
 - `package.json` の `name` は `mydist`、`publisher` は `vscode` 以外の自分の名前（`sukuna`。2026-11-18 に仮の `shuko` から改名）。
-- `notion-sync` は別の組み込み拡張（[05](05-settings-sync.md)）。
+- `notion-sync`（[05](05-settings-sync.md)）と `recent-projects`（9節）は別の組み込み拡張。
 
 ## 7. 日本語化
 
@@ -151,7 +151,7 @@
 - 裁定（2026-11-17）: 未訳の部分を英語のまま残さず、日本語にする。前の裁定（2026-11-12「未訳の部分が英語になるのを受け入れる。目立つなら改めて諮る」）を改めた。
 - 2026-11-17 の状態（リーダーが読んで確かめた）: Open VSX の `MS-CEINTL.vscode-language-pack-ja` 1.131.0（engines ^1.131.0）を入れ、`languagepacks.json` に登録されて効いている。本体 1.146.0 の文言 12,355 件のうち約 650 件が英語のまま（1.132〜1.146 で増えた文言）。Open VSX の最新は 1.131.0 で、本体より古い。
 - 作り方（2026-11-17。詳細は `tasks/2026-11-17-l10n-ja/l10n-design.md`）:
-  1. **入れ方**: 自前の組み込みの拡張 `sukuna.language-pack-ja`（`extensions-src/language-pack-ja/`）にし、mydist・notion-sync と同じく `apply.mjs` が本体の `extensions/` に写す。`contributes.localizations` の `ja` に、本体（`vscode`）と組み込みの拡張ごとの訳の束を並べる。組み込みの拡張も言語パックの一覧（`languagepacks.json`）に載り、`extensions.allowed` には止められない（本家 1.146.0 の `languagePacks.ts`・`extensionsScannerService.ts`。notion-sync が前例）。
+  1. **入れ方**: 自前の組み込みの拡張 `sukuna.language-pack-ja`（`extensions-src/language-pack-ja/`）にし、mydist・notion-sync・recent-projects と同じく `apply.mjs` が本体の `extensions/` に写す。`contributes.localizations` の `ja` に、本体（`vscode`）と組み込みの拡張ごとの訳の束を並べる。組み込みの拡張も言語パックの一覧（`languagepacks.json`）に載り、`extensions.allowed` には止められない（本家 1.146.0 の `languagePacks.ts`・`extensionsScannerService.ts`。notion-sync が前例）。
   2. **Open VSX のパックとは置き換える**: 同じ翻訳の ID は後から読んだ拡張が勝ち、読む順は組み込みが先・ユーザーの拡張が後なので、`MS-CEINTL.vscode-language-pack-ja` が入ったままだと古い訳に戻る。台帳と `extensions.allowed` から外し、入れ替えのときに入っている拡張も外す（外す許可は Team に依頼。`tasks/2026-11-17-l10n-ja/permission-requests.md`）。
   3. **訳の元**（`sources.json`。先に書いた元が勝つ）: vscode-loc（MIT）の PR #2450（Microsoft の自動の書き出し、head `e0407b9e`、2026-10-23。未マージ）→ vscode-loc の main → Open VSX の 1.131.0。commit を40桁で、ファイルごとの SHA-256 も固定する。取得は `scripts/l10n-ja.mjs fetch`（置き場所は `<buildRoot>\cache\l10n\`）。
   4. **足した訳**（`added/<本体の版>.json`）: 公式の訳に無い文言と、公式の訳が英語のままの文言（上書き）を、鍵（`core.<moduleId>.<key>`・`extensions.<ID>.package|bundle.<key>`）で引ける形で置く。値は `{ en, ja }` で、`en` が今の英語と違えば作り直しが止まる。訳語は公式の訳の言い回しにそろえる。
@@ -180,3 +180,16 @@
 
 - 以後、その拡張は台帳のほかの拡張と同じく、毎週の検知と取り込みの対象になる（[06](06-update-watch-and-take-in.md)）。
 - 外すときも同じ窓口で頼む。課が台帳と `extensions.allowed` から外し、本体を作り直して入れ替え、入っている拡張を消す。
+
+## 9. 自前の組み込み拡張 `recent-projects`
+
+裁定（2026-12-05、起動時の「最近のプロジェクト」の一覧。2026-12-06、読み込みの時期）: フォルダーもワークスペースも開かずに起動した窓（空の窓）で、エディタの領域に「最近のプロジェクト」の一覧を出し、押すとその窓で開く。本家の歓迎画面（`contrib/welcomeGettingStarted`。[03](03-removal-design.md) の B-2 で消した）は戻さず、自前の組み込み拡張 `sukuna.recent-projects`（`extensions-src/recent-projects/`）で一覧の部分だけを作る。作りの細目は `tasks/2026-12-05-recent-projects/design-notes.md`。
+
+- **出す時**: 空の窓（`workspaceFile` も `workspaceFolders` も無い。本家の `WorkbenchState.EMPTY`）で、開いているエディタ（タブ）が無いとき、起動の後に webview の画面「最近のプロジェクト」を開く。フォルダー・ワークスペースを開いた窓では出さない。コマンド「最近のプロジェクトを表示」（`recentProjects.show`）でいつでも開ける。
+- **中身**: 本家の「最近使用した項目を開く」（`workbench.action.openRecent`）と同じ一覧のうち、フォルダーとワークスペース。新しい順に、名前（フォルダー名、ワークスペースは「<名前> (ワークスペース)」）と場所（親のパス）を出す。初めは上から5件と「すべて表示（N）」（N は全件の数）。押すと同じ画面の中で全件に広げる（本家の選択の窓はファイルも混ぜて出すので使わない）。一覧が空のときも画面を開き、案内を出す。
+- **一覧の取り方**: 本体の内部のコマンド `_workbench.getRecentlyOpened`（`IWorkspacesService.getRecentlyOpened()` をそのまま返す）[一次] 本家 1.146.0 の `src/vs/workbench/browser/actions/workspaceCommands.ts` の 317〜321 行。公開の API に最近の一覧を読むものは無い。内部のコマンドなので、本家が名前や形を変えると読めなくなる（画面に読めなかった旨と「ファイル > 最近使用した項目を開く」の案内を出す）。毎週の取り込みのスモークで画面を見る。
+- **開き方**: 公開のコマンド `vscode.openFolder`（`forceReuseWindow: true`。同じファイルの 166〜227 行）で、その窓に開く。場所が無いときは、本体の主プロセスが本家と同じ知らせ（「パスが存在しません」）を出し、最近の一覧から外す（`src/vs/platform/windows/electron-main/windowsMainService.ts` の `doExtractPathsFromAPI`・`doResolveFilePath`）。外すのを本体が待たないので、拡張は1秒待ってから一覧を読み直す。
+- **通信と表示**: 外への通信は持たない。画面は外のものを何も読まない（CSP は `default-src 'none'`、スタイルとスクリプトは nonce つきのインラインだけ）。色はテーマの `--vscode-*` の変数だけ。表示の文字はすべて日本語の直書きで、翻訳の束は notion-sync と同じく空の束を置く（7節、`extensions-src/notion-sync/README.md`）。画面の状態は保存しない（次の起動で空のタブが残らない）。
+- **読み込みの時期**（裁定 2026-12-06）: 本家 1.146.0 には空の窓でだけ起こす activationEvents が無い（`src/vs/workbench/services/extensions/common/extensionsRegistry.ts` の一覧）。このため `onStartupFinished` で起き、入口（`dist/extension.js`、約 2.7 KB）でコマンドの登録と空の窓の判断だけをする。画面の部品（`dist/panel.js`）は、画面を出すときにだけ読む。フォルダーを開いた窓で読まれるのは入口だけ（`build.mjs` が、入口に画面の部品が入っていないことと大きさを確かめる）。メモリの増え方は版の関門の計測で見る。
+- **ビルド**: notion-sync と同じく、ビルドリポジトリ側で先にビルドして `dist/` を作り、`apply.mjs` が `extensions/recent-projects/` に写す（[02](02-repository-and-build.md) の4.1）。実行時の依存は無い。
+- **限り**: 前の作業で何も開いていなかった空の窓が `window.restoreWindows` で戻ったときも出る（拡張からは新しい空の窓と区別できない。リーダーの判断で受け入れた。2026-12-06）。前の作業の無題のファイルが戻る空の窓では、エディタの復元より先に判断すると、戻ったファイルの前に画面が開く恐れがある（裁定 2026-12-06 で受け入れた）。

@@ -32,6 +32,7 @@
   extensions-src/
     mydist/                       自前の組み込み拡張（宣言だけ。04 の6節）
     notion-sync/                  自前の組み込み拡張（05）。ここでビルドして dist/ を作る
+    recent-projects/              自前の組み込み拡張（04 の9節。2026-12-05）。ここでビルドして dist/ を作る
     language-pack-ja/             自前の組み込みの日本語パック（04 の7節。2026-11-17）
   extensions.lock.json            同梱する第三者の拡張の台帳（04）
   scripts/                        Node.js（.mjs）と PowerShell（.ps1）
@@ -110,7 +111,7 @@
 `scripts/build.mjs <tag>` が次を順に行い、どこで止まったかを `records/builds/<label>.json` に書く。
 
 1. 作業ツリーの用意（`prepare.mjs`）: 常設の clone で `git fetch --tags`、`git worktree add <buildRoot>\wt\<tag> <tag>`。`upstream.json` の SHA と一致するかを確かめる。
-2. 適用（`apply.mjs`）: product.json の上書き → 削除の単位を番号の順に（[03](03-removal-design.md) の5節） → `patches/` → `assets/` の写し → 自前の組み込み拡張を `extensions/mydist`・`extensions/notion-sync` に写す。単位ごとに、作業ツリーで `ops` と `edits` の2つのコミットにする（戻す・調べるときの区切り。[03](03-removal-design.md) の5.1）。
+2. 適用（`apply.mjs`）: product.json の上書き → 削除の単位を番号の順に（[03](03-removal-design.md) の5節） → `patches/` → `assets/` の写し → 自前の組み込み拡張を `extensions/mydist`・`extensions/notion-sync`・`extensions/recent-projects`・`extensions/language-pack-ja` に写す。単位ごとに、作業ツリーで `ops` と `edits` の2つのコミットにする（戻す・調べるときの区切り。[03](03-removal-design.md) の5.1）。
 3. 適用後の検査: [03](03-removal-design.md) の6節と [06](06-update-watch-and-take-in.md) の4節。結果は `records/take-in/<label>/checks.json`。
 4. 依存の導入: 本家のタグの手順に従う。1.146.0 は pnpm 12.16.0（`packageManager`）で、Phase 1 で確かめた（How-to-Contribute の wiki はまだ `npm install` と書く）。消した拡張の分だけロックファイルが変わる。ロックファイルはパッチにせず、ここで作り直し、差分を記録に残す（[03](03-removal-design.md) の5.4）。
 5. 型検査: `typecheck-client`（Phase 1 で選んだ。1.146.0 で約 20 秒）。コードを消したあとの参照の残りは、ここで見つかる。
@@ -125,6 +126,7 @@
 
 - `mydist` はコードを持たない（`main` なし）。`extensions/mydist/package.json` を置くだけで、`build/lib/extensions.ts` が `extensions/*/package.json` を走査して同梱する見込み [一次] `sources/research-vscode-source.md` の3節（同梱されるかは Phase 2 で確かめる）。
 - `notion-sync` はコードを持つ。本家のコンパイルの一覧（`build/gulpfile.extensions.ts` の `compilations`）に足すと本家のファイルへのパッチが増えるので、**ビルドリポジトリ側で先にビルドして `dist/extension.js` にまとめ、できあがったものを写す**。依存は MIT などの許諾の緩いものに限り、表示を残す。バンドルに入れる依存も `package.json` では `devDependencies` に書く。`dependencies` に書くと、本家の gulp（`build/lib/extensions.ts` の `fromLocalNormal`）が「本番の依存がある」として止める（1.146.0 で確かめた。2026-11-14）。
+- `recent-projects` もコードを持つので、notion-sync と同じく先にビルドして写す。`dist/` は2つに分ける: どの窓でも読まれる入口 `dist/extension.js`（小さく保つ）と、画面を出すときにだけ読む `dist/panel.js`。依存は無い（[04](04-bundled-extensions.md) の9節）。
 
 ## 5. Windows のビルド環境
 

@@ -6,7 +6,7 @@
 - 本体: 本家のソースにある機能をそのまま残す。
 - 組込: 本家の組み込み拡張（`extensions/<名前>`）で実現する。
 - 同梱: 台帳で固定した第三者の拡張で実現する。
-- 自前: 自前の組み込み拡張（`mydist`・`notion-sync`）で実現する。
+- 自前: 自前の組み込み拡張（`mydist`・`notion-sync`・`recent-projects`）で実現する。
 - 設定: 既定の設定（`mydist` の `configurationDefaults`）で決める。
 - 削除 A/B/C-n: [03](03-removal-design.md) の削除の単位の番号。
 
@@ -51,6 +51,7 @@
 |---|---|---|---|
 | 既定の設定・キー割り当て・テーマの固定 | 自前 | `mydist` | [04](04-bundled-extensions.md) の6節 |
 | Notion との設定の同期 | 自前 | `notion-sync` | [05](05-settings-sync.md) |
+| 起動時の「最近のプロジェクト」の一覧（空の窓で、フォルダーとワークスペースを新しい順に出し、押すとその窓で開く） | 自前 | `recent-projects` | [04](04-bundled-extensions.md) の9節（裁定 2026-12-05） |
 | 同梱拡張の台帳と検証の道具 | ビルドリポジトリ | `extensions.lock.json`、`scripts/lock-*.mjs` | [04](04-bundled-extensions.md) |
 | 更新の検知と ToDo の書き込み | ビルドリポジトリ | `tools/watch/` | [06](06-update-watch-and-take-in.md) |
 | 取り込みと判定 | ビルドリポジトリ | `scripts/take-in.mjs`、`TAKE-IN.md` | [06](06-update-watch-and-take-in.md) |
@@ -65,7 +66,7 @@
 |---|---|---|---|
 | 本家の AI（Copilot・チャット・インラインチャット・MCP・エージェント・音声） | A-1、C-1 | `extensions/copilot`、`contrib/chat`、`contrib/inlineChat`、`contrib/mcp`、`contrib/agentsVoice`、`platform/agentHost`、`services/agentHost`、`services/chat`、`api/browser/mainThreadChat*`・`mainThreadLanguageModel*`・`mainThreadMcp.ts`、product.json の `defaultChatAgent` などのキー、AI の SDK の依存 | あり |
 | テレメトリ | B-1 | `platform/telemetry` の送信部品（`1dsAppender.ts` 3本）を何もしない実装に差し替える。`contrib/telemetry`、`contrib/editTelemetry`、`contrib/bracketPairColorizer2Telemetry`、依存 `@microsoft/1ds-core-js`・`@microsoft/1ds-post-js` | あり |
-| 実験・調査・歓迎画面・課題報告（不要な外部通信） | B-2、B-3 | `services/assignment`（実験）、`contrib/surveys`、`contrib/welcomeGettingStarted`、`contrib/welcomeWalkthrough`、`contrib/welcomeOnboarding`、`contrib/onboarding`、`contrib/issue`、`contrib/share` | あり（外部通信として）。歓迎画面は通信を伴うかを Phase 0 の棚卸しで確かめる |
+| 実験・調査・歓迎画面・課題報告（不要な外部通信） | B-2、B-3 | `services/assignment`（実験）、`contrib/surveys`、`contrib/welcomeGettingStarted`、`contrib/welcomeWalkthrough`、`contrib/welcomeOnboarding`、`contrib/onboarding`、`contrib/issue`、`contrib/share` | あり（外部通信として）。歓迎画面は通信を伴うかを Phase 0 の棚卸しで確かめる。歓迎画面のうち「最近のプロジェクト」の一覧だけは、自前の `recent-projects` で足した（2節。裁定 2026-12-05。B-2 はそのまま） |
 | 拡張の追加インストール（ギャラリー・おすすめ・拡張のビュー） | 設定、C-5 | product.json に `extensionsGallery` を書かない（1.146.0 の OSS 版には元から無い）、`mydist` の既定で自動更新と更新の確認を切り、`extensions.allowed` に台帳の拡張だけを載せる、`contrib/extensions` の画面（動作中の拡張の一覧は残す）、`extensionGalleryService`、`extensionRecommendations`、`extensionTipsService` | あり |
 | デバッガ | A-3、C-2 | product.json の `builtInExtensions`（js-debug 系3件）、`extensions/debug-auto-launch`、`extensions/debug-server-ready`、`contrib/debug`、拡張 API の `vscode.debug` の実装 | あり |
 | リモート開発 | A-5、C-3 | `extensions/tunnel-forwarding`、`contrib/remote`、`contrib/remoteTunnel`、`services/tunnel`、`platform/remoteTunnel`、サーバー（reh）のビルドタスク | あり |
