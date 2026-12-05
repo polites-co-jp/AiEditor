@@ -16,6 +16,7 @@ import { buildUserSettings, defaultExtensionIds, findVsix, fingerprint, formatAr
 import { COMPLETION_POSITIONS, EXPECTED_CHANGES, createWorkspace, diffFixtures, fixtureFiles, minimalPdf } from './smoke/lib/fixtures.mjs';
 import {
   KEEP_MARK, sameProc, countStatuses, dailyArgvChanged, dailyArgvState, dailyWatchTargets, exitCodeFor, findRg, formatMarkdown, groupErrors, historyHas, mergeBaseline, parseArgs, pruneRuns, uniqueErrors,
+  RECENT_PROJECTS_FILES, recentProjectsMissingFiles, recentProjectsLogState, panelTitleState, windowTitles, USAGE,
 } from './smoke/lib/run.mjs';
 
 import { NEW_DEFAULT } from './build/root.mjs';
@@ -496,6 +497,83 @@ test('parseArgs: 値つき・旗・誤りの検出', () => {
   assert.throws(() => parseArgs(['--build']), /値が要る/);
   assert.throws(() => parseArgs(['--timeout', 'abc']), /数でない/);
   assert.throws(() => parseArgs(['positional']), /知らない/);
+});
+
+// ---- 空の窓の起動（--empty-window。2026-12-05 の裁定。既定の動き=フォルダーを開く は変えない）----
+test('parseArgs: --empty-window は旗。既定は false で、ほかの既定は変わらない', () => {
+  assert.equal(parseArgs([]).emptyWindow, false);
+  assert.equal(parseArgs(['--empty-window']).emptyWindow, true);
+  const o = parseArgs(['--empty-window', '--mode', 'built', '--label', 'e']);
+  assert.equal(o.emptyWindow, true);
+  assert.equal(o.mode, 'built');
+  assert.deepEqual(o.groups, ['base', 'claude-code', 'languages']); // 組は run.mjs の中で空の窓用に無視する。引数の既定は変えない
+  assert.throws(() => parseArgs(['--empty-window=1']), /知らない/);
+});
+test('USAGE: --empty-window の説明がある', () => assert.match(USAGE, /--empty-window/));
+
+test('recentProjectsLogState: exthost.log の起動の行と、翻訳の束の誤りを見つける。他の拡張の行には反応しない', () => {
+  assert.deepEqual(recentProjectsLogState(''), { activated: false, bundleMissing: false });
+  assert.deepEqual(recentProjectsLogState(undefined), { activated: false, bundleMissing: false });
+  const act = '2026-12-05 10:00:00.000 [info] ExtensionService#_doActivateExtension sukuna.recent-projects, startup: false, activationEvent: \'onView:x\'';
+  assert.deepEqual(recentProjectsLogState(act), { activated: true, bundleMissing: false });
+  const bad = '[error] No bundle location found for extension sukuna.recent-projects';
+  assert.deepEqual(recentProjectsLogState(bad), { activated: false, bundleMissing: true });
+  assert.equal(recentProjectsLogState('_doActivateExtension sukuna.notion-sync').activated, false);
+  assert.equal(recentProjectsLogState('_doActivateExtension sukuna.recent-projects-other').activated, false); // 名前の前方一致で当てない
+  assert.equal(recentProjectsLogState('_doActivateExtension SUKUNA.Recent-Projects').activated, true); // 大文字小文字を問わない
+});
+
+test('panelTitleState: 「最近のプロジェクト - <nameShort>」を見分ける。開発用の前置き・別の製品名・フォルダーの窓は違う', () => {
+  assert.deepEqual(panelTitleState(['最近のプロジェクト - Sukuna'], 'Sukuna'), { hasPanelTitle: true, mentionsPanel: true });
+  assert.equal(panelTitleState(['[Extension Development Host] 最近のプロジェクト - Sukuna'], 'Sukuna').hasPanelTitle, true);
+  assert.deepEqual(panelTitleState(['ws - Sukuna'], 'Sukuna'), { hasPanelTitle: false, mentionsPanel: false });
+  assert.deepEqual(panelTitleState(['最近のプロジェクト - Other'], 'Sukuna'), { hasPanelTitle: false, mentionsPanel: true });
+  assert.deepEqual(panelTitleState(undefined, 'Sukuna'), { hasPanelTitle: false, mentionsPanel: false });
+});
+test('windowTitles: PID が無ければ空の配列。起動していない PID でも落ちない', () => {
+  assert.deepEqual(windowTitles([]), []);
+  assert.deepEqual(windowTitles(undefined), []);
+  assert.deepEqual(windowTitles([-1, 'x', 0]), []);
+  assert.ok(Array.isArray(windowTitles([4294967]))); // 無いプロセス
+});
+
+test('recentProjectsMissingFiles: 3つのファイルがそろえば空。無いものを名前で返す', () => {
+  const d = tmp();
+  try {
+    assert.deepEqual(recentProjectsMissingFiles(d), RECENT_PROJECTS_FILES);
+    const base = join(d, 'extensions', 'recent-projects');
+    mkdirSync(join(base, 'dist', 'i18n'), { recursive: true });
+    writeFileSync(join(base, 'package.json'), '{}');
+    assert.deepEqual(recentProjectsMissingFiles(d), ['dist/extension.js', 'dist/i18n/sukuna.recent-projects.ja.i18n.json']);
+    writeFileSync(join(base, 'dist', 'extension.js'), '');
+    writeFileSync(join(base, 'dist', 'i18n', 'sukuna.recent-projects.ja.i18n.json'), '{}');
+    assert.deepEqual(recentProjectsMissingFiles(d), []);
+  } finally { rmSync(d, { recursive: true, force: true }); }
+});
+
+test('formatMarkdown: empty の組の項目が表になる', () => {
+  const md = formatMarkdown({
+    label: 'e', build: { root: 'r', nameShort: 'S', version: '1', commit: 'abcdefghijkl' }, mode: 'built', startedAt: 't', runDir: 'd',
+    counts: { pass: 1, fail: 0, skip: 0, info: 0 }, errorCounts: {}, errors: [], tree: { count: 1, summary: 'x', leftover: 0 },
+    checks: [{ id: 'empty.panel-opens', group: 'empty', title: '画面が開く', status: 'pass', detail: 'タブ 1' }],
+  });
+  assert.match(md, /## empty/);
+  assert.match(md, /empty\.panel-opens/);
+});
+
+test('probe（試験専用の拡張）: JavaScript として読める。空の窓の項目と recent-projects の項目の id が揃っている', () => {
+  const src = readFileSync(new URL('./smoke/probe/extension.js', import.meta.url), 'utf8');
+  assert.doesNotThrow(() => new vm.Script(`(async () => {${src.replace(/^'use strict';/, '').replace(/require\(/g, 'ignore(')}\n})`));
+  for (const id of ['empty.no-folder', 'empty.activated', 'empty.panel-opens', 'empty.panel-ja', 'empty.panel-loaded', 'ext.recent-projects.listed', 'ext.recent-projects.no-panel', 'ext.recent-projects.panel-not-loaded']) assert.ok(src.includes(`'${id}'`), id);
+  // 空の窓の分岐は cfg.emptyWindow のときだけ。それ以外ではフォルダーの検査（既定の動き）のまま
+  assert.match(src, /else if \(!folders \|\| !folders\.length \|\| !sameFs\(folders\[0\]\.uri\.fsPath, ws\)\) return;/);
+});
+
+test('run.mjs: 既定（--empty-window なし）の起動の引数はフォルダー（wsRoot）が先頭。空の窓のときだけ外す', () => {
+  const src = readFileSync(new URL('./smoke/lib/run.mjs', import.meta.url), 'utf8');
+  assert.equal((src.match(/\.\.\.\(emptyWindow \? \[\] : \[wsRoot\]\)/g) ?? []).length, 2, '本番と --prime の2か所');
+  assert.match(src, /groups: emptyWindow \? \[\] : opts\.groups|const groups = emptyWindow \? \[\] : opts\.groups;/);
+  assert.ok(!/opts\.groups\.includes/.test(src), '組の判定は groups を通す（空の窓で組が走らない）');
 });
 
 test('countStatuses / exitCodeFor: FAIL があれば 1、SKIP と INFO だけなら 0', () => {

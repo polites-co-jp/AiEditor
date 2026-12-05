@@ -418,16 +418,17 @@ function runApply(a) {
     // 5. 自前の組み込み拡張
     const be = { applied: "ok", copied: [], commit: null };
     rec.builtinExtensions = be;
-    for (const name of ["mydist", "notion-sync", "language-pack-ja"]) {
+    for (const name of ["mydist", "notion-sync", "recent-projects", "language-pack-ja"]) {
       const src = path.join(a.extensionsSrc, name);
       if (!fs.existsSync(path.join(src, "package.json"))) {
         // mydist と言語パックは無ければ止める（言語パックを黙って飛ばすと英語のビルドができる。
-        // tasks/2026-11-17-l10n-ja-verify の M1）。notion-sync は無ければ写さずに進む
+        // tasks/2026-11-17-l10n-ja-verify の M1）。notion-sync・recent-projects は無ければ写さずに進む
         if (name === "mydist" || name === "language-pack-ja") throw new StopError("builtinExtensions", name, `${src}/package.json が無い`);
         continue;
       }
-      if (name === "notion-sync" && !fs.existsSync(path.join(src, "dist", "extension.js"))) {
-        warn(`notion-sync の dist/extension.js が無い（ビルドしていない）ので写さない`);
+      // コードを持つ自前の拡張（notion-sync・recent-projects）は、ビルドした dist/extension.js が無ければ写さない
+      if ((name === "notion-sync" || name === "recent-projects") && !fs.existsSync(path.join(src, "dist", "extension.js"))) {
+        warn(`${name} の dist/extension.js が無い（ビルドしていない）ので写さない`);
         continue;
       }
       // 日本語の言語パック（docs/04 の7節）。package.json があるのに訳の束が無ければ止める（写さずに進むと日本語が英語に戻る）。

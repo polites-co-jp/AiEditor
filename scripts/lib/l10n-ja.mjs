@@ -85,7 +85,7 @@ export function countStrings(strings) {
 }
 
 // 文言の表を、場所ごとの平らな一覧にする。{ area: "core"|"package"|"bundle"|"literal", owner: <moduleId か拡張の ID>, key, en }
-//   literal: 自前の組み込み拡張（mydist・notion-sync・language-pack-ja）の package.json に直に書いた表示の文字列
+//   literal: 自前の組み込み拡張（mydist・notion-sync・recent-projects・language-pack-ja）の package.json に直に書いた表示の文字列
 //   （%key% を使わないので言語パックでは訳さない。日本語で書いてあれば訳がある、と数える）。
 export function flattenStrings(strings) {
   const out = [];

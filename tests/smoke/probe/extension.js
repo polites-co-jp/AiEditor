@@ -44,9 +44,11 @@ async function activate() {
   const ws = cfg.ws;
   // 動くのは、試験用のフォルダ（cfg.ws）を開いたウィンドウの1回だけ。newWindow で開いた2つめのウィンドウにも
   // この拡張は読み込まれ、同じ結果ファイルを done:false で上書きしてしまった（検証 2026-11-13）。
+  // 空の窓の起動（--empty-window。2026-12-05）は、フォルダーもワークスペースも開いていない窓の1回だけ動く
   const folders = vscode.workspace.workspaceFolders;
-  if (!folders || !folders.length || !sameFs(folders[0].uri.fsPath, ws)) return;
-  const U = (rel) => vscode.Uri.file(path.join(ws, rel));
+  if (cfg.emptyWindow) { if ((folders && folders.length) || vscode.workspace.workspaceFile) return; }
+  else if (!folders || !folders.length || !sameFs(folders[0].uri.fsPath, ws)) return;
+  const U = (rel) => vscode.Uri.file(path.join(ws || '', rel));
   const result = {
     startedAt: new Date().toISOString(),
     vscodeVersion: vscode.version,
@@ -120,7 +122,71 @@ async function activate() {
       builtin: String(e.extensionPath || e.extensionUri.fsPath).toLowerCase().replace(/\//g, '\\').includes('resources\\app\\extensions'),
     }));
 
+  const RP = 'sukuna.recent-projects';
   try {
+    // ================= recent-projects（2026-12-05。自作のビルドのときだけ cfg.checkRecentProjects） =================
+    // フォルダーを開いた窓: 登録されているが、読み込まれていない（仕様5）。ほかの確認が拡張を起こす前に、最初に見る
+    if (cfg.checkRecentProjects && !cfg.emptyWindow) {
+      await check('ext.recent-projects.listed', 'base', '組み込み拡張 recent-projects が登録されている', () => {
+        const x = vscode.extensions.getExtension(RP);
+        if (!x) return fail(`${RP} が無い`);
+        const p = String(x.extensionPath).toLowerCase().replace(/\//g, '\\');
+        return p.endsWith('resources\\app\\extensions\\recent-projects') ? x.extensionPath : fail(`組み込みの場所でない: ${x.extensionPath}`);
+      });
+      // 裁定 2026-12-06: onStartupFinished で起動するので、フォルダーを開いた窓でも入口は読まれる（isActive が true でよい）。
+      // 読まれてはいけないのは画面（webview のタブ）と、画面の部品（dist/panel.js）
+      await check('ext.recent-projects.no-panel', 'base', 'フォルダーを開いた窓で「最近のプロジェクト」の画面（webview のタブ）が開かない', async () => {
+        const x = vscode.extensions.getExtension(RP);
+        if (!x) return fail(`${RP} が無い`);
+        await waitFor(() => x.isActive, 20000, 500); // 入口が動いたあとの様子を見る（動かなければ画面も出ない）
+        await sleep(5000);
+        const tabs = vscode.window.tabGroups.all.flatMap((g) => g.tabs).filter((t) => t.input instanceof vscode.TabInputWebview && /最近のプロジェクト/.test(t.label));
+        return tabs.length ? fail(`タブが ${tabs.length} 個ある（${tabs[0].label}）`) : `タブなし（入口 isActive = ${x.isActive}）`;
+      });
+      await check('ext.recent-projects.panel-not-loaded', 'base', '画面の部品（dist/panel.js）が読み込まれていない（拡張ホストの require.cache で見る）', () => {
+        const keys = Object.keys(require.cache || {}).map((k) => k.toLowerCase().replace(/\//g, '\\'));
+        const entry = keys.some((k) => /recent-projects\\dist\\extension\.js$/.test(k));
+        const panel = keys.some((k) => /recent-projects\\dist\\panel\.js$/.test(k));
+        if (panel) return fail('dist/panel.js が読み込まれている');
+        if (!entry) return skip('入口（dist/extension.js）も require.cache に見えない（見方が効かない可能性。判断に使わない）');
+        return '入口は読まれ、panel.js は読まれていない';
+      });
+    }
+    // 空の窓
+    if (cfg.emptyWindow) {
+      await check('empty.no-folder', 'empty', '空の窓である（workspaceFolders・workspaceFile が無い）', () => {
+        const f = vscode.workspace.workspaceFolders;
+        if (f && f.length) return fail(`フォルダーがある: ${f[0].uri.fsPath}`);
+        return vscode.workspace.workspaceFile ? fail('workspaceFile がある') : 'フォルダーなし';
+      });
+      await check('empty.activated', 'empty', '空の窓で recent-projects が読み込まれる（isActive）', async () => {
+        const x = vscode.extensions.getExtension(RP);
+        if (!x) return fail(`${RP} が無い`);
+        return (await waitFor(() => x.isActive, 30000, 500)) ? 'isActive = true' : fail('30 秒待っても isActive にならない');
+      }, 60000);
+      const panelTabs = () => vscode.window.tabGroups.all.flatMap((g) => g.tabs).filter((t) => t.input instanceof vscode.TabInputWebview && /最近のプロジェクト/.test(t.label));
+      await check('empty.panel-opens', 'empty', '「最近のプロジェクト」の画面（webview のタブ）が1つ開く', async () => {
+        const ok = await waitFor(() => panelTabs().length > 0, 30000, 500);
+        if (!ok) {
+          const all = vscode.window.tabGroups.all.flatMap((g) => g.tabs).map((t) => `${t.input && t.input.constructor ? t.input.constructor.name : '?'}:${t.label}`);
+          return fail(`30 秒待ってもタブが無い。今のタブ: ${JSON.stringify(all)}`);
+        }
+        await sleep(2000); // 遅れて2つめが開く作りを見逃さない
+        const n = panelTabs().length;
+        return n === 1 ? `タブ 1（${panelTabs()[0].label}）` : fail(`タブが ${n} 個`);
+      }, 60000);
+      await check('empty.panel-loaded', 'empty', '空の窓で画面の部品（dist/panel.js）が読み込まれている（require.cache）', () => {
+        const keys = Object.keys(require.cache || {}).map((k) => k.toLowerCase().replace(/\//g, '\\'));
+        if (keys.some((k) => /recent-projects\\dist\\panel\.js$/.test(k))) return 'dist/panel.js が読まれている';
+        return keys.some((k) => /recent-projects\\dist\\extension\.js$/.test(k)) ? fail('入口は読まれているが panel.js が読まれていない') : skip('require.cache に見えない（判断に使わない）');
+      });
+      await check('empty.panel-ja', 'empty', '画面のタブの名前が日本語', () => {
+        if (vscode.env.language !== 'ja') return skip(`表示の言語が ${vscode.env.language}（--prime で日本語にして見る）`);
+        const t = panelTabs()[0];
+        return t && /[぀-ヿ㐀-鿿]/.test(t.label) ? t.label : fail(`タブの名前: ${t && t.label}`);
+      });
+    }
+
     // 言語のファイルを開く（onLanguage を起こす）
     if (want('languages')) {
       for (const rel of ['ts/bad.ts', 'py/bad.py', 'web/style.css', 'web/data.json', 'shell/bad.sh', 'ps/bad.ps1', 'data/sample.csv', '.env', 'ts/complete.ts', 'web/index.html', 'web/schema-sample.json', '.env.bad', 'bad.env']) {

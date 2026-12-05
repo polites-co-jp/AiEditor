@@ -45,7 +45,7 @@ import { fileURLToPath } from 'node:url';
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const REPO = path.resolve(HERE, '..');
 export const DEFAULT_PACK = path.join(REPO, 'extensions-src', 'language-pack-ja');
-export const OWN_EXTENSION_FOLDERS = ['mydist', 'notion-sync', 'language-pack-ja'];
+export const OWN_EXTENSION_FOLDERS = ['mydist', 'notion-sync', 'language-pack-ja', 'recent-projects'];
 
 const readJson = (p) => JSON.parse(fs.readFileSync(p, 'utf8').replace(/^﻿/, ''));
 const isDir = (p) => { try { return fs.statSync(p).isDirectory(); } catch { return false; } };

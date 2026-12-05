@@ -395,6 +395,44 @@ Test-Case 'arguments: open files - -r, relative paths resolved against the works
     $a = Get-EditorArguments -User 'C:\r\a\user' -Ext 'C:\r\a\ext' -Workspace 'C:\ws' -Files @('src\a.ts', 'D:\x\b.py')
     Assert-Equal $a '--user-data-dir "C:\r\a\user\user-data" --extensions-dir "C:\r\a\ext" -r "C:\ws\src\a.ts" "D:\x\b.py"' ''
 }
+# ---- -EmptyWindow (decision 2026-12-05; the default behaviour above must not change) ----
+Test-Case 'arguments: -EmptyWindow has no folder and no -r on the command line' {
+    $a = Get-EditorArguments -User 'C:\r\a\user' -Ext 'C:\r\a\ext' -Workspace '' -EmptyWindow
+    Assert-Equal $a '--user-data-dir "C:\r\a\user\user-data" --extensions-dir "C:\r\a\ext"' ''
+}
+Test-Case 'arguments: -EmptyWindow ignores a workspace and files if they are given' {
+    $a = Get-EditorArguments -User 'C:\r\a\user' -Ext 'C:\r\a\ext' -Workspace 'C:\ws' -Files @('a.ts') -EmptyWindow
+    Assert-Equal $a '--user-data-dir "C:\r\a\user\user-data" --extensions-dir "C:\r\a\ext"' ''
+}
+Test-Case 'arguments: -EmptyWindow:$false is the same as the default (workspace last)' {
+    $a = Get-EditorArguments -User 'C:\r\a\user' -Ext 'C:\r\a\ext' -Workspace 'C:\ws' -EmptyWindow:$false
+    Assert-Equal $a '--user-data-dir "C:\r\a\user\user-data" --extensions-dir "C:\r\a\ext" "C:\ws"' ''
+}
+Test-Case 'main finder: an empty-window command line is still found by its unique user-data-dir' {
+    $u = 'C:\b\p0\run\e-run-1\user'
+    $ps = @(
+        (New-Proc 1 0 'Code.exe' ('"C:\Code.exe" ' + (Get-EditorArguments -User $u -Ext 'x' -Workspace '' -EmptyWindow))),
+        (New-Proc 2 0 'Code.exe' ('"C:\Code.exe" ' + (Get-EditorArguments -User 'C:\b\p0\run\e-run-2\user' -Ext 'x' -Workspace '' -EmptyWindow)))
+    )
+    Assert-Equal (Ids (Find-MainProcesses -Processes $ps -ExeName 'Code.exe' -UserDir $u)) '1' 'only this run'
+}
+Test-Case 'EmptyWindow: the script has a -EmptyWindow switch; Invoke-Measure defaults it to false; Start-Editor passes it' {
+    $sp = (Get-Command (Join-Path $repo 'scripts\measure.ps1')).Parameters
+    Assert-True ($sp.ContainsKey('EmptyWindow')) 'script parameter'
+    Assert-Equal $sp['EmptyWindow'].ParameterType.Name 'SwitchParameter' 'switch'
+    Assert-True ((Get-Command Start-Editor).Parameters.ContainsKey('EmptyWindow')) 'Start-Editor'
+    Assert-True ((Get-Command Invoke-Measure).Parameters.ContainsKey('EmptyWindow')) 'Invoke-Measure'
+}
+Test-Case 'EmptyWindow: Invoke-Measure refuses -EmptyWindow together with -Workspace or -OpenFiles (before starting anything)' {
+    $envd = Join-Path $ttemp 'ew-env'
+    New-Item -ItemType Directory -Force -Path $envd | Out-Null
+    try {
+        $exe = $env:ComSpec
+        Assert-Throws { Invoke-Measure -Exe $exe -EnvDir $envd -Workspace 'C:\ws' -Label x -Runs 1 -Warmup 0 -EmptyWindow $true } 'with -Workspace'
+        Assert-Throws { Invoke-Measure -Exe $exe -EnvDir $envd -OpenFiles @('a.ts', 'b.py') -Label x -Runs 1 -Warmup 0 -EmptyWindow $true } 'with -OpenFiles'
+    }
+    finally { Remove-Item -LiteralPath $envd -Recurse -Force -ErrorAction SilentlyContinue }
+}
 Test-Case 'main finder: works with the portable layout (user-data-dir is under the portable dir)' {
     $u = 'C:\b\p0\run\a-run-1\user'
     $cl = (Get-EditorArguments -User $u -Ext 'C:\b\p0\run\a-run-1\ext' -Workspace 'C:\ws')

@@ -3,7 +3,7 @@
 - タグ: product（企画・開発）
 - 担当: cao-shen（曹参）。検証は ooka-echizen（大岡越前守）
 - 依頼日: 2026-12-05
-- 状態: 依頼中
+- 状態: 完了（2026-12-06。大岡越前守の検証に合格）
 
 ## 目的
 
@@ -36,11 +36,13 @@
 
 ## 結果
 
-（完了後にリーダーが記入する）
+`tests/recent-projects.test.mjs`（66件）・`tests/recent-projects-panel.test.mjs`（15件）・`tests/recent-projects-build.test.mjs`（2件。一時の場所でビルドと型検査を流し、dist が SHA-256 で一致）。スモークに `--empty-window` と recent-projects の項目、measure.ps1 に `-EmptyWindow`（既定の動きは変えない）。`l10n-repo`・`l10n-audit` を直した。検証は2回目で合格（`tasks/2026-12-06-recent-projects-verify/verification-recent-projects.md`）。
 
 ## 未解決
 
-（完了後に記入する）
+- `tests/recent-projects-selfcheck.mjs` と `ref-impl/` は使わない（コミットしない）。
+- 禁止の API の網の変異の確かめは未実施。
+- スモークの実走は r9 の関門で行う。
 
 ## 次の担当
 

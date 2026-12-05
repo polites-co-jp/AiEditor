@@ -1,0 +1,47 @@
+{
+    "mode":  "newwin",
+    "at":  "2026-12-06T00:07:57.8592686+09:00",
+    "launcherExited":  true,
+    "shots":  [
+                  {
+                      "index":  1,
+                      "hwnd":  11797456,
+                      "title":  "Sukuna",
+                      "window":  "572x171",
+                      "client":  "556x132",
+                      "png":  "tasks\\2026-12-05-recent-projects\\trial\\shot-e-000757-1.png"
+                  },
+                  {
+                      "index":  2,
+                      "hwnd":  12855106,
+                      "title":  "最近のプロジェクト - Sukuna",
+                      "window":  "1216x808",
+                      "client":  "1200x800",
+                      "png":  "tasks\\2026-12-05-recent-projects\\trial\\shot-e-000757-2.png"
+                  },
+                  {
+                      "index":  3,
+                      "hwnd":  221516808,
+                      "title":  "beta - Sukuna",
+                      "window":  "1216x808",
+                      "client":  "1200x800",
+                      "png":  "tasks\\2026-12-05-recent-projects\\trial\\shot-e-000757-3.png"
+                  },
+                  {
+                      "index":  4,
+                      "hwnd":  28840534,
+                      "title":  "omega - Sukuna",
+                      "window":  "1456x908",
+                      "client":  "1440x900",
+                      "png":  "tasks\\2026-12-05-recent-projects\\trial\\shot-e-000757-4.png"
+                  },
+                  {
+                      "index":  5,
+                      "hwnd":  65017090,
+                      "title":  "team (Workspace) - Sukuna",
+                      "window":  "1456x908",
+                      "client":  "1440x900",
+                      "png":  "tasks\\2026-12-05-recent-projects\\trial\\shot-e-000757-5.png"
+                  }
+              ]
+}

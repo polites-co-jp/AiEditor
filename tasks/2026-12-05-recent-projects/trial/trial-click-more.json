@@ -1,0 +1,33 @@
+{
+    "mode":  "click",
+    "at":  "2026-12-06T00:06:09.3803533+09:00",
+    "x":  349,
+    "y":  320,
+    "targetTitleBefore":  "最近のプロジェクト - Sukuna",
+    "shots":  [
+                  {
+                      "index":  1,
+                      "hwnd":  221516808,
+                      "title":  "最近のプロジェクト - Sukuna",
+                      "window":  "1216x808",
+                      "client":  "1200x800",
+                      "png":  "tasks\\2026-12-05-recent-projects\\trial\\shot-d-click-349-320-1.png"
+                  },
+                  {
+                      "index":  2,
+                      "hwnd":  28840534,
+                      "title":  "omega - Sukuna",
+                      "window":  "1456x908",
+                      "client":  "1440x900",
+                      "png":  "tasks\\2026-12-05-recent-projects\\trial\\shot-d-click-349-320-2.png"
+                  },
+                  {
+                      "index":  3,
+                      "hwnd":  65017090,
+                      "title":  "team (Workspace) - Sukuna",
+                      "window":  "1456x908",
+                      "client":  "1440x900",
+                      "png":  "tasks\\2026-12-05-recent-projects\\trial\\shot-d-click-349-320-3.png"
+                  }
+              ]
+}

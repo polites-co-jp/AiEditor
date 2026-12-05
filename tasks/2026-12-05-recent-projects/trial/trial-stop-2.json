@@ -1,0 +1,43 @@
+{
+    "mode":  "stop",
+    "at":  "2026-12-06T00:11:08.0736922+09:00",
+    "stoppedProcesses":  15,
+    "logLines":  [
+                     {
+                         "file":  "20261206T000844\\window1\\exthost\\exthost.log",
+                         "lines":  [
+                                       "2026-12-06 00:08:47.120 [info] ExtensionService#_doActivateExtension sukuna.recent-projects, startup: false, activationEvent: \u0027onStartupFinished\u0027",
+                                       "2026-12-06 00:09:12.981 [info] ExtensionService#_doActivateExtension sukuna.recent-projects, startup: false, activationEvent: \u0027onStartupFinished\u0027",
+                                       "2026-12-06 00:09:21.110 [info] ExtensionService#_doActivateExtension sukuna.recent-projects, startup: false, activationEvent: \u0027onStartupFinished\u0027",
+                                       "2026-12-06 00:09:30.160 [info] ExtensionService#_doActivateExtension sukuna.recent-projects, startup: false, activationEvent: \u0027onStartupFinished\u0027",
+                                       "2026-12-06 00:09:38.680 [info] ExtensionService#_doActivateExtension sukuna.recent-projects, startup: false, activationEvent: \u0027onStartupFinished\u0027",
+                                       "2026-12-06 00:09:47.035 [info] ExtensionService#_doActivateExtension sukuna.recent-projects, startup: false, activationEvent: \u0027onStartupFinished\u0027",
+                                       "2026-12-06 00:09:54.938 [info] ExtensionService#_doActivateExtension sukuna.recent-projects, startup: false, activationEvent: \u0027onStartupFinished\u0027"
+                                   ]
+                     },
+                     {
+                         "file":  "20261206T000844\\window2\\exthost\\exthost.log",
+                         "lines":  [
+                                       "2026-12-06 00:10:04.464 [info] ExtensionService#_doActivateExtension sukuna.recent-projects, startup: false, activationEvent: \u0027onStartupFinished\u0027"
+                                   ]
+                     },
+                     {
+                         "file":  "20261206T000844\\window3\\exthost\\exthost.log",
+                         "lines":  [
+                                       "2026-12-06 00:10:19.324 [info] ExtensionService#_doActivateExtension sukuna.recent-projects, startup: false, activationEvent: \u0027onStartupFinished\u0027"
+                                   ]
+                     }
+                 ],
+    "dailyAfter":  [
+                       {
+                           "path":  "C:\\Users\\kou_z\\AppData\\Roaming\\Sukuna",
+                           "exists":  true,
+                           "lastWriteUtc":  "2026-12-05T14:40:16.7435223Z"
+                       },
+                       {
+                           "path":  "C:\\Users\\kou_z\\.sukuna",
+                           "exists":  true,
+                           "lastWriteUtc":  "2026-11-24T12:40:05.1709033Z"
+                       }
+                   ]
+}

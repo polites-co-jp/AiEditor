@@ -3,7 +3,7 @@
 - タグ: product（企画・開発）
 - 担当: meng-tian（蒙恬）。テストは cao-shen（曹参、`tasks/2026-12-05-recent-projects-tests/`）、検証は ooka-echizen（大岡越前守）
 - 依頼日: 2026-12-05
-- 状態: 依頼中
+- 状態: 完了（2026-12-06。大岡越前守の検証に合格）
 
 ## 目的
 
@@ -49,11 +49,14 @@
 
 ## 結果
 
-（完了後にリーダーが記入する）
+新しい組み込み拡張 `extensions-src/recent-projects/`（`sukuna.recent-projects`）と、版に入る道（apply・build・classify・l10n-ja・keep.json）を作った。一覧は `_workbench.getRecentlyOpened`、開くのは `vscode.openFolder`（`forceReuseWindow: true`）。「すべて表示」は同じ画面の中で広げる。仕様5は 1.146.0 で満たせず、ユーザーの裁定（2026-12-06）で `onStartupFinished` と小さな入口（約 2.7KB）にした。試しの起動で、空の窓の一覧・クリックで開く・場所の無い項目の知らせを確かめた。docs/ は docs-changes.md のとおりリーダーが直した。検証は2回目で合格（`tasks/2026-12-06-recent-projects-verify/verification-recent-projects.md`）。
 
 ## 未解決
 
-（完了後に記入する）
+- 実機のスモーク（空の窓、`require.cache` の見方、窓のタイトル）とメモリの計測、空の窓の通信の監査は r9 の関門で見る。
+- 内部のコマンドの名前が本家の更新で変わる危うさ（取り込みのスモークで見る）。
+- M1（任意）: フォルダーの窓でコマンドから行を押すと、その窓のフォルダーが置き換わる（README に記載）。
+- 試しの台本 `scripts/trial-recent-projects.ps1` と `tmp/b/trial-rp/` はコミットしない（関門の後に消してよい）。
 
 ## 次の担当
 

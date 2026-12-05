@@ -33,7 +33,7 @@ export function parseArgs(argv) {
     build: DEFAULT_BUILD, label: 'official', mode: 'upstream', groups: [...ALL_GROUPS], ext: null,
     lock: join(REPO_ROOT, 'extensions.lock.json'), root: SMOKE_ROOT, timeout: 600, baseline: null, saveBaseline: null,
     rebuildExt: false, secondWindow: true, keepLocks: false, locale: 'ja', help: false,
-    mergeBaseline: false, keepRuns: 10, prime: false, reuseExt: false, vsixRoot: null,
+    mergeBaseline: false, keepRuns: 10, prime: false, reuseExt: false, vsixRoot: null, emptyWindow: false,
   };
   const takes = new Set(['build', 'label', 'mode', 'groups', 'ext', 'lock', 'root', 'timeout', 'baseline', 'save-baseline', 'locale', 'keep-runs', 'vsix-root']);
   for (let i = 0; i < argv.length; i++) {
@@ -47,6 +47,7 @@ export function parseArgs(argv) {
     if (k === 'merge-baseline') { o.mergeBaseline = true; continue; }
     if (k === 'prime') { o.prime = true; continue; }
     if (k === 'reuse-ext') { o.reuseExt = true; continue; }
+    if (k === 'empty-window') { o.emptyWindow = true; continue; }
     if (!takes.has(k)) throw new Error(`知らない引数: ${a}`);
     const v = argv[++i];
     if (v === undefined) throw new Error(`${a} に値が要る`);
@@ -83,6 +84,8 @@ export const USAGE = `使い方: node tests/smoke-run.mjs [オプション]
                          置き場所に印のファイル .keep があれば、消さず、N にも数えない（記録の根拠にする実行に置く）
   --reuse-ext            拡張フォルダが既にあれば、台帳や VSIX の印が変わっていても入れ直さず使う（台帳を直している最中に走らせるとき）
   --prime                一度起動して言語パックを登録してから起動し直す（表示が日本語になることを base.ui-language で確かめる）
+  --empty-window         フォルダーを渡さず、空の窓で起動する（2026-12-05。recent-projects の画面を見る。組は見ない。2つめのウィンドウも試さない。
+                         --mode built のときは、recent-projects の組み込み・読み込みの項目も見る）
   --rebuild-ext          拡張のフォルダを作り直す
   --no-second-window     2つめのウィンドウを試さない
   --keep-locks           増えた ~/.claude/ide/*.lock を消さない
@@ -169,7 +172,7 @@ export function formatMarkdown(s) {
   const c = s.counts;
   L.push(`- 結果: PASS ${c.pass} / FAIL ${c.fail} / SKIP ${c.skip} / INFO ${c.info}`);
   L.push('');
-  for (const g of ['base', 'claude-code', 'languages', 'absence']) {
+  for (const g of ['base', 'claude-code', 'languages', 'absence', 'empty']) {
     const rows = s.checks.filter((k) => k.group === g);
     if (!rows.length) continue;
     L.push(`## ${g}`);
@@ -286,6 +289,53 @@ export function historyHas(historyDir, needle) {
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
 // ---------------------------------------------------------------------------
+// recent-projects（2026-12-05 の裁定。自作のビルドのときだけ見る）の外からの確かめ（純粋）
+// ---------------------------------------------------------------------------
+export const RECENT_PROJECTS_ID = 'sukuna.recent-projects';
+export const RECENT_PROJECTS_FILES = ['package.json', 'dist/extension.js', 'dist/i18n/sukuna.recent-projects.ja.i18n.json'];
+
+/** 版（resources/app）の extensions/recent-projects に無いファイルの名前。 */
+export function recentProjectsMissingFiles(appDir) {
+  return RECENT_PROJECTS_FILES.filter((f) => !existsSync(join(appDir, 'extensions', 'recent-projects', ...f.split('/'))));
+}
+
+/** exthost.log の本文から、recent-projects の読み込みの行と、日本語の翻訳の束の誤りを見つける。 */
+export function recentProjectsLogState(exthostLog) {
+  const text = String(exthostLog ?? '');
+  const id = RECENT_PROJECTS_ID.replace(/\./g, '\\.');
+  return {
+    // ID の直後が名前の続き（- . 英数字）でないこと（recent-projects-other に当てない）
+    activated: new RegExp(`_doActivateExtension\\s+${id}(?![\\w.-])`, 'i').test(text),
+    bundleMissing: new RegExp(`No bundle location found for extension\\s+${id}(?![\\w.-])`, 'i').test(text),
+  };
+}
+
+/**
+ * 窓のタイトルの一覧から、画面のタイトルを見分ける（純粋）。空の窓で画面が前に出ると「最近のプロジェクト - <nameShort>」になる
+ * （試しの起動の記録。開発用の拡張を読む起動では前に [Extension Development Host] が付く）。
+ */
+export function panelTitleState(titles, nameShort) {
+  const list = (Array.isArray(titles) ? titles : []).map(String);
+  return {
+    hasPanelTitle: list.some((t) => t.includes(`最近のプロジェクト - ${nameShort}`)),
+    mentionsPanel: list.some((t) => t.includes('最近のプロジェクト')),
+  };
+}
+
+/** 起動した木のうち、窓を持つプロセスの窓のタイトル（空でないもの）。取れなければ空の配列。 */
+export function windowTitles(pids) {
+  const ids = (pids ?? []).map(Number).filter((n) => Number.isInteger(n) && n > 0);
+  if (!ids.length) return [];
+  const cmd = `[Console]::OutputEncoding=[Text.Encoding]::UTF8; Get-Process -Id ${ids.join(',')} -ErrorAction SilentlyContinue | Where-Object { $_.MainWindowTitle } | ForEach-Object { $_.MainWindowTitle } | ConvertTo-Json -Compress`;
+  const r = spawnSync('powershell.exe', ['-NoProfile', '-NonInteractive', '-Command', cmd], { encoding: 'utf8', windowsHide: true, timeout: 30000 });
+  if (r.status !== 0 || !r.stdout.trim()) return [];
+  try {
+    const v = JSON.parse(r.stdout.trim());
+    return (Array.isArray(v) ? v : [v]).map(String);
+  } catch { return []; }
+}
+
+// ---------------------------------------------------------------------------
 // 本体
 // ---------------------------------------------------------------------------
 
@@ -325,16 +375,20 @@ export async function runSmoke(opts, log = console.log) {
   const settings = buildUserSettings(opts.mode);
   const run = prepareRunDir({ label: opts.label, mode: opts.mode, argv, settings, root: opts.root, now: startedAt });
   const wsRoot = join(run.runDir, 'ws');
-  const gitStep = createWorkspace(wsRoot);
+  // 空の窓（--empty-window）: 試験用のフォルダーは作らず、フォルダーを渡さずに起動する。組（groups）は見ない
+  const emptyWindow = Boolean(opts.emptyWindow);
+  const groups = emptyWindow ? [] : opts.groups;
+  const gitStep = emptyWindow ? { git: { ok: false, reason: '空の窓' } } : createWorkspace(wsRoot);
   const resultFile = join(run.runDir, 'probe-result.json');
   const commandsFile = join(run.runDir, 'commands.json');
   const chromiumLog = join(run.runDir, 'chromium.log');
   const probeConfig = {
-    out: resultFile, commandsOut: commandsFile, ws: wsRoot, mode: opts.mode, groups: opts.groups,
+    out: resultFile, commandsOut: commandsFile, ws: emptyWindow ? '' : wsRoot, mode: opts.mode, groups,
+    emptyWindow, checkRecentProjects: opts.mode === 'built',
     gitOk: gitStep.git.ok, gitReason: gitStep.git.reason ?? '',
     hasShellcheck: Boolean(findOnPath(['shellcheck'])), hasPwsh: Boolean(findOnPath(['pwsh'])),
     dotenvIds: ids.filter((i) => /dotenv/i.test(i)), // 入れた dotenv の拡張（台帳は weixu.wx-vsce-dotenv）
-    openSecondWindow: opts.secondWindow, completion: COMPLETION_POSITIONS, listBuiltins: false,
+    openSecondWindow: opts.secondWindow && !emptyWindow, completion: COMPLETION_POSITIONS, listBuiltins: false,
   };
   const configPath = join(run.runDir, 'probe-config.json');
   writeFileSync(configPath, JSON.stringify(probeConfig, null, 2), 'utf8');
@@ -347,7 +401,7 @@ export async function runSmoke(opts, log = console.log) {
   const argvBefore = dailyArgvState(editor.productJson);
 
   const args = [
-    wsRoot,
+    ...(emptyWindow ? [] : [wsRoot]),
     '--user-data-dir', run.userData,
     '--extensions-dir', ext.extDir,
     `--logsPath=${run.logs}`,
@@ -363,7 +417,7 @@ export async function runSmoke(opts, log = console.log) {
     const primeLogs = join(run.runDir, 'prime-logs');
     mkdirSync(primeLogs, { recursive: true });
     const primeEnv = cleanEditorEnv(process.env, run.portable);
-    const pc = spawn(editor.exe, [wsRoot, '--user-data-dir', run.userData, '--extensions-dir', ext.extDir, `--logsPath=${primeLogs}`,
+    const pc = spawn(editor.exe, [...(emptyWindow ? [] : [wsRoot]), '--user-data-dir', run.userData, '--extensions-dir', ext.extDir, `--logsPath=${primeLogs}`,
       '--skip-release-notes', '--skip-welcome', '--disable-updates', '--disable-telemetry', '--disable-experiments'], { env: primeEnv, stdio: 'ignore' });
     const packs = join(run.userData, 'languagepacks.json');
     const pend = Date.now() + 90000;
@@ -399,7 +453,7 @@ export async function runSmoke(opts, log = console.log) {
 
   // 2つめのウィンドウ（ログに window2 ができるのを待つ）
   let window2 = null;
-  if (opts.secondWindow && opts.groups.includes('base') && waited === 'done') {
+  if (opts.secondWindow && groups.includes('base') && waited === 'done') {
     window2 = Boolean(await (async () => {
       const end = Date.now() + 40000;
       while (Date.now() < end) {
@@ -415,6 +469,7 @@ export async function runSmoke(opts, log = console.log) {
   const rows = listProcesses();
   const tree = treeFromProcesses(rows, child.pid);
   const treePids = tree.map((p) => Number(p.ProcessId));
+  const titlesBeforeStop = opts.mode === 'built' ? windowTitles(treePids) : []; // 窓のタイトル（止めた後は取れない）。recent-projects の項目だけが使う
   const treeNames = {};
   for (const p of tree) treeNames[p.Name] = (treeNames[p.Name] ?? 0) + 1;
   const treeSummary = Object.entries(treeNames).map(([n, c]) => `${n} x${c}`).join(', ');
@@ -485,29 +540,55 @@ export async function runSmoke(opts, log = console.log) {
   } else if (probe?.uiLanguage) {
     add('base.ui-language', 'base', '表示の言語（--prime なしの初回は英語になる）', 'info', `vscode.env.language = ${probe.uiLanguage}`);
   }
-  if (opts.groups.includes('base')) {
+  if (groups.includes('base') || emptyWindow) {
+    // 以下のうち、試験用のフォルダーを使うもの（fixtures・ripgrep・localhistory・window2）は空の窓では見ない
     // 置換などが別のファイルに効いていないこと（過去に readme.md を書き換えた事故がある）。意図した3つ以外が変わったら FAIL
-    const fx = diffFixtures(wsRoot);
-    add('base.fixtures-intact', 'base', '試験用ワークスペースの、意図した3ファイル以外が変わっていない', fx.unexpected.length || fx.missing.length ? 'fail' : 'pass',
-      fx.unexpected.length || fx.missing.length
-        ? `意図しない変更: ${fx.unexpected.join(', ') || 'なし'}、無くなった: ${fx.missing.join(', ') || 'なし'}`
-        : `変わったのは意図した ${fx.changedAsExpected.length} 個（${fx.changedAsExpected.join(', ')}）だけ`);
-    add('base.window1', 'base', 'ウィンドウのログができる', existsSync(join(run.logs, 'window1')) ? 'pass' : 'fail', existsSync(join(run.logs, 'window1')) ? 'logs/window1 がある' : 'logs/window1 が無い');
-    if (opts.secondWindow) add('base.window2', 'base', '2つめのウィンドウが開く', window2 ? 'pass' : 'fail', window2 ? 'logs/window2 ができた' : 'newWindow から 40 秒待っても logs/window2 ができない');
-    const rg = findRg(editor);
-    if (!rg) add('base.ripgrep', 'base', '全文検索の ripgrep が実行できる', 'fail', '@vscode/ripgrep の rg.exe が見つからない');
-    else {
-      const r = spawnSync(rg, ['-n', 'smoke_needle', wsRoot], { encoding: 'utf8', windowsHide: true });
-      add('base.ripgrep', 'base', '全文検索の ripgrep が実行できる', r.status === 0 && /readme\.md/i.test(r.stdout) ? 'pass' : 'fail', `終了コード ${r.status}、${(r.stdout || r.stderr || '').trim().split(/\r?\n/)[0]}`);
+    if (!emptyWindow) {
+      const fx = diffFixtures(wsRoot);
+      add('base.fixtures-intact', 'base', '試験用ワークスペースの、意図した3ファイル以外が変わっていない', fx.unexpected.length || fx.missing.length ? 'fail' : 'pass',
+        fx.unexpected.length || fx.missing.length
+          ? `意図しない変更: ${fx.unexpected.join(', ') || 'なし'}、無くなった: ${fx.missing.join(', ') || 'なし'}`
+          : `変わったのは意図した ${fx.changedAsExpected.length} 個（${fx.changedAsExpected.join(', ')}）だけ`);
     }
-    const histOk = historyHas(join(run.userData, 'User', 'History'), 'smoke-edit-before');
-    add('base.localhistory', 'base', 'ローカル履歴に保存した版が残る', histOk ? 'pass' : 'fail', histOk ? 'User/History に保存した版の本文がある' : 'User/History に保存した版が無い');
+    add('base.window1', 'base', 'ウィンドウのログができる', existsSync(join(run.logs, 'window1')) ? 'pass' : 'fail', existsSync(join(run.logs, 'window1')) ? 'logs/window1 がある' : 'logs/window1 が無い');
+    if (!emptyWindow) {
+      if (opts.secondWindow) add('base.window2', 'base', '2つめのウィンドウが開く', window2 ? 'pass' : 'fail', window2 ? 'logs/window2 ができた' : 'newWindow から 40 秒待っても logs/window2 ができない');
+      const rg = findRg(editor);
+      if (!rg) add('base.ripgrep', 'base', '全文検索の ripgrep が実行できる', 'fail', '@vscode/ripgrep の rg.exe が見つからない');
+      else {
+        const r = spawnSync(rg, ['-n', 'smoke_needle', wsRoot], { encoding: 'utf8', windowsHide: true });
+        add('base.ripgrep', 'base', '全文検索の ripgrep が実行できる', r.status === 0 && /readme\.md/i.test(r.stdout) ? 'pass' : 'fail', `終了コード ${r.status}、${(r.stdout || r.stderr || '').trim().split(/\r?\n/)[0]}`);
+      }
+      const histOk = historyHas(join(run.userData, 'User', 'History'), 'smoke-edit-before');
+      add('base.localhistory', 'base', 'ローカル履歴に保存した版が残る', histOk ? 'pass' : 'fail', histOk ? 'User/History に保存した版の本文がある' : 'User/History に保存した版が無い');
+    }
     const dc = dailyArgvChanged(argvBefore, argvAfter);
     add('safety.daily-argv', 'base', '日常の場所（~/.vscode・~/.vscode-oss・~/.<dataFolderName>・%APPDATA%\\<nameLong>、旧の名前も）に作られていない・変わっていない', dc.length ? 'fail' : 'pass', dc.length ? `変わったもの: ${dc.join(', ')}（日常のエディタが同時に動いていないかも見る）` : `前後で同じ: ${Object.keys(argvAfter).join(', ')}`);
     add('safety.process-tree', 'base', '止めた後にプロセスが残らない', leftover.length || orphans.length ? 'fail' : 'pass', `木 ${tree.length} 個を止めた（PID ${child.pid} と子孫のみ）。残り ${leftover.length}${leftover.length ? `（${leftover.map((p) => `${p.Name} pid ${p.ProcessId}`).join(', ')}）` : ''}、置き場所の名前を持つ孤児 ${orphans.length}`);
   }
 
-  if (opts.groups.includes('claude-code')) {
+  // ---- recent-projects（自作のビルドのときだけ。2026-12-05 の裁定の仕様1・4・5）----
+  if (opts.mode === 'built') {
+    const rpFiles = recentProjectsMissingFiles(editor.appDir);
+    add('ext.recent-projects.builtin', emptyWindow ? 'empty' : 'base', '組み込み拡張 recent-projects が版に入っている（package.json・dist/extension.js・日本語の翻訳の束）', rpFiles.length ? 'fail' : 'pass',
+      rpFiles.length ? `resources/app/extensions/recent-projects に無い: ${rpFiles.join(', ')}` : '3つある');
+    const rpLog = recentProjectsLogState(readTextOrEmpty(join(run.logs, 'window1', 'exthost', 'exthost.log')));
+    if (emptyWindow) {
+      add('empty.activated-log', 'empty', '拡張ホストのログに recent-projects の起動が出る（空の窓）', rpLog.activated ? 'pass' : 'fail', rpLog.activated ? `_doActivateExtension ${RECENT_PROJECTS_ID}` : 'exthost.log に起動の行が無い');
+    } else {
+      // 裁定 2026-12-06: onStartupFinished で起動するので、フォルダーを開いた窓にも入口の起動の行が出てよい（判定に使わない）
+      add('ext.recent-projects.activated-log', 'base', 'フォルダーを開いた窓の拡張ホストのログの recent-projects の起動の行（入口だけ。出てよい）', 'info', rpLog.activated ? `_doActivateExtension ${RECENT_PROJECTS_ID} が出ている（入口。画面の部品は probe の panel-not-loaded で見る）` : '起動の行なし');
+    }
+    // 窓のタイトル（webview のタブが前に出ると「最近のプロジェクト - <nameShort>」になる。開発用の拡張を読むので前に [Extension Development Host] が付く）
+    const titles = titlesBeforeStop; // 止める前に取っておいたもの
+    const t =panelTitleState(titles, editor.nameShort);
+    if (!titles.length) add(emptyWindow ? 'empty.window-title' : 'ext.recent-projects.window-title', emptyWindow ? 'empty' : 'base', '窓のタイトルから画面の有無を見る', 'info', '窓のタイトルが取れなかった（見えない）');
+    else if (emptyWindow) add('empty.window-title', 'empty', `空の窓のタイトルが「最近のプロジェクト - ${editor.nameShort}」になる`, t.hasPanelTitle ? 'pass' : 'fail', `窓のタイトル: ${JSON.stringify(titles)}`);
+    else add('ext.recent-projects.window-title', 'base', 'フォルダーを開いた窓のタイトルに「最近のプロジェクト」が出ない（画面が開いていない）', t.mentionsPanel ? 'fail' : 'pass', `窓のタイトル: ${JSON.stringify(titles)}`);
+    add('ext.recent-projects.l10n', emptyWindow ? 'empty' : 'base', '日本語の表示で No bundle location found が出ない（recent-projects）', rpLog.bundleMissing ? 'fail' : 'pass', rpLog.bundleMissing ? 'exthost.log に No bundle location found がある' : '出ていない');
+  }
+
+  if (groups.includes('claude-code')) {
     const claudeLog = readTextOrEmpty(join(run.logs, 'window1', 'exthost', 'Anthropic.claude-code', 'Claude VSCode.log'));
     const portInLog = /MCP Server running on port (\d+)/.exec(claudeLog)?.[1];
     const exthostLog = readTextOrEmpty(join(run.logs, 'window1', 'exthost', 'exthost.log'));
@@ -528,7 +609,7 @@ export async function runSmoke(opts, log = console.log) {
     if (notMine.length) add('claude.lock-foreign', 'claude-code', '他人の .lock には触れていない', 'info', `増えたが木のものでない .lock: ${notMine.map((l) => l.port).join(', ')}（消していない）`);
   }
 
-  if (opts.groups.includes('languages')) {
+  if (groups.includes('languages')) {
     const hasPwshProc = tree.some((p) => /^pwsh\.exe$/i.test(p.Name));
     add('lang.ps1.pwsh7', 'languages', 'PowerShell 7（pwsh.exe）のセッションが木にある', hasPwshProc ? 'pass' : 'info',
       hasPwshProc ? 'pwsh.exe が起動した木の中にある（拡張のセッション）' : 'pwsh.exe が木に無い（PowerShell 7 が入っていない、または Windows PowerShell で動いた）');
@@ -567,7 +648,7 @@ export async function runSmoke(opts, log = console.log) {
   }
 
   const summary = {
-    label: opts.label, mode: opts.mode, startedAt: startedAt.toISOString(), runDir: run.runDir,
+    label: opts.label, mode: opts.mode, emptyWindow, startedAt: startedAt.toISOString(), runDir: run.runDir,
     build: { root: editor.root, nameShort: editor.nameShort, version: editor.version, commit: editor.commit },
     extensions: ext.installed.map((i) => ({ id: i.id, version: i.version, ok: i.ok })),
     probe: { extensions: probe?.extensions ?? [], uiLanguage: probe?.uiLanguage, commandCount: probe?.commandCount, diagnosticsTotal: probe?.diagnosticsTotal },

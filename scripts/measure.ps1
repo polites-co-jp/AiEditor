@@ -40,6 +40,7 @@ param(
     [string]$StaleFilter = '*',   # name filter for -CleanStale, e.g. 'trial-*'
     [switch]$Force,
     [switch]$SkipTaskCheck,
+    [switch]$EmptyWindow,         # start an empty window (no folder, no files, no folderOpen task). Default behaviour (open the workspace) is unchanged
     [string]$Baseline,
     [string]$Candidate,
     [string]$Metric = 'PrivateExclClaude'
@@ -574,9 +575,11 @@ function Get-EditorArguments {
       In portable mode --user-data-dir is ignored by the editor, but it is passed
       anyway: it keeps the command line unique per run (used to find the main process).
     #>
-    param([string]$User, [string]$Ext, [string]$Workspace, [string[]]$Files)
+    param([string]$User, [string]$Ext, [string]$Workspace, [string[]]$Files, [switch]$EmptyWindow)
     $ud = Join-Path $User 'user-data'
     $a = '--user-data-dir "{0}" --extensions-dir "{1}"' -f $ud, $Ext
+    # -EmptyWindow (decision 2026-12-05): no folder on the command line, so the editor starts an empty window
+    if ($EmptyWindow) { return $a }
     if ($Files -and $Files.Count -gt 0) {
         $q = @()
         foreach ($f in $Files) {
@@ -622,8 +625,8 @@ function Start-EditorProcess {
 }
 
 function Start-Editor {
-    param([string]$Exe, [string]$User, [string]$Ext, [string]$Workspace)
-    $args1 = Get-EditorArguments -User $User -Ext $Ext -Workspace $Workspace
+    param([string]$Exe, [string]$User, [string]$Ext, [string]$Workspace, [switch]$EmptyWindow)
+    $args1 = Get-EditorArguments -User $User -Ext $Ext -Workspace $Workspace -EmptyWindow:$EmptyWindow
     return Start-EditorProcess -Exe $Exe -Arguments $args1 -Portable $User
 }
 
@@ -843,7 +846,7 @@ function Invoke-Measure {
         [int]$Runs, [int]$Warmup, [string]$OutDir, [bool]$Milestone,
         [int]$LaunchWaitSeconds, [int]$SettleSeconds, [int]$StopWaitSeconds,
         [string]$WorkRoot, [string]$ProcessName, [string]$DefaultsNote,
-        [bool]$KeepData, [bool]$Force, [bool]$SkipTaskCheck, [bool]$CleanStale = $false, [string]$StaleFilter = '*'
+        [bool]$KeepData, [bool]$Force, [bool]$SkipTaskCheck, [bool]$CleanStale = $false, [string]$StaleFilter = '*', [bool]$EmptyWindow = $false
     )
     $ErrorActionPreference = 'Stop'
     $leftovers = @()
@@ -856,14 +859,23 @@ function Invoke-Measure {
     if (-not $Exe -or -not (Test-Path -LiteralPath $Exe)) { throw "-Exe not found (and no p0-env.json with editor.exe): $Exe" }
     if (-not $Label) { throw '-Label is required' }
     if (-not $WorkRoot) { $WorkRoot = Get-DefaultWorkRoot }
-    if (-not $Workspace) { $Workspace = Get-DefaultWorkspace }
     if ($Runs -lt 1) { throw '-Runs must be 1 or more' }
-    if (-not (Test-Path -LiteralPath $Workspace)) { throw "-Workspace not found: $Workspace" }
-    if (-not $OpenFiles -or @($OpenFiles).Count -eq 0) { $OpenFiles = @(Get-DefaultOpenFiles) }
-    $of = Resolve-OpenFiles -Files $OpenFiles -Workspace $Workspace
-    foreach ($w in $of.Warnings) { Write-Warning $w }
-    if ($of.Errors.Count -gt 0) { throw ("-OpenFiles: " + ($of.Errors -join '; ')) }
-    $OpenFiles = $of.Files
+    if ($EmptyWindow) {
+        # empty window: no workspace, no files, no folderOpen task (decision 2026-12-05)
+        if ($Workspace) { throw '-EmptyWindow cannot be combined with -Workspace' }
+        if ($OpenFiles -and @($OpenFiles).Count -gt 0) { throw '-EmptyWindow cannot be combined with -OpenFiles' }
+        $OpenFiles = @()
+        $SkipTaskCheck = $true
+    }
+    else {
+        if (-not $Workspace) { $Workspace = Get-DefaultWorkspace }
+        if (-not (Test-Path -LiteralPath $Workspace)) { throw "-Workspace not found: $Workspace" }
+        if (-not $OpenFiles -or @($OpenFiles).Count -eq 0) { $OpenFiles = @(Get-DefaultOpenFiles) }
+        $of = Resolve-OpenFiles -Files $OpenFiles -Workspace $Workspace
+        foreach ($w in $of.Warnings) { Write-Warning $w }
+        if ($of.Errors.Count -gt 0) { throw ("-OpenFiles: " + ($of.Errors -join '; ')) }
+        $OpenFiles = $of.Files
+    }
     if (-not $ProcessName) { $ProcessName = [IO.Path]::GetFileName($Exe) }
     if (-not $SkipTaskCheck -and -not (Test-FolderOpenTask $Workspace)) {
         throw "workspace has no .vscode\tasks.json with runOn folderOpen (docs/07 3.2 step 3): $Workspace  (use -SkipTaskCheck to ignore)"
@@ -884,7 +896,7 @@ function Invoke-Measure {
     $pc = Get-PcState
     $pc | ConvertTo-Json -Depth 5 | Set-Content -LiteralPath (Join-Path $OutDir 'pc-state.json') -Encoding UTF8
     Write-DefaultsChanged -EnvDir $EnvDir -OutDir $OutDir -Note $DefaultsNote
-    $wsInfo = Get-WorkspaceInfo $Workspace
+    if ($EmptyWindow) { $wsInfo = [ordered]@{ Path = $null; Commit = $null; Dirty = $null } } else { $wsInfo = Get-WorkspaceInfo $Workspace }
     $dailyBefore = @(Get-DailyArgvState)
     $ver = $null
     try { $ver = (Get-Item -LiteralPath $Exe).VersionInfo.ProductVersion } catch { }
@@ -899,11 +911,13 @@ function Invoke-Measure {
         $data = New-RunDataDir -EnvDir $EnvDir -WorkRoot $WorkRoot -Name "$Label-$runName"
         $started = Get-Date
         Write-Host "[$runName] start"
-        $launched = Start-Editor -Exe $Exe -User $data.User -Ext $data.Ext -Workspace $Workspace
+        $launched = Start-Editor -Exe $Exe -User $data.User -Ext $data.Ext -Workspace $Workspace -EmptyWindow:$EmptyWindow
         try {
             Start-Sleep -Seconds $LaunchWaitSeconds
-            Write-Host "[$runName] open files with -r"
-            Open-EditorFiles -Exe $Exe -User $data.User -Ext $data.Ext -Files $OpenFiles -Workspace $Workspace
+            if (-not $EmptyWindow) {
+                Write-Host "[$runName] open files with -r"
+                Open-EditorFiles -Exe $Exe -User $data.User -Ext $data.Ext -Files $OpenFiles -Workspace $Workspace
+            }
             if ($Milestone) {
                 Read-Host "[$runName] MILESTONE: send the fixed sentence in the Claude Code panel, wait for the reply, then press Enter" | Out-Null
             }
@@ -986,7 +1000,7 @@ function Invoke-Measure {
         StaleRunDirsBefore = $stale
         Label = $Label; Exe = $Exe; ExeVersion = $ver; EnvDir = $EnvDir
         Workspace = $wsInfo; OpenFiles = $OpenFiles
-        Warmup = $Warmup; Runs = $Runs; Milestone = $Milestone
+        Warmup = $Warmup; Runs = $Runs; Milestone = $Milestone; EmptyWindow = $EmptyWindow
         LaunchWaitSeconds = $LaunchWaitSeconds; SettleSeconds = $SettleSeconds; StopWaitSeconds = $StopWaitSeconds
         PrimaryMetric = 'PrivateExclClaude'
         Metrics = $metrics
@@ -996,7 +1010,7 @@ function Invoke-Measure {
     $md = @("# Measurement: $Label", '',
         "- editor: $Exe ($ver)",
         "- env template: $EnvDir",
-        "- workspace: $Workspace (commit $($wsInfo.Commit), dirty=$($wsInfo.Dirty))",
+        $(if ($EmptyWindow) { '- workspace: (none; empty window)' } else { "- workspace: $Workspace (commit $($wsInfo.Commit), dirty=$($wsInfo.Dirty))" }),
         "- files opened: $($OpenFiles -join ', ')",
         "- warm-up runs discarded: $Warmup; counted runs: $Runs; milestone: $Milestone",
         '- primary metric (docs/07 3.4): private bytes total, claude.exe and its descendants NOT included',
@@ -1045,4 +1059,4 @@ Invoke-Measure -Exe $Exe -EnvDir $EnvDir -Workspace $Workspace -OpenFiles $OpenF
     -LaunchWaitSeconds $LaunchWaitSeconds -SettleSeconds $SettleSeconds -StopWaitSeconds $StopWaitSeconds `
     -WorkRoot $WorkRoot -ProcessName $ProcessName -DefaultsNote $DefaultsNote `
     -KeepData ([bool]$KeepData) -Force ([bool]$Force) -SkipTaskCheck ([bool]$SkipTaskCheck) `
-    -CleanStale ([bool]$CleanStale) -StaleFilter $StaleFilter | Out-Null
+    -CleanStale ([bool]$CleanStale) -StaleFilter $StaleFilter -EmptyWindow ([bool]$EmptyWindow) | Out-Null

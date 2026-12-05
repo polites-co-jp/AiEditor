@@ -1,0 +1,124 @@
+{
+    "mode":  "start",
+    "at":  "2026-12-06T00:03:32.7005475+09:00",
+    "editorSource":  "E:\\develop\\self\\Team\\projects\\ai-editor\\tmp\\b\\wt\\r8\\VSCode-win32-x64",
+    "dest":  "E:\\develop\\self\\Team\\projects\\ai-editor\\tmp\\b\\trial-rp",
+    "dailyBefore":  [
+                        {
+                            "path":  "C:\\Users\\kou_z\\AppData\\Roaming\\Sukuna",
+                            "exists":  true,
+                            "lastWriteUtc":  "2026-12-05T14:40:16.7435223Z"
+                        },
+                        {
+                            "path":  "C:\\Users\\kou_z\\.sukuna",
+                            "exists":  true,
+                            "lastWriteUtc":  "2026-11-24T12:40:05.1709033Z"
+                        }
+                    ],
+    "steps":  [
+                  {
+                      "step":  "start alpha",
+                      "alive":  true,
+                      "shots":  [
+                                    {
+                                        "index":  1,
+                                        "hwnd":  65017090,
+                                        "title":  "alpha - Sukuna",
+                                        "window":  "1456x908",
+                                        "client":  "1440x900",
+                                        "png":  null
+                                    }
+                                ]
+                  },
+                  {
+                      "step":  "reuse beta",
+                      "launcherExited":  true,
+                      "alive":  true
+                  },
+                  {
+                      "step":  "reuse gamma",
+                      "launcherExited":  true,
+                      "alive":  true
+                  },
+                  {
+                      "step":  "reuse delta",
+                      "launcherExited":  true,
+                      "alive":  true
+                  },
+                  {
+                      "step":  "reuse epsilon",
+                      "launcherExited":  true,
+                      "alive":  true
+                  },
+                  {
+                      "step":  "reuse zeta",
+                      "launcherExited":  true,
+                      "alive":  true
+                  },
+                  {
+                      "step":  "reuse team.code-workspace",
+                      "launcherExited":  true,
+                      "alive":  true
+                  },
+                  {
+                      "step":  "new empty window",
+                      "launcherExited":  true,
+                      "shots":  [
+                                    {
+                                        "index":  1,
+                                        "hwnd":  221516808,
+                                        "title":  "最近のプロジェクト - Sukuna",
+                                        "window":  "1216x808",
+                                        "client":  "1200x800",
+                                        "png":  null
+                                    },
+                                    {
+                                        "index":  2,
+                                        "hwnd":  65017090,
+                                        "title":  "team (Workspace) - Sukuna",
+                                        "window":  "1456x908",
+                                        "client":  "1440x900",
+                                        "png":  null
+                                    }
+                                ]
+                  },
+                  {
+                      "step":  "new folder window omega",
+                      "launcherExited":  true,
+                      "shots":  [
+                                    {
+                                        "index":  1,
+                                        "hwnd":  28840534,
+                                        "title":  "omega - Sukuna",
+                                        "window":  "1456x908",
+                                        "client":  "1440x900",
+                                        "png":  null
+                                    },
+                                    {
+                                        "index":  2,
+                                        "hwnd":  221516808,
+                                        "title":  "最近のプロジェクト - Sukuna",
+                                        "window":  "1216x808",
+                                        "client":  "1200x800",
+                                        "png":  null
+                                    },
+                                    {
+                                        "index":  3,
+                                        "hwnd":  65017090,
+                                        "title":  "team (Workspace) - Sukuna",
+                                        "window":  "1456x908",
+                                        "client":  "1440x900",
+                                        "png":  null
+                                    }
+                                ]
+                  }
+              ],
+    "extensionFiles":  [
+                           "package.json",
+                           "README.md",
+                           "dist\\extension.js",
+                           "dist\\panel.js",
+                           "dist\\i18n\\sukuna.recent-projects.ja.i18n.json"
+                       ],
+    "mainPid":  9636
+}

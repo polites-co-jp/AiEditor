@@ -176,10 +176,10 @@ test('台帳（extensions.lock.json）に言語パックの項目が無いので
   assert.equal(lock.length, 7);
   for (const e of lock) assert.ok(!/language-pack/i.test(e.id), e.id);
 });
-test('builtin/keep.json の own に mydist・notion-sync・language-pack-ja。build と classify の自前の拡張の一覧も同じ', () => {
+test('builtin/keep.json の own に mydist・notion-sync・language-pack-ja・recent-projects（2026-12-05 の裁定で足した）。build と classify の自前の拡張の一覧も同じ', () => {
   const keep = readJson(path.join(REPO, 'builtin', 'keep.json'));
   const own = keep.own.map((o) => o.name).sort();
-  assert.deepEqual(own, ['language-pack-ja', 'mydist', 'notion-sync']);
+  assert.deepEqual(own, ['language-pack-ja', 'mydist', 'notion-sync', 'recent-projects']);
   assert.deepEqual([...BUILD_OWN].sort(), own);
   assert.deepEqual([...(mods.classify?.OWN_EXTENSIONS ?? [])].sort(), own);
   for (const o of keep.own) assert.ok(o.reason && o.reason.length > 10, `${o.name} の理由`);
@@ -187,7 +187,7 @@ test('builtin/keep.json の own に mydist・notion-sync・language-pack-ja。bu
 });
 
 test('自前の拡張の package.json の表示の文字列（displayName・description）は日本語（直書きは言語パックで訳さない）', () => {
-  for (const name of ['mydist', 'notion-sync', 'language-pack-ja']) {
+  for (const name of ['mydist', 'notion-sync', 'language-pack-ja', 'recent-projects']) {
     const m = readJson(path.join(REPO, 'extensions-src', name, 'package.json'));
     for (const k of ['displayName', 'description']) {
       if (typeof m[k] !== 'string' || /^%.+%$/.test(m[k])) continue;

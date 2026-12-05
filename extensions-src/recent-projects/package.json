@@ -1,0 +1,55 @@
+{
+  "name": "recent-projects",
+  "displayName": "Sukuna 最近のプロジェクト",
+  "description": "フォルダーを開かずに起動した窓に、最近開いたフォルダーとワークスペースの一覧を出し、押すとその窓で開く組み込み拡張（外への通信なし）",
+  "publisher": "sukuna",
+  "version": "0.0.1",
+  "private": true,
+  "license": "MIT",
+  "engines": {
+    "vscode": "^1.146.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "main": "./dist/extension.js",
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": true
+    },
+    "virtualWorkspaces": true
+  },
+  "contributes": {
+    "commands": [
+      {
+        "command": "recentProjects.show",
+        "title": "最近のプロジェクトを表示"
+      }
+    ],
+    "localizations": [
+      {
+        "languageId": "ja",
+        "languageName": "Japanese",
+        "localizedLanguageName": "日本語",
+        "translations": [
+          {
+            "id": "sukuna.recent-projects",
+            "path": "./dist/i18n/sukuna.recent-projects.ja.i18n.json"
+          }
+        ]
+      }
+    ]
+  },
+  "scripts": {
+    "build": "node build.mjs"
+  },
+  "devDependencies": {
+    "@types/node": "24.19.2",
+    "@types/vscode": "1.146.0",
+    "esbuild": "0.28.2",
+    "typescript": "7.0.2"
+  }
+}

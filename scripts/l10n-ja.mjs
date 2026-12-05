@@ -296,7 +296,7 @@ async function extensionBundle(getL10nJson, wtExtDir, folder) {
   return { record, files: files.length, depFiles: depFiles.length, deps, bundles: bundles.length, escapeFixes };
 }
 
-const OWN_FOLDERS = new Set(["mydist", "notion-sync", "language-pack-ja"]);
+const OWN_FOLDERS = new Set(["mydist", "notion-sync", "recent-projects", "language-pack-ja"]);
 
 async function cmdExtract(argv) {
   const a = parseArgs(argv, { app: "value", worktree: "value", out: "value", label: "value" });
