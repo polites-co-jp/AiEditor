@@ -1,0 +1,2 @@
+c-all-check-json.test.mjs          tests   27  pass   27  fail   0  skip   0
+TOTAL                              tests   27  pass   27  fail   0  skip   0
